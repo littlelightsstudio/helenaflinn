@@ -89,6 +89,12 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
     const active = () => hero?.dataset.hero === 'c'
     let visible = true
     let wienY = 0
+    let vinY = 0
+    // Test „Abstieg“ (nur mit ?descent am Handy, Attribut setzt Hero.astro)
+    const descent = !!hero?.hasAttribute('data-descent')
+    const stage = box.parentElement!
+    const shelf = hero?.querySelector<HTMLElement>('.hero__shelf')
+    let fired = false
     let dpr = 1
     type P = { x: number; y: number; r: number; vy: number; vx: number; life: number; max: number; teal: boolean }
     const parts: P[] = []
@@ -110,8 +116,25 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
       cv.height = box.offsetHeight * dpr
     }
 
+    const onDescent = () => {
+      const heroTop = hero!.getBoundingClientRect().top
+      const sh = stage.offsetHeight
+      const d = Math.max(1, shelf!.getBoundingClientRect().top - heroTop - sh * 0.6)
+      const p = Math.min(Math.max(-heroTop / d, 0), 1)
+      // Wien hebt sich wie ein Deckel nach oben weg, Vinaborg wächst von unten (Anker unten) in den Bildschirm
+      const e = p
+      box.style.transform = `translateY(${-e * Math.max(0, box.offsetHeight - sh)}px)`
+      wienY = -e * sh * 0.385
+      wien.style.transform = `translateY(${wienY}px)`
+      vin.style.transform = `scale(${1 + e * 0.35})`
+      hero!.style.setProperty('--shade', String(Math.max(0, 1 - p * 2.5)))
+      if (p > 0.22 && !fired) { fired = true; burst(true) }
+      if (p < 0.08) fired = false
+    }
+
     const onScroll = () => {
       if (still || !active()) return
+      if (descent) return onDescent()
       const y = Math.min(Math.max(window.scrollY, 0), box.offsetHeight)
       wienY = y * SPEED_W
       wien.style.transform = `translateY(${wienY}px)`
@@ -135,7 +158,7 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
       if (Math.random() < 0.22) return fromManhole(false)
       return {
         x: w * (CITY[0] + Math.random() * (CITY[1] - CITY[0])) / 100,
-        y: h * (0.75 + Math.random() * 0.25),
+        y: h * (0.75 + Math.random() * 0.25) + vinY,
         r: 0.6 + Math.random() * 1.8, vy: 0.25 + Math.random() * 0.6, vx: (Math.random() - 0.5) * 0.2,
         life: 0, max: 500 + Math.random() * 700, teal: Math.random() < 0.3,
       }
@@ -168,7 +191,10 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
     const flare = () => {
       setTimeout(flare, 5000 + Math.random() * 15000)
       if (!visible || !active() || document.hidden) return
-      const r = Math.random(), big = r < 0.3, tiny = r > 0.75
+      burst()
+    }
+    const burst = (force = false) => {
+      const r = force ? 0 : Math.random(), big = r < 0.3, tiny = r > 0.75
       const s = big ? 1.5 + Math.random() * 0.4 : tiny ? 1.05 + Math.random() * 0.15 : 1.2 + Math.random() * 0.25
       const dur = big ? 2400 : tiny ? 900 : 1600
       const flicker = tiny && Math.random() < 0.6
@@ -191,7 +217,22 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
 
     new IntersectionObserver(([e]) => { visible = e.isIntersecting }).observe(box)
     if (hero) new MutationObserver(() => { size(); onScroll() }).observe(hero, { attributes: true, attributeFilter: ['data-hero'] })
-    window.addEventListener('resize', size)
+    window.addEventListener('resize', () => { size(); onScroll() })
+    if (descent) {
+      // Gulli antippen löst einen großen Ausbruch aus
+      const mh = box.querySelector<HTMLElement>('[data-manhole]')!
+      stage.addEventListener('click', (ev) => {
+        const r = mh.getBoundingClientRect(), pad = 36
+        if (ev.clientX > r.left - pad && ev.clientX < r.right + pad && ev.clientY > r.top - pad && ev.clientY < r.bottom + pad) burst(true)
+      })
+      // Nur zum Testen per Screenshot: ?descent&descentP=0.5 springt an diese Stelle
+      const dbg = new URLSearchParams(location.search).get('descentP')
+      if (dbg && shelf && hero) requestAnimationFrame(() => {
+        const sh = stage.offsetHeight
+        const d = shelf.getBoundingClientRect().top - hero.getBoundingClientRect().top - sh * 0.6
+        window.scrollTo(0, hero.offsetTop + Number(dbg) * d)
+      })
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     size()
     onScroll()

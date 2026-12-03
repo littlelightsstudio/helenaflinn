@@ -7,6 +7,10 @@ import HeroScene from './HeroScene.astro'
 const variant = 'c'
 ---
 <section class="hero" id="top" data-hero={variant}>
+  <!-- Test „Abstieg“ (03.12.2026): nur mit ?descent, nur Handy, nicht bei „Bewegung reduzieren“ -->
+  <script is:inline>
+    (function () { var h = document.currentScript.parentElement; if (/[?&]descent\b/.test(location.search) && matchMedia('(max-width: 600px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) h.setAttribute('data-descent', '') })()
+  </script>
   <HeroScene />
 
   <div class="container hero__inner">
@@ -152,6 +156,17 @@ const variant = 'c'
       [data-hero='c'] > :global(.scene) { margin-top: calc(-102.6vw + 1.5rem); }
       [data-hero='c'] > :global(.scene) :global(.scene__box) { width: 300vw; margin-left: -90.6vw; aspect-ratio: 2400 / 1504; }
       [data-hero='c'] > :global(.scene) :global(.scene__vin) { top: 42.3%; }
+
+      /* Test „Abstieg“: Das Bild bleibt stehen (sticky), der Text scrollt darüber weg, die Kamera fährt
+         von Wien durch den Kanaldeckel nach Vinaborg (Script in HeroScene), am Ende kommen die Covers. */
+      [data-hero='c'][data-descent] { display: block; overflow: clip; }
+      [data-hero='c'][data-descent] > :global(.scene) { position: sticky; top: 0; height: 100svh; margin-top: 0; mask-image: none; }
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__box) { width: 340vw; margin-left: -106.7vw; aspect-ratio: 2400 / 1641.6; }
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__vin) { top: 47.1%; }
+      [data-hero='c'][data-descent] > :global(.scene)::after { height: 60%; opacity: var(--shade, 1); }
+      [data-hero='c'][data-descent] .hero__text { margin-top: -100svh; }
+      [data-hero='c'][data-descent] .hero__shelf { margin: 110svh auto 0; }
+      [data-hero='c'][data-descent] .hero__book3 { margin-top: 3rem; }
     }
     @media (min-width: 601px) {
       /* Tablet: weniger stark vergrößert */
