@@ -1,0 +1,42 @@
+---
+// Aufsteigende Partikel aus dem bisherigen Header (Miso: bleiben, ruhig dosiert).
+// Liegt absolut im Elternelement, das position: relative braucht.
+interface Props { count?: number }
+const { count = 22 } = Astro.props
+---
+<div class="particles" data-count={count} aria-hidden="true"></div>
+
+<style is:global>
+  .particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .particle {
+    position: absolute; bottom: 0; border-radius: 50%;
+    animation: particle-rise linear infinite;
+  }
+  @keyframes particle-rise {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-110vh) rotate(720deg); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .particles { display: none; }
+  }
+</style>
+
+<script>
+  const colors = ['rgba(45,212,191,0.5)', 'rgba(134,239,172,0.35)', 'rgba(192,132,252,0.25)', 'rgba(94,234,212,0.4)']
+  document.querySelectorAll<HTMLElement>('.particles').forEach((box) => {
+    const n = Number(box.dataset.count) || 22
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('span')
+      p.className = 'particle'
+      const size = Math.random() * 2.5 + 0.8
+      p.style.width = p.style.height = `${size}px`
+      p.style.left = `${Math.random() * 100}%`
+      p.style.background = colors[Math.floor(Math.random() * colors.length)]
+      p.style.animationDuration = `${Math.random() * 14 + 10}s`
+      p.style.animationDelay = `${Math.random() * -20}s`
+      box.appendChild(p)
+    }
+  })
+</script>

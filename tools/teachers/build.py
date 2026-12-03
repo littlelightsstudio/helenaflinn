@@ -5,20 +5,21 @@
   python3 tools/teachers/build.py --page    # only rewrite teachers.html sections
 
 Needs Google Chrome (headless print to PDF) and Pillow (thumbnails).
-Writes: teachers.html (between GEN markers), downloads/teachers/*.pdf,
-images/young-explorers/web/pdf-*.webp. Print sources go to tools/teachers/pdf/.
+Writes: public/teachers.html (between GEN markers), public/downloads/teachers/*.pdf,
+public/images/young-explorers/web/pdf-*.webp. Print sources go to tools/teachers/pdf/.
 """
 import html, re, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+PUBLIC = ROOT / "public"  # static files Astro copies to dist/
 sys.path.insert(0, str(HERE))
 from content import BOOKS, STEM, FACT_FICTION  # noqa: E402
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-PDF_DIR = ROOT / "downloads" / "teachers"
-THUMB_DIR = ROOT / "images" / "young-explorers" / "web"
+PDF_DIR = PUBLIC / "downloads" / "teachers"
+THUMB_DIR = PUBLIC / "images" / "young-explorers" / "web"
 SRC_DIR = HERE / "pdf"
 SITE = "helenaflinn.com/teachers"
 
@@ -144,7 +145,7 @@ def fill(page, marker, body):
 
 
 def build_page(page_counts):
-    p = ROOT / "teachers.html"
+    p = PUBLIC / "teachers.html"
     page = p.read_text()
     page = fill(page, "DOWNLOADS", downloads_html(page_counts))
     page = fill(page, "BOOKS", books_html())

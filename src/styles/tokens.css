@@ -1,0 +1,59 @@
+/*
+ * Design-Tokens für den Relaunch (docs/redesign-brief.md, Abschnitt 5).
+ * Kontraste gemessen auf --void: --text 15,7:1, --text-2 9,2:1, --teal 10,8:1.
+ * Auf --surface: --text-2 7,4:1. Alle Textfarben erfüllen WCAG AA.
+ */
+:root {
+  /* Flächen */
+  --void: #08060f;
+  --deep: #110d1f;
+  --mid: #1c1430;
+  --surface: #251b3d;
+  --lift: #2f2450;
+
+  /* Text */
+  --cream: #f5f0e8;      /* Überschriften, Hervorhebungen */
+  --text: #e8e3da;       /* Fließtext */
+  --text-2: #b3acc6;     /* Nebentext, Meta */
+
+  /* Akzente */
+  --teal: #2dd4bf;
+  --teal-bright: #5eead4;
+  --teal-line: rgba(45, 212, 191, 0.28);
+  --teal-faint: rgba(45, 212, 191, 0.08);
+  --green: #86efac;
+  --purple-light: #c084fc;
+  --gold: #d4a847;
+
+  /* Codex-Kategorien */
+  --cat-fauna: #86efac;
+  --cat-flora: #c084fc;
+  --cat-locations: #d4a847;
+  --cat-technology: #2dd4bf;
+  --cat-lore: #a78bfa;
+  --cat-vinaborg: #fb923c;
+  --cat-essences: #fcd34d;
+  --cat-classified: #7c7591;
+
+  /* Schriften (entschieden 03.12.2026) */
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-label: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Typografie */
+  --body-size: 1.125rem;   /* 18 px */
+  --body-lh: 1.7;
+  --label-size: 0.78rem;   /* 12,5 px */
+  --label-weight: 500;
+  --label-track: 0.06em;
+  --measure: 65ch;
+
+  /* Raster */
+  --page-max: 1120px;
+  --gutter: 5vw;
+  --section-y: clamp(4rem, 9vw, 7rem);
+  --radius: 10px;
+  --radius-sm: 6px;
+
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}

@@ -1,0 +1,153 @@
+---
+// Startseite, Grundgerüst (Schritt 2). Der Prototyp mit Portal und finalem Layout folgt in Schritt 3.
+import Base from '../layouts/Base.astro'
+import Particles from '../components/Particles.astro'
+import { links, site } from '../data/site'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BookSeries',
+  name: site.name,
+  author: {
+    '@type': 'Person',
+    name: site.author,
+    url: links.authorSite,
+    sameAs: [
+      'https://www.goodreads.com/author/show/52282665.Michael_Sokolar',
+      'https://www.amazon.com/author/michaelsokolar',
+      links.instagram,
+    ],
+  },
+  url: site.url,
+  sameAs: [links.goodreads],
+  genre: ['Middle Grade Fantasy', 'Steampunk', "Children's Literature"],
+  numberOfItems: 3,
+  hasPart: [
+    { '@type': 'Book', name: 'Helena Flinn and the Secrets of the Night', position: 1, isbn: '978-3-9505606-0-2', url: links.book1, image: `${site.url}/images/books/hf1/hf1-ebook-cover.jpg`, inLanguage: 'en', audience: { '@type': 'Audience', audienceType: 'Children', suggestedMinAge: 8, suggestedMaxAge: 12 } },
+    { '@type': 'Book', name: 'Helena Flinn and the Flickering Realms', position: 2, isbn: '978-3-9505606-1-9', url: links.book2, image: `${site.url}/images/books/hf2/hf2-ebook-cover.jpg`, inLanguage: 'en', audience: { '@type': 'Audience', audienceType: 'Children', suggestedMinAge: 8, suggestedMaxAge: 12 } },
+    { '@type': 'Book', name: 'Helena Flinn and the Song of the Ancients', position: 3, inLanguage: 'en', audience: { '@type': 'Audience', audienceType: 'Children', suggestedMinAge: 8, suggestedMaxAge: 12 } },
+  ],
+}
+---
+<Base
+  title="The Helena Flinn Chronicles | Middle-Grade Fantasy Trilogy for Ages 8–12"
+  description="A middle-grade fantasy trilogy for ages 8–12 by Michael Sokolar. Beneath Vienna, goblins engineer the world's dreams, and one girl discovers their secret city."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <Particles />
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="label">The Helena Flinn Chronicles</p>
+        <h1>Every dream is made by someone.</h1>
+        <p class="hero__sub">A middle-grade fantasy trilogy for ages 8–12</p>
+        <p class="hero__lead">Beneath the streets of Vienna, a hidden world runs on Nocturnal Energy, goblin ingenuity, and the dreams of sleeping children. One girl holds the key between both worlds.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#books">Start with Book 1</a>
+          <a class="btn btn--ghost" href="#world">Enter the world</a>
+        </div>
+      </div>
+      <div class="hero__covers">
+        <img src="/images/books/hf1/hf1-ebook-cover.jpg" alt="Cover of Helena Flinn and the Secrets of the Night" width="1600" height="2560">
+        <img src="/images/books/hf2/hf2-ebook-cover.jpg" alt="Cover of Helena Flinn and the Flickering Realms" width="1600" height="2560">
+        <a class="hero__book3" href="/arc">
+          <span class="label label--muted">Book 3</span>
+          <span class="hero__book3-title">Song of the Ancients</span>
+          <span class="label">Early 2027</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="world">
+    <div class="container measure">
+      <p class="label">The Storyworld</p>
+      <h2>The nocturnal world is not a parallel dimension. It is a hidden layer of our own.</h2>
+      <p>Nocturnal creatures live in <strong>shadows and dark places</strong>, hidden from ordinary humans. Most people move through the world entirely unaware. A small number of humans know. Very few are permitted to.</p>
+      <p>Dreams are not random. They are <strong>engineered and delivered</strong> by goblin field units every night, crafted from templates and filled with each dreamer's own memories and emotions. Children dream more vividly than adults, and the best goblin engineers compete to work with them.</p>
+    </div>
+  </section>
+
+  <section class="section" id="books">
+    <div class="container">
+      <p class="label">The Books</p>
+      <h2>Three books. Start with the first.</h2>
+      <div class="books">
+        <article class="card">
+          <span class="label label--tag">Start here</span>
+          <span class="label label--muted">Book One</span>
+          <h3>Helena Flinn and the Secrets of the Night</h3>
+          <p>Helena has suffered from sleepless nights and terrible nightmares as long as she can remember. When she joins a new sleep therapy group in Vienna, she doesn't expect much. Then a desperate goblin arrives at her window with a plea for help, and leads her into a hidden steampunk city beneath the streets she grew up on.</p>
+          <div class="card__footer"><a class="card__link" href="/secrets-of-the-night">More about Book 1 →</a></div>
+        </article>
+        <article class="card">
+          <span class="label label--muted">Book Two</span>
+          <h3>Helena Flinn and the Flickering Realms</h3>
+          <p>Almost a year has passed. Helena now moves between two worlds: by day, an ordinary twelve-year-old in Vienna; by night, a regular in the goblin dream factory below. But dream essences are losing their power, and a shadowy enemy is at work.</p>
+          <div class="card__footer"><a class="card__link" href="/flickering-realms">More about Book 2 →</a></div>
+        </article>
+        <article class="card card--teaser">
+          <span class="label label--muted">Book Three · Early 2027</span>
+          <h3>Helena Flinn and the Song of the Ancients</h3>
+          <p>The trilogy reaches its conclusion. The questions left unanswered in <em>The Flickering Realms</em> will find their answers here.</p>
+          <div class="card__footer"><a class="card__link" href="/arc">Read it early: join the ARC team →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="author">
+    <div class="container measure">
+      <p class="label">The Author</p>
+      <h2>Michael Sokolar</h2>
+      <p>It began as a short story about goblin dream engineers manufacturing dreams in a lab. The goblins came first. Then the city beneath Vienna. Then Helena.</p>
+    </div>
+  </section>
+
+  <section class="section" id="newsletter">
+    <div class="container measure">
+      <p class="label">Newsletter</p>
+      <p>A letter from my desk: how the books get made, what I'm reading, news on Helena Flinn and what comes next.</p>
+      <p class="secondary">The signup form moves here in step 3.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 100svh; display: flex; align-items: center;
+    padding: 7rem 0 5rem;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 25%, rgba(45, 212, 191, 0.07), transparent 60%),
+      radial-gradient(ellipse 60% 80% at 15% 85%, rgba(192, 132, 252, 0.07), transparent 55%),
+      linear-gradient(180deg, var(--void), var(--deep));
+  }
+  .hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; width: 100%; }
+  .hero__sub { font-size: calc(var(--body-size) * 1.15); font-weight: 600; color: var(--cream); margin: 1.25rem 0; }
+  .hero__lead { max-width: 56ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+
+  .hero__covers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; align-items: center; }
+  .hero__covers img { border-radius: 4px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+  .hero__book3 {
+    aspect-ratio: 5 / 8; border-radius: 4px; border: 1px dashed rgba(179, 172, 198, 0.45);
+    background: radial-gradient(ellipse at 50% 35%, rgba(45, 212, 191, 0.12), transparent 70%), var(--deep);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
+    padding: 0.8rem; text-align: center; text-decoration: none;
+    transition: border-color var(--transition);
+  }
+  .hero__book3:hover { border-color: var(--teal); }
+  .hero__book3 .label { margin: 0; }
+  .hero__book3-title { font-family: var(--font-display); color: var(--cream); font-size: 1rem; line-height: 1.25; }
+
+  .books { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .books .label--tag { margin-bottom: 1rem; }
+  .card--teaser { background: var(--deep); border-style: dashed; }
+
+  @media (max-width: 900px) {
+    .hero__grid, .books { grid-template-columns: 1fr; }
+    .hero__covers { max-width: 420px; }
+  }
+</style>
