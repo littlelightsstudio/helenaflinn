@@ -19,6 +19,8 @@ const CATS: Record<string, { label: string; color: string }> = {
 }
 const counts = Object.fromEntries(Object.keys(CATS).map((c) => [c, entries.filter((e) => e.cat === c).length]))
 const sealed = entries.filter((e) => e.classified).length
+// Quelle aus dem Tag ("Fauna — Kornelius Flinn's Journal" → "Kornelius Flinn's Journal")
+const source = (e: Entry) => (e.tag.includes(' — ') ? e.tag.split(' — ').slice(1).join(' — ') : '')
 const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.slice(0, 2).toUpperCase()}`
 ---
 <Base
@@ -27,20 +29,28 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
   description="The Nocturne Codex: the Bureau's field archive of nocturnal creatures, flora, locations, dream technology and essences from The Helena Flinn Chronicles."
 >
   <header class="cx-head">
-    <Particles count={18} />
+    <picture class="cx-head__img" aria-hidden="true">
+      <img src="/images/portal/codex-archive-1600.webp"
+           srcset="/images/portal/codex-archive-800.webp 800w, /images/portal/codex-archive-1200.webp 1200w, /images/portal/codex-archive-1600.webp 1600w"
+           sizes="(max-width: 900px) 100vw, 70vw" alt="" width="1600" height="1200" fetchpriority="high">
+    </picture>
+    <Particles count={14} />
     <div class="container cx-head__inner">
       <p class="label">IBMDN · Field Archive</p>
       <h1>The Nocturne Codex</h1>
+      <p class="cx-head__lede">The Bureau's field archive of everything that lives, grows and glows beneath Vienna. Compiled from expedition reports, laboratory records and field journals.</p>
+      <ul class="cx-stats" aria-label="Archive status">
+        <li><strong>{entries.length}</strong> entries</li>
+        <li><strong>{Object.values(counts).filter(Boolean).length}</strong> categories</li>
+        <li class="cx-stats__sealed"><strong>{sealed}</strong> sealed</li>
+      </ul>
       <div class="cx-term">
         <div class="cx-term__bar" aria-hidden="true">
           <span class="cx-dot cx-dot--r"></span><span class="cx-dot cx-dot--y"></span><span class="cx-dot cx-dot--g"></span>
-          <span class="cx-term__title">IBMDN — Bureau Archive Terminal</span>
+          <span class="cx-term__title">IBMDN — Bureau Archive Terminal <span class="muted">v4.7.2</span></span>
         </div>
         <div class="cx-term__body">
-          <p><span class="dim">&gt;</span> IBMDN ARCHIVE SYSTEM <span class="muted">v4.7.2</span></p>
           <p><span class="dim">&gt;</span> Connecting to Vinaborg Central Records<span class="dim">...</span> <span class="bright">Connection established.</span></p>
-          <p><span class="dim">&gt;</span> {entries.length} entries loaded. <span class="warn">{sealed} sealed by senior council.</span></p>
-          <p class="purple"><span class="dim">&gt;</span> The Nocturne Codex is a classified field archive maintained by the International Bureau for Matters of Day and Night. Compiled from expedition reports, laboratory records, and field journals.</p>
           <label class="cx-prompt">
             <span class="dim" aria-hidden="true">&gt;</span>
             <span class="sr-only">Search the archive</span>
@@ -52,25 +62,30 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
     </div>
   </header>
 
-  <section class="section cx">
-    <div class="container">
-      <div class="cx-filters" role="group" aria-label="Filter by category">
-        <button class="cx-filter is-active" type="button" data-cat="all" aria-pressed="true">All <span>{entries.length}</span></button>
-        {Object.entries(CATS).filter(([c]) => counts[c]).map(([c, m]) => (
-          <button class="cx-filter" type="button" data-cat={c} aria-pressed="false" style={`--c:${m.color}`}>{m.label} <span>{counts[c]}</span></button>
-        ))}
+  <section class="cx">
+    <div class="cx-bar">
+      <div class="container cx-bar__inner">
+        <div class="cx-filters" role="group" aria-label="Filter by category">
+          <button class="cx-filter is-active" type="button" data-cat="all" aria-pressed="true">All <span>{entries.length}</span></button>
+          {Object.entries(CATS).filter(([c]) => counts[c]).map(([c, m]) => (
+            <button class="cx-filter" type="button" data-cat={c} aria-pressed="false" style={`--c:${m.color}`}><i aria-hidden="true"></i>{m.label} <span>{counts[c]}</span></button>
+          ))}
+        </div>
         <button class="cx-shuffle" type="button" id="cx-shuffle">↻ Random 6</button>
       </div>
+    </div>
 
+    <div class="container">
       <ul class="cx-grid" id="cx-grid">
         {entries.map((e, i) => {
           const m = CATS[e.cat] ?? { label: e.cat, color: 'var(--cat-classified)' }
+          const src = e.classified ? '' : source(e)
           return (
             <li class={`cx-entry${e.classified ? ' is-sealed' : ''}`} data-cat={e.cat} data-sealed={e.classified ? '1' : undefined}
                 data-text={`${e.name} ${e.latin} ${e.tag} ${e.desc} ${e.full} ${m.label}`.toLowerCase()}
                 style={`--c:${e.classified ? 'var(--cat-classified)' : m.color}`}>
               <div class="cx-entry__bar">
-                <span class="cx-entry__tag">{e.classified ? `Classified — ${m.label}` : e.tag}</span>
+                <span class="cx-entry__tag">{e.classified ? `Classified · ${m.label}` : m.label}</span>
                 <span class="cx-entry__ref">{ref(e, i)}</span>
               </div>
               <div class="cx-entry__body">
@@ -78,13 +93,15 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
                 {e.latin && !e.classified && <p class="cx-entry__latin">{e.latin}</p>}
                 <p class="cx-entry__desc">{e.desc}</p>
                 {e.classified && <p class="cx-entry__redacted"><span></span> Clearance required <span></span></p>}
-                {!e.classified && e.full && (
-                  <details class="cx-entry__more">
-                    <summary>Read full entry</summary>
-                    <p>{e.full}</p>
-                  </details>
-                )}
+                {e.classified && <span class="cx-stamp" aria-hidden="true">Sealed</span>}
               </div>
+              {!e.classified && (
+                <div class="cx-entry__foot">
+                  {src && <span class="cx-entry__src">Filed under: {src}</span>}
+                  {e.full && <button class="cx-entry__open" type="button">Open file <span aria-hidden="true">→</span></button>}
+                </div>
+              )}
+              {!e.classified && e.full && <div class="cx-entry__full" hidden>{e.full}</div>}
             </li>
           )
         })}
@@ -92,6 +109,20 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
       <p class="cx-empty" id="cx-empty" hidden>No entries match your search.</p>
     </div>
   </section>
+
+  <dialog class="cx-file" id="cx-file" aria-labelledby="cx-file-name" data-lenis-prevent>
+    <div class="cx-file__bar">
+      <span class="cx-file__tag" id="cx-file-tag"></span>
+      <span class="cx-file__ref" id="cx-file-ref"></span>
+      <button class="cx-file__close" type="button" id="cx-file-close" aria-label="Close file">✕</button>
+    </div>
+    <div class="cx-file__body">
+      <h2 id="cx-file-name"></h2>
+      <p class="cx-file__latin" id="cx-file-latin"></p>
+      <div class="cx-file__text" id="cx-file-text"></div>
+      <p class="cx-file__src" id="cx-file-src"></p>
+    </div>
+  </dialog>
 </Base>
 
 <script>
@@ -136,78 +167,178 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
     setCat('all')
     render()
   })
+
+  // Akte öffnen: voller Eintrag im Dialog, damit das Raster ruhig bleibt
+  const dlg = document.getElementById('cx-file') as HTMLDialogElement
+  const $ = (id: string) => document.getElementById(id)!
+  const lenis = () => (window as any).lenis as { stop(): void; start(): void } | undefined
+  document.getElementById('cx-grid')?.addEventListener('click', (ev) => {
+    const btn = (ev.target as Element).closest('.cx-entry__open')
+    if (!btn) return
+    const li = btn.closest<HTMLElement>('.cx-entry')!
+    dlg.style.setProperty('--c', li.style.getPropertyValue('--c'))
+    $('cx-file-tag').textContent = li.querySelector('.cx-entry__tag')?.textContent || ''
+    $('cx-file-ref').textContent = li.querySelector('.cx-entry__ref')?.textContent || ''
+    $('cx-file-name').textContent = li.querySelector('.cx-entry__name')?.textContent || ''
+    $('cx-file-latin').textContent = li.querySelector('.cx-entry__latin')?.textContent || ''
+    $('cx-file-text').textContent = li.querySelector('.cx-entry__full')?.textContent || ''
+    $('cx-file-src').textContent = li.querySelector('.cx-entry__src')?.textContent || ''
+    dlg.showModal()
+    dlg.scrollTop = 0
+    lenis()?.stop()
+  })
+  $('cx-file-close').addEventListener('click', () => dlg.close())
+  dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close() })
+  dlg.addEventListener('close', () => lenis()?.start())
 </script>
 
 <style>
+  /* ── Kopf mit Archivbild ── */
   .cx-head {
-    position: relative; overflow: hidden;
-    padding: calc(var(--section-y) + 3rem) 0 clamp(2.5rem, 5vw, 3.5rem);
-    background: radial-gradient(ellipse 60% 70% at 30% 30%, rgba(45, 212, 191, 0.09), transparent 70%), linear-gradient(180deg, var(--void), var(--deep));
-    border-bottom: 1px solid var(--teal-faint);
+    position: relative; overflow: hidden; isolation: isolate;
+    padding: calc(var(--section-y) + 3rem) 0 clamp(2.5rem, 5vw, 4rem);
+    background: var(--void);
+  }
+  .cx-head__img { position: absolute; inset: 0 0 0 auto; width: min(78%, 1500px); z-index: -2; }
+  .cx-head__img img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+  /* Verlauf: links dunkel für den Text, unten in die Seite */
+  .cx-head::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(90deg, var(--void) 22%, rgba(8, 6, 15, 0.85) 42%, rgba(8, 6, 15, 0.25) 70%, rgba(8, 6, 15, 0.1)),
+      linear-gradient(180deg, rgba(8, 6, 15, 0.55), transparent 25%, transparent 65%, var(--void));
   }
   .cx-head__inner { position: relative; z-index: 1; }
-  .cx-head h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 2rem; }
+  .cx-head h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); margin-bottom: 1rem; text-shadow: 0 2px 24px rgba(8, 6, 15, 0.9); }
+  .cx-head__lede { max-width: 34rem; color: var(--text); margin-bottom: 1.5rem; }
+  .cx-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-bottom: 2rem; font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-2); }
+  .cx-stats strong { color: var(--teal-bright); font-weight: 500; margin-right: 0.3rem; font-size: 1rem; }
+  .cx-stats__sealed strong { color: var(--gold); }
 
-  .cx-term { max-width: 48rem; background: rgba(8, 6, 15, 0.85); border: 1px solid var(--teal-line); border-radius: var(--radius); overflow: hidden; }
-  .cx-term__bar { display: flex; align-items: center; gap: 6px; padding: 0.65rem 1rem; background: var(--teal-faint); border-bottom: 1px solid rgba(45, 212, 191, 0.12); }
+  .cx-term { max-width: 34rem; background: rgba(8, 6, 15, 0.82); border: 1px solid var(--teal-line); border-radius: var(--radius); overflow: hidden; backdrop-filter: blur(6px); }
+  .cx-term__bar { display: flex; align-items: center; gap: 6px; padding: 0.6rem 1rem; background: var(--teal-faint); border-bottom: 1px solid rgba(45, 212, 191, 0.12); }
   .cx-dot { width: 8px; height: 8px; border-radius: 50%; }
   .cx-dot--r { background: rgba(220, 60, 60, 0.6); } .cx-dot--y { background: rgba(220, 180, 60, 0.6); } .cx-dot--g { background: rgba(60, 200, 120, 0.6); }
   .cx-term__title { font-family: var(--font-label); font-size: 0.7rem; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-2); margin-left: 0.75rem; }
-  .cx-term__body { padding: 1.4rem 1.6rem; font-family: var(--font-label); font-size: 0.88rem; line-height: 1.8; color: var(--teal); }
-  .cx-term__body p + p { margin-top: 0.3rem; }
+  .cx-term__title .muted { opacity: 0.6; }
+  .cx-term__body { padding: 1rem 1.3rem 0.9rem; font-family: var(--font-label); font-size: 0.85rem; line-height: 1.8; color: var(--teal); }
   .cx-term__body .dim { color: #0f9b8e; }
   .cx-term__body .bright { color: var(--teal-bright); }
-  .cx-term__body .muted { color: var(--text-2); }
-  .cx-term__body .warn { color: var(--gold); }
-  .cx-term__body .purple { color: var(--purple-light); }
-  .cx-prompt { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--teal-faint); }
+  .cx-prompt { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
   .cx-prompt input {
     flex: 1; min-width: 0; background: transparent; border: 0; border-bottom: 1px solid var(--teal-line);
     font-family: var(--font-label); font-size: 1rem; color: var(--cream); padding: 0.35rem 0.1rem;
   }
   .cx-prompt input::placeholder { color: var(--text-2); }
   .cx-prompt input:focus { outline: none; border-bottom-color: var(--teal-bright); }
-  .cx-result { color: var(--text-2); min-height: 1.6em; margin-top: 0.4rem !important; }
+  .cx-result { color: var(--text-2); min-height: 1.6em; margin-top: 0.3rem; }
 
-  .cx { padding-top: clamp(2rem, 4vw, 3rem); }
-  .cx-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  /* ── Filterleiste, bleibt beim Scrollen oben ── */
+  .cx-bar {
+    position: sticky; top: 3.6rem; z-index: 20;
+    background: rgba(8, 6, 15, 0.94); border-block: 1px solid var(--teal-faint);
+  }
+  .cx-bar__inner { display: flex; align-items: center; gap: 1rem; padding-block: 0.75rem; }
+  .cx-filters { display: flex; gap: 0.15rem; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent); }
+  .cx-filters::-webkit-scrollbar { display: none; }
   .cx-filter, .cx-shuffle {
-    font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; letter-spacing: var(--label-track); text-transform: uppercase;
-    color: var(--text-2); background: transparent; border: 1px solid var(--teal-line); border-radius: 999px; padding: 0.5rem 0.9rem; cursor: pointer;
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.45rem;
+    font-family: var(--font-label); font-size: 0.72rem; font-weight: 500; letter-spacing: var(--label-track); text-transform: uppercase;
+    color: var(--text-2); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 0.45rem 0.65rem; cursor: pointer;
     transition: color var(--transition), border-color var(--transition), background var(--transition);
   }
-  .cx-filter span { opacity: 0.65; margin-left: 0.25rem; }
-  .cx-filter:hover { color: var(--c, var(--teal-bright)); border-color: var(--c, var(--teal)); }
+  .cx-filter i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .cx-filter span { opacity: 0.6; }
+  .cx-filter:hover { color: var(--cream); border-color: var(--teal-line); }
   .cx-filter.is-active { color: var(--void); background: var(--c, var(--teal)); border-color: var(--c, var(--teal)); }
-  .cx-shuffle { margin-left: auto; color: var(--teal-bright); }
+  .cx-filter.is-active i { background: var(--void); }
+  .cx-shuffle { color: var(--teal-bright); border-color: var(--teal-line); }
   .cx-shuffle:hover { background: var(--teal-faint); border-color: var(--teal); }
 
-  .cx-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem; align-items: start; }
-  .cx-entry { background: var(--mid); border: 1px solid rgba(45, 212, 191, 0.1); border-top: 2px solid var(--c); border-radius: var(--radius); overflow: hidden; }
-  .cx-entry[hidden] { display: none; }
-  .cx-entry__bar { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 1.25rem; background: rgba(8, 6, 15, 0.35); border-bottom: 1px solid rgba(45, 212, 191, 0.08); }
-  .cx-entry__tag { font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--c); }
-  .cx-entry__ref { font-family: var(--font-label); font-size: 0.7rem; color: var(--text-2); white-space: nowrap; }
-  .cx-entry__body { padding: 1.15rem 1.25rem 1.3rem; }
-  .cx-entry__name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin: 0 0 0.2rem; }
-  .cx-entry__latin { font-style: italic; color: var(--text-2); font-size: 0.95rem; margin-bottom: 0.6rem; }
-  .cx-entry__desc { font-size: 1rem; line-height: 1.6; margin-top: 0.5rem; }
-  .cx-entry__more { margin-top: 0.9rem; }
-  .cx-entry__more summary {
-    cursor: pointer; list-style: none; font-family: var(--font-label); font-size: var(--label-size); font-weight: 500;
-    letter-spacing: var(--label-track); text-transform: uppercase; color: var(--teal-bright);
+  /* ── Karten ── */
+  .cx .container { padding-block: clamp(2rem, 4vw, 3rem) var(--section-y); }
+  .cx-bar .container { padding-block: 0.75rem; }
+  .cx-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; }
+  .cx-entry {
+    position: relative; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, var(--mid), var(--deep)); border: 1px solid rgba(45, 212, 191, 0.1); border-top: 2px solid var(--c);
+    border-radius: var(--radius); overflow: hidden; transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
   }
-  .cx-entry__more summary::-webkit-details-marker { display: none; }
-  .cx-entry__more summary::after { content: ' →'; }
-  .cx-entry__more[open] summary::after { content: ' ↑'; }
-  .cx-entry__more p { margin-top: 0.75rem; font-size: 1rem; line-height: 1.65; color: var(--text); white-space: pre-line; }
+  .cx-entry:not(.is-sealed):hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--c) 30%, transparent); }
+  .cx-entry[hidden] { display: none; }
+  .cx-entry__bar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.75rem 1.25rem 0; }
+  .cx-entry__tag { font-family: var(--font-label); font-size: 0.72rem; font-weight: 500; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--c); }
+  .cx-entry__ref { font-family: var(--font-label); font-size: 0.68rem; color: var(--text-2); opacity: 0.7; white-space: nowrap; }
+  .cx-entry__body { padding: 0.6rem 1.25rem 1rem; flex: 1; }
+  .cx-entry__name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin: 0 0 0.15rem; line-height: 1.25; }
+  .cx-entry__latin { font-style: italic; color: var(--text-2); font-size: 0.95rem; }
+  .cx-entry__desc { font-size: 1rem; line-height: 1.6; margin-top: 0.7rem; }
+  .cx-entry__foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.8rem 1.25rem; border-top: 1px solid rgba(45, 212, 191, 0.08); background: rgba(8, 6, 15, 0.3);
+  }
+  .cx-entry__src { font-size: 0.85rem; color: var(--text-2); font-style: italic; line-height: 1.35; }
+  .cx-entry__open {
+    margin-left: auto; flex-shrink: 0; background: none; border: 0; cursor: pointer; padding: 0.2rem 0;
+    font-family: var(--font-label); font-size: 0.72rem; font-weight: 500; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--teal-bright);
+  }
+  .cx-entry__open span { display: inline-block; transition: transform var(--transition); }
+  .cx-entry__open:hover span { transform: translateX(3px); }
+  /* ganze Karte anklickbar */
+  .cx-entry__open::after { content: ''; position: absolute; inset: 0; }
+  .cx-entry__open:focus-visible { outline: none; }
+  .cx-entry:has(.cx-entry__open:focus-visible) { outline: 2px solid var(--teal-bright); outline-offset: 2px; }
 
-  .cx-entry.is-sealed { background: var(--deep); border-style: dashed; border-top-style: solid; }
+  /* Versiegelt */
+  .cx-entry.is-sealed { background: repeating-linear-gradient(135deg, var(--deep) 0 14px, rgba(28, 20, 48, 0.55) 14px 28px); border-style: dashed; border-top-style: solid; }
   .cx-entry.is-sealed .cx-entry__name { color: var(--text-2); }
   .cx-entry.is-sealed .cx-entry__desc { color: var(--text-2); font-style: italic; }
-  .cx-entry__redacted { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.9rem; font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-2); }
+  .cx-entry__redacted { display: flex; align-items: center; gap: 0.6rem; margin-top: 1rem; font-family: var(--font-label); font-size: 0.72rem; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-2); }
   .cx-entry__redacted span { display: inline-block; height: 0.7rem; width: 3rem; background: var(--lift); border-radius: 2px; }
+  .cx-entry.is-sealed .cx-entry__body { padding-bottom: 3.4rem; }
+  .cx-stamp {
+    position: absolute; right: 1rem; bottom: 1.1rem; transform: rotate(-12deg);
+    font-family: var(--font-label); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(220, 80, 80, 0.7); border: 2px solid rgba(220, 80, 80, 0.55); border-radius: 4px; padding: 0.2rem 0.55rem;
+  }
 
   .cx-empty { margin-top: 2rem; color: var(--text-2); font-style: italic; }
-  @media (max-width: 600px) { .cx-shuffle { margin-left: 0; } }
+
+  /* ── Akte (Dialog) ── */
+  .cx-file {
+    width: min(40rem, calc(100% - 2rem)); max-height: min(85svh, 48rem); margin: auto; padding: 0;
+    background: var(--deep); color: var(--text); border: 1px solid var(--teal-line); border-top: 3px solid var(--c, var(--teal));
+    border-radius: var(--radius); overflow: auto; overscroll-behavior: contain;
+  }
+  .cx-file::backdrop { background: rgba(8, 6, 15, 0.75); backdrop-filter: blur(3px); }
+  .cx-file[open] { animation: cx-file-in 0.25s ease-out; }
+  @keyframes cx-file-in { from { opacity: 0; transform: translateY(12px); } }
+  .cx-file__bar { position: sticky; top: 0; display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem 0.8rem 1.6rem; background: var(--deep); border-bottom: 1px solid var(--teal-faint); }
+  .cx-file__tag { font-family: var(--font-label); font-size: 0.72rem; font-weight: 500; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--c, var(--teal)); }
+  .cx-file__ref { font-family: var(--font-label); font-size: 0.68rem; color: var(--text-2); margin-left: auto; }
+  .cx-file__close { background: none; border: 1px solid var(--teal-line); border-radius: 50%; width: 2rem; height: 2rem; color: var(--text-2); cursor: pointer; }
+  .cx-file__close:hover { color: var(--cream); border-color: var(--teal); }
+  .cx-file__body { padding: 1.5rem 1.6rem 1.8rem; }
+  .cx-file h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 0.2rem; }
+  .cx-file__latin { font-style: italic; color: var(--text-2); }
+  .cx-file__latin:empty { display: none; }
+  .cx-file__text { margin-top: 1.2rem; white-space: pre-line; line-height: 1.7; }
+  .cx-file__src { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--teal-faint); font-size: 0.9rem; font-style: italic; color: var(--text-2); }
+  .cx-file__src:empty { display: none; }
+
+  @media (max-width: 900px) {
+    .cx-head { padding-top: 0; }
+    .cx-head__img { position: relative; inset: auto; display: block; width: 100%; height: 52svh; max-height: 26rem; }
+    .cx-head::before { background: linear-gradient(180deg, rgba(8, 6, 15, 0.5), transparent 20%, transparent 30%, var(--void) min(52svh, 26rem)); }
+    .cx-head__inner { margin-top: -5rem; }
+    .cx-term { max-width: none; }
+  }
+  @media (max-width: 600px) {
+    .cx-bar__inner { gap: 0.5rem; }
+    .cx-shuffle { padding-inline: 0.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cx-entry, .cx-file[open] { transition: none; animation: none; }
+  }
 </style>
