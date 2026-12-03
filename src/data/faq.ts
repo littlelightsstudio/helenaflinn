@@ -43,7 +43,7 @@ export const faq: { label: string; items: FaqItem[] }[] = [
       },
       {
         "q": "What is the Nocturne Codex?",
-        "a": "<p>The <strong>Nocturne Codex</strong> is a classified field archive maintained by the IBMDN, containing entries on nocturnal creatures, flora, locations, technology, lore, and dream essences. It is compiled from expedition reports, laboratory records, and field journals spanning several centuries.</p>\n<p>A public subset is available on <a href=\"/codex\">helenaflinn.com</a>. Several entries remain sealed by order of the Bureau's senior council. The reasons for classification are not themselves classified, but they are not especially interesting, either.</p>",
+        "a": "<p>The <strong>Nocturne Codex</strong> is a classified field archive maintained by the IBMDN, containing entries on nocturnal creatures, flora, locations, technology, lore, and dream essences. It is compiled from expedition reports, laboratory records, and field journals spanning several centuries.</p>\n<p>A public subset is available on <a href=\"/#codex\">helenaflinn.com</a>. Several entries remain sealed by order of the Bureau's senior council. The reasons for classification are not themselves classified, but they are not especially interesting, either.</p>",
         "aside": "The Codex has been in continuous operation for longer than most human institutions. It has never once been reorganised. The filing system is, by this point, essentially a form of cultural heritage."
       }
     ]
@@ -73,7 +73,7 @@ export const faq: { label: string; items: FaqItem[] }[] = [
       },
       {
         "q": "Are there classroom resources available?",
-        "a": "<p>Resources for teachers and librarians are in development. In the meantime, the <a href=\"/codex\">Nocturne Codex</a> on helenaflinn.com provides rich worldbuilding material suitable for classroom discussion about creative writing, world design, and scientific thinking within fiction.</p>\n<p>If you would like to be notified when classroom materials are available, <a href=\"/#contact\">get in touch</a>.</p>",
+        "a": "<p>Resources for teachers and librarians are in development. In the meantime, the <a href=\"/#codex\">Nocturne Codex</a> on helenaflinn.com provides rich worldbuilding material suitable for classroom discussion about creative writing, world design, and scientific thinking within fiction.</p>\n<p>If you would like to be notified when classroom materials are available, <a href=\"/#contact\">get in touch</a>.</p>",
         "aside": "The Bureau's Education Liaison Office has observed that children who encounter dream engineering in a classroom setting ask, on average, forty-seven percent more questions than anticipated. Lesson plans should be adjusted accordingly."
       }
     ]

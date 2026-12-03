@@ -10,7 +10,10 @@
       <p class="label">For Parents &amp; Educators</p>
       <h2>Is it right for my reader?</h2>
       <p>Written for ages 8 to 12, and read happily by adults too. The books are about friendship, belonging and courage. There are nightmares and moments of genuine tension, but nothing graphic or gratuitously frightening. No romance, no bad language.</p>
-      <ul class="educators__links">
+    </div>
+  </div>
+  <div class="container">
+    <ul class="educators__links">
         <li>
           <div class="educators__soon">
             <span class="label">Young Explorers Programme · Coming soon</span>
@@ -33,17 +36,17 @@
           </a>
         </li>
       </ul>
-    </div>
   </div>
 </section>
 
 <style>
   .educators { background: var(--deep); border-top: 1px solid var(--teal-faint); border-bottom: 1px solid var(--teal-faint); }
   .educators__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3.5rem; align-items: center; }
-  .educators__image { align-self: start; margin-top: 2.6rem; }
   .educators__image img { border-radius: var(--radius); width: 100%; height: auto; }
   .educators__text > p { max-width: var(--measure); }
-  .educators__links { list-style: none; display: grid; gap: 0.75rem; margin-top: 2rem; }
+  .educators__links { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
+  .educators__links li { display: flex; }
+  .educators__links li > * { flex: 1; }
   .educators__links a, .educators__soon {
     display: grid; gap: 0.15rem; padding: 1rem 1.25rem; text-decoration: none; color: var(--text);
     border: 1px solid rgba(45, 212, 191, 0.12); border-radius: var(--radius-sm); background: var(--mid);
@@ -55,7 +58,7 @@
   .educators__links .label { margin: 0; }
   .educators__links .secondary { font-size: calc(var(--body-size) * 0.9); }
   @media (max-width: 900px) {
+    .educators__links { grid-template-columns: 1fr; }
     .educators__grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .educators__image { margin-top: 0; }
   }
 </style>

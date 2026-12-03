@@ -8,7 +8,6 @@
 // Bei drei Spalten ist der Codex zwei Reihen hoch: links Quiz über Downloads, rechts der Codex.
 // So bleibt mit drei Karten keine Lücke. Weitere Karten laufen in die Reihen darunter.
 import codexData from '../../../public/codex-data.json'
-import { links } from '../../data/site'
 import { wallpapers, wallUrl, thumbUrl } from '../../data/downloads'
 
 // Codex: nur freigegebene Einträge, ohne Klassifiziertes. Drei werden im Browser zufällig gezogen,
@@ -49,9 +48,9 @@ const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat ==
       <!-- Codex -->
       <div class="portal-card portal-card--wide portal-card--codex">
         <span id="codex" class="anchor" aria-hidden="true"></span>
-        <a class="portal-card__media" href={links.codex} tabindex="-1" aria-hidden="true">
+        <div class="portal-card__media">
           <img class="portal-card__img" src="/images/portal/codex-archive-800.webp" srcset="/images/portal/codex-archive-800.webp 800w, /images/portal/codex-archive-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 480px" alt="" width="800" height="600" loading="lazy">
-        </a>
+        </div>
         <div class="portal-card__body">
           <span class="label">Nocturne Codex · Field Archive</span>
           <h3>Three files from the archive</h3>
@@ -65,7 +64,7 @@ const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat ==
             ))}
           </ul>
           <div class="portal-card__actions">
-            <a class="card__link" href={links.codex}>Open the Codex →</a>
+            <!-- Link auf /codex folgt, wenn die Codex-Seite überarbeitet ist -->
             <button class="portal-card__shuffle" type="button" id="codex-shuffle" hidden>Draw again</button>
           </div>
         </div>
