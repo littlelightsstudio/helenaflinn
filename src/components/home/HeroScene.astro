@@ -93,7 +93,6 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
     // Test „Abstieg“ (nur mit ?descent am Handy, Attribut setzt Hero.astro)
     const descent = !!hero?.hasAttribute('data-descent')
     const stage = box.parentElement!
-    const shelf = hero?.querySelector<HTMLElement>('.hero__shelf')
     let fired = false
     let dpr = 1
     type P = { x: number; y: number; r: number; vy: number; vx: number; life: number; max: number; teal: boolean }
@@ -111,25 +110,40 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
     }
 
     const size = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // Am Handy im Abstieg ist die Leinwand riesig: geringere Auflösung, sonst ruckelt es
+      dpr = Math.min(window.devicePixelRatio || 1, descent ? 1.25 : 2)
       cv.width = box.offsetWidth * dpr
       cv.height = box.offsetHeight * dpr
+      measure()
     }
 
-    const onDescent = () => {
-      const heroTop = hero!.getBoundingClientRect().top
+    // Abstieg: Maße nur bei Start und Größenänderung lesen, Bewegung einmal pro Bild (rAF), nie pro Scroll-Event
+    let geo = { top: 0, sh: 1, h: 1, d: 1 }
+    const measure = () => {
+      if (!descent) return
+      const b3 = hero!.querySelector<HTMLElement>('.hero__book3')!
+      const top = hero!.getBoundingClientRect().top + window.scrollY
       const sh = stage.offsetHeight
-      const d = Math.max(1, shelf!.getBoundingClientRect().top - heroTop - sh * 0.6)
-      const p = Math.min(Math.max(-heroTop / d, 0), 1)
-      // Wien hebt sich wie ein Deckel nach oben weg, Vinaborg wächst von unten (Anker unten) in den Bildschirm
-      const e = p
-      box.style.transform = `translateY(${-e * Math.max(0, box.offsetHeight - sh)}px)`
-      wienY = -e * sh * 0.385
-      wien.style.transform = `translateY(${wienY}px)`
-      vin.style.transform = `scale(${1 + e * 0.35})`
-      hero!.style.setProperty('--shade', String(Math.max(0, 1 - p * 2.5)))
-      if (p > 0.22 && !fired) { fired = true; burst(true) }
-      if (p < 0.08) fired = false
+      const b3Top = b3.getBoundingClientRect().top + window.scrollY - top
+      // Fahrt endet bei 72 % der Strecke bis zur Buch-3-Leiste, danach steht Vinaborg noch eine Weile
+      geo = { top, sh, h: box.offsetHeight, d: Math.max(1, (b3Top - sh) * 0.72) }
+    }
+    let queued = false
+    const applyDescent = () => {
+      queued = false
+      const { top, sh, h, d } = geo
+      const p = Math.min(Math.max((window.scrollY - top) / d, 0), 1)
+      // Wien hebt sich wie ein Deckel nach oben weg, Vinaborg wächst (Anker unten) und rückt in die Bildmitte
+      box.style.transform = `translate3d(0, ${-p * (Math.max(0, h - sh) + sh * 0.08)}px, 0)`
+      wienY = -p * sh * 0.385
+      wien.style.transform = `translate3d(0, ${wienY}px, 0)`
+      vin.style.transform = `scale(${1 + p * 0.55})`
+      stage.style.setProperty('--shade', String(Math.max(0, 1 - p * 2.5)))
+      if (p > 0.12 && !fired) { fired = true; burst(true) }
+      if (p < 0.05) fired = false
+    }
+    const onDescent = () => {
+      if (!queued) { queued = true; requestAnimationFrame(applyDescent) }
     }
 
     const onScroll = () => {
@@ -169,7 +183,7 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
       if (!visible || !active()) return
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, cv.width, cv.height)
-      while (parts.length < 80) parts.push(fromCity())
+      while (parts.length < (descent ? 40 : 80)) parts.push(fromCity())
       for (let i = parts.length - 1; i >= 0; i--) {
         const p = parts[i]
         p.life++
@@ -180,7 +194,7 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.r, 0, 7)
         ctx.fillStyle = p.teal ? `rgba(120,240,220,${a})` : `rgba(255,190,90,${a})`
-        ctx.shadowBlur = 8
+        ctx.shadowBlur = descent ? 0 : 8
         ctx.shadowColor = ctx.fillStyle
         ctx.fill()
       }
@@ -227,11 +241,9 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
       })
       // Nur zum Testen per Screenshot: ?descent&descentP=0.5 springt an diese Stelle
       const dbg = new URLSearchParams(location.search).get('descentP')
-      if (dbg && shelf && hero) requestAnimationFrame(() => {
-        const sh = stage.offsetHeight
-        const d = shelf.getBoundingClientRect().top - hero.getBoundingClientRect().top - sh * 0.6
-        window.scrollTo(0, hero.offsetTop + Number(dbg) * d)
-      })
+      if (dbg) requestAnimationFrame(() => { measure(); window.scrollTo(0, geo.top + Number(dbg) * geo.d) })
+      // Schriften und Bilder können die Höhe des Textes noch ändern
+      window.addEventListener('load', () => { measure(); onScroll() })
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     size()
