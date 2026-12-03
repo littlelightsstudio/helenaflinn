@@ -1279,7 +1279,8 @@
  ],
  "pdfs": [
   {
-   "file": "mission-briefing.pdf",
+   "key": "briefing",
+   "file": "helena-flinn-mission-briefing.pdf",
    "thumb": "pdf-mission-briefing.webp",
    "name": "Mission Briefing",
    "who": "For teachers",
@@ -1288,7 +1289,8 @@
    "size": "56 KB"
   },
   {
-   "file": "field-debrief-training-exercises.pdf",
+   "key": "debrief",
+   "file": "helena-flinn-field-debrief-training-exercises.pdf",
    "thumb": "pdf-field-debrief.webp",
    "name": "Field Debrief & Training Exercises",
    "who": "For teachers",
@@ -1297,7 +1299,8 @@
    "size": "215 KB"
   },
   {
-   "file": "dream-essence-design-worksheet.pdf",
+   "key": "essence",
+   "file": "helena-flinn-dream-essence-design-worksheet.pdf",
    "thumb": "pdf-dream-essence.webp",
    "name": "Dream Essence Design",
    "who": "Student worksheet",
@@ -1306,7 +1309,8 @@
    "size": "50 KB"
   },
   {
-   "file": "bureau-field-report-template.pdf",
+   "key": "report",
+   "file": "helena-flinn-bureau-field-report-template.pdf",
    "thumb": "pdf-field-report.webp",
    "name": "Bureau Field Report",
    "who": "Student worksheet",

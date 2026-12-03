@@ -32,16 +32,16 @@ def esc(s):
 # --------------------------------------------------------------- page parts
 
 PDFS = [
-    dict(file="mission-briefing.pdf", thumb="pdf-mission-briefing.webp", name="Mission Briefing",
+    dict(key="briefing", file="helena-flinn-mission-briefing.pdf", thumb="pdf-mission-briefing.webp", name="Mission Briefing",
          who="For teachers", pages="1 page",
          desc="The series on one page: both books, age range, themes, content notes and curriculum links. Everything you need to decide in a minute."),
-    dict(file="field-debrief-training-exercises.pdf", thumb="pdf-field-debrief.webp", name="Field Debrief & Training Exercises",
+    dict(key="debrief", file="helena-flinn-field-debrief-training-exercises.pdf", thumb="pdf-field-debrief.webp", name="Field Debrief & Training Exercises",
          who="For teachers", pages=None,
          desc="All 16 reading sequences with discussion questions and vocabulary, plus writing prompts and classroom activities."),
-    dict(file="dream-essence-design-worksheet.pdf", thumb="pdf-dream-essence.webp", name="Dream Essence Design",
+    dict(key="essence", file="helena-flinn-dream-essence-design-worksheet.pdf", thumb="pdf-dream-essence.webp", name="Dream Essence Design",
          who="Student worksheet", pages="1 page",
          desc="Students invent a new Dream Essence: source plant, where it grows, how it is processed, the feeling it creates and its Bureau classification."),
-    dict(file="bureau-field-report-template.pdf", thumb="pdf-field-report.webp", name="Bureau Field Report",
+    dict(key="report", file="helena-flinn-bureau-field-report-template.pdf", thumb="pdf-field-report.webp", name="Bureau Field Report",
          who="Student worksheet", pages="1 page",
          desc="Students document a creature they invent, in the official Bureau voice: Latin name, habitat, behaviour, field notes and a sketch."),
 ]

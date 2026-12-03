@@ -17,8 +17,8 @@ const md = (s: string) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>')
 const covers = [book1.cover, book2.cover]
 const books = data.books.map((b, i) => ({ ...b, cover: covers[i], n: i + 1, tabLabel: b.title.replace('Helena Flinn and the ', 'The ') }))
 const seqCount = books.reduce((n, b) => n + b.sequences.length, 0)
-const pdf = Object.fromEntries(data.pdfs.map((p) => [p.file, p]))
-const pdfUrl = (file: string) => `/downloads/teachers/${file}`
+// PDFs per Schlüssel (briefing, debrief, essence, report), Dateinamen stehen nur in build.py
+const pdfUrl = (key: string) => `/downloads/teachers/${data.pdfs.find((p) => p.key === key)!.file}`
 const two = (n: number) => String(n).padStart(2, '0')
 
 // Farben der STEM-Karten aus der Codex-Palette
@@ -29,13 +29,13 @@ const ACTIVITIES = [
     name: 'Design Your Own Dream Essence',
     desc: 'Students invent a new Dream Essence: its name, the plant or fungus it comes from, where that grows, how it is harvested and processed, the feeling it creates and its Bureau classification. Combines creative writing, scientific classification and emotional vocabulary in one exercise.',
     tags: ['Creative Writing', 'Science', 'Emotional Vocabulary', 'Ages 8–12'],
-    file: 'dream-essence-design-worksheet.pdf',
+    file: 'essence',
   },
   {
     name: 'Bureau Field Report',
     desc: 'Students write an archive entry about a creature they invent. It must include a Latin name, a physical description, habitat, behaviour and a Bureau classification note. The challenge: write in the formal, slightly dry Bureau voice. A creative constraint that teaches tone and register.',
     tags: ['Creative Writing', 'Tone & Register', 'Classification', 'Ages 8–12'],
-    file: 'bureau-field-report-template.pdf',
+    file: 'report',
   },
   {
     name: 'Map Your Hidden City',
@@ -93,7 +93,7 @@ const DL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="
           <li><strong>{data.pdfs.length}</strong> printable PDFs</li>
         </ul>
         <div class="tx-head__cta">
-          <a class="btn btn--primary" href={pdfUrl('mission-briefing.pdf')} download>Mission Briefing · PDF</a>
+          <a class="btn btn--primary" href={pdfUrl('briefing')} download>Mission Briefing · PDF</a>
           <a class="btn btn--ghost" href="#downloads" data-jump>All materials</a>
         </div>
       </div>
@@ -284,7 +284,7 @@ const DL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="
       ))}
 
       <div class="tx-guide-foot">
-        <a class="btn btn--ghost btn--small tx-dl" href={pdfUrl('field-debrief-training-exercises.pdf')} download><Fragment set:html={DL} /> All {seqCount} sequences as a printable PDF</a>
+        <a class="btn btn--ghost btn--small tx-dl" href={pdfUrl('debrief')} download><Fragment set:html={DL} /> All {seqCount} sequences as a printable PDF</a>
       </div>
       <p class="tx-aside"><span class="label">Bureau note</span>Starting with Sequence 8 is not recommended and has historically produced confusion and, in at least one documented case, mild distress. The Bureau advises sequential progression.</p>
     </div>
@@ -300,7 +300,7 @@ const DL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="
       </div>
       <div class="tx-pdfs">
         {data.pdfs.map((p) => (
-          <a class="tx-pdf" href={pdfUrl(p.file)} download>
+          <a class="tx-pdf" href={pdfUrl(p.key)} download>
             <span class="tx-pdf__thumb"><img src={`/images/young-explorers/web/${p.thumb}`} width="420" height="594" alt="" loading="lazy" /></span>
             <span class="tx-pdf__meta">
               <span class="label">{p.who}</span>
