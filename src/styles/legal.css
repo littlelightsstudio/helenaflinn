@@ -2,6 +2,7 @@
 .legal { padding-top: calc(var(--section-y) + 3rem); }
 .legal__wrap { max-width: calc(46rem + 2 * var(--gutter)); }
 .legal h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 1.25rem; }
+.legal__alt { color: var(--text-2); font-size: 0.7em; }
 .legal__lang { display: flex; gap: 1.25rem; margin-bottom: 1rem; }
 .legal__lang a { font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; }
 .legal__block { padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--teal-faint); scroll-margin-top: 6rem; }

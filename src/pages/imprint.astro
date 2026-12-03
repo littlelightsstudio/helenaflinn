@@ -1,37 +1,14 @@
 ---
-// Impressum: Inhalt 1:1 aus der alten imprint.html. Deutsch ist gesetzlich vorgeschrieben, Englisch folgt.
+// Impressum: Inhalt 1:1 aus der alten imprint.html. Zweisprachig: Englisch (Sprache der Seite) zuerst, Deutsch (österreichisches Recht) darunter. Nie nur Deutsch.
 import Base from '../layouts/Base.astro'
 import '../styles/legal.css'
 ---
-<Base title="Impressum — Helena Flinn Chronicles" description="Impressum und Legal Notice für helenaflinn.com, Little Lights Studio GmbH, Wien." noindex>
+<Base title="Imprint / Impressum — Helena Flinn Chronicles" description="Impressum und Legal Notice für helenaflinn.com, Little Lights Studio GmbH, Wien." noindex>
   <section class="section legal">
     <div class="container legal__wrap">
       <p class="label">Legal Notice — helenaflinn.com</p>
-      <h1>Impressum</h1>
-      <nav class="legal__lang" aria-label="Language"><a href="#de">Deutsch</a><a href="#en">English</a></nav>
-
-      <div class="legal__block" id="de" lang="de">
-      <p class="label label--muted">Deutsch (gesetzlich vorgeschrieben)</p>
-      <h2>Angaben gemäß § 5 ECG und § 25 MedienG</h2>
-      <p>
-      <strong>Medieninhaber und Herausgeber:</strong><br>
-      Little Lights Studio GmbH<br>
-      Lange Gasse 72/5<br>
-      A-1080 Wien, Österreich<br>
-      FN 414354 w, Handelsgericht Wien
-      </p>
-      <p>
-      <strong>Geschäftsführer:</strong> Michael Sokolar<br>
-      <strong>E-Mail:</strong> <a href="mailto:miso@michaelsokolar.com">miso@michaelsokolar.com</a><br>
-      <strong>Telefon:</strong> +43 676 760 68 25
-      </p>
-      <h2>Unternehmensgegenstand</h2>
-      <p>Verlagsarbeit und Autorschaft; Betrieb der Website helenaflinn.com im Zusammenhang mit der Buchreihe The Helena Flinn Chronicles.</p>
-      <h2>Haftungsausschluss</h2>
-      <p>Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen.</p>
-      <h2>Urheberrecht</h2>
-      <p>Alle Inhalte dieser Website, insbesondere Texte, Abbildungen und Charaktere der Buchreihe The Helena Flinn Chronicles, sind urheberrechtlich geschützt. Jede Vervielfältigung oder Nutzung ohne ausdrückliche schriftliche Genehmigung ist untersagt.</p>
-      </div>
+      <h1>Imprint <span class="legal__alt" lang="de">/ Impressum</span></h1>
+      <nav class="legal__lang" aria-label="Language"><a href="#en">English</a><a href="#de" lang="de">Deutsch</a></nav>
 
       <div class="legal__block" id="en">
       <p class="label label--muted">English</p>
@@ -54,6 +31,29 @@ import '../styles/legal.css'
       <p>The content of this website has been compiled with care. No warranty is given as to the accuracy, completeness, or timeliness of the information provided.</p>
       <h2>Copyright</h2>
       <p>All content on this website, including text, illustrations, and characters from The Helena Flinn Chronicles, is protected by copyright. Reproduction or use without express written permission is prohibited.</p>
+      </div>
+
+      <div class="legal__block" id="de" lang="de">
+      <p class="label label--muted">Deutsch</p>
+      <h2>Angaben gemäß § 5 ECG und § 25 MedienG</h2>
+      <p>
+      <strong>Medieninhaber und Herausgeber:</strong><br>
+      Little Lights Studio GmbH<br>
+      Lange Gasse 72/5<br>
+      A-1080 Wien, Österreich<br>
+      FN 414354 w, Handelsgericht Wien
+      </p>
+      <p>
+      <strong>Geschäftsführer:</strong> Michael Sokolar<br>
+      <strong>E-Mail:</strong> <a href="mailto:miso@michaelsokolar.com">miso@michaelsokolar.com</a><br>
+      <strong>Telefon:</strong> +43 676 760 68 25
+      </p>
+      <h2>Unternehmensgegenstand</h2>
+      <p>Verlagsarbeit und Autorschaft; Betrieb der Website helenaflinn.com im Zusammenhang mit der Buchreihe The Helena Flinn Chronicles.</p>
+      <h2>Haftungsausschluss</h2>
+      <p>Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen.</p>
+      <h2>Urheberrecht</h2>
+      <p>Alle Inhalte dieser Website, insbesondere Texte, Abbildungen und Charaktere der Buchreihe The Helena Flinn Chronicles, sind urheberrechtlich geschützt. Jede Vervielfältigung oder Nutzung ohne ausdrückliche schriftliche Genehmigung ist untersagt.</p>
       </div>
     </div>
   </section>
