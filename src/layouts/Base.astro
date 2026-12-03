@@ -17,9 +17,10 @@ interface Props {
   description: string
   image?: string
   noindex?: boolean
+  ogType?: string
 }
 
-const { title, description, image = site.defaultImage, noindex = false } = Astro.props
+const { title, description, image = site.defaultImage, noindex = false, ogType = 'website' } = Astro.props
 // build.format 'file' liefert /arc.html. Kanonisch ist /arc (und / für die Startseite).
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), site.url).href
 const ogImage = new URL(image, site.url).href
@@ -35,7 +36,7 @@ const ogImage = new URL(image, site.url).href
   <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'}>
   <link rel="canonical" href={canonical}>
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content={ogType}>
   <meta property="og:site_name" content={site.name}>
   <meta property="og:url" content={canonical}>
   <meta property="og:title" content={title}>
