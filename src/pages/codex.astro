@@ -428,8 +428,9 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
   @media (max-width: 900px) {
     .cx-head { padding-top: 0; }
     .cx-head__img { position: relative; inset: auto; display: block; width: 100%; height: 40svh; max-height: 20rem; }
-    .cx-head::before { background: linear-gradient(180deg, rgba(8, 6, 15, 0.5), transparent 18%, transparent 22%, var(--void) min(40svh, 20rem)); }
-    .cx-head__inner { margin-top: -6.5rem; }
+    /* Verlauf in festen Längen ab Bildhöhe, damit der Text oben im Bild lesbar bleibt */
+    .cx-head::before { background: linear-gradient(180deg, rgba(8, 6, 15, 0.5), transparent 4rem, transparent calc(min(40svh, 20rem) - 11.5rem), rgba(8, 6, 15, 0.82) calc(min(40svh, 20rem) - 6rem), var(--void) min(40svh, 20rem)); }
+    .cx-head__inner { margin-top: -9.5rem; }
     .cx-term { max-width: none; }
   }
   @media (max-width: 600px) {
