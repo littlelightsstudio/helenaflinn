@@ -26,7 +26,7 @@ import { nav } from '../data/site'
      (position: fixed) auf die Höhe des Headers einsperren. */
   .site-header::before {
     content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0;
-    background: rgba(8, 6, 15, 0.92); backdrop-filter: blur(10px);
+    background: rgba(8, 6, 15, 0.96); /* ohne backdrop-filter: kostet in Safari beim Scrollen viel, bei 0.96 Deckkraft unsichtbar */
     transition: opacity var(--transition);
   }
   .site-header.is-scrolled::before { opacity: 1; }

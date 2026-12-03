@@ -122,6 +122,22 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
     type P = { x: number; y: number; r: number; vy: number; vx: number; life: number; max: number; teal: boolean }
     const parts: P[] = []
 
+    // Leuchtpunkte als fertige Bilder statt shadowBlur: shadowBlur pro Partikel und Frame
+    // ist in Safari sehr teuer und ließ das Scrollen ruckeln.
+    const sprite = (rgb: string) => {
+      const c = document.createElement('canvas'), n = 32
+      c.width = c.height = n
+      const g = c.getContext('2d')!, gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2)
+      gr.addColorStop(0, `rgba(${rgb},1)`)
+      gr.addColorStop(0.22, `rgba(${rgb},0.9)`)
+      gr.addColorStop(0.45, `rgba(${rgb},0.25)`)
+      gr.addColorStop(1, `rgba(${rgb},0)`)
+      g.fillStyle = gr
+      g.fillRect(0, 0, n, n)
+      return c
+    }
+    const SPR_GOLD = sprite('255,190,90'), SPR_TEAL = sprite('120,240,220')
+
     // Lichter, die in der Stadt aufblitzen
     for (let i = 0; i < 26; i++) {
       const g = document.createElement('span')
@@ -135,7 +151,7 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
 
     const size = () => {
       // Am Handy im Abstieg ist die Leinwand riesig: geringere Auflösung, sonst ruckelt es
-      dpr = Math.min(window.devicePixelRatio || 1, descent ? 1.25 : 2)
+      dpr = Math.min(window.devicePixelRatio || 1, descent ? 1.25 : 1.5)
       cv.width = box.offsetWidth * dpr
       cv.height = box.offsetHeight * dpr
       geoH = box.offsetHeight
@@ -222,13 +238,12 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
         p.x += p.vx + Math.sin(p.life / 40) * 0.15
         if (p.life > p.max || p.y < 0) { parts.splice(i, 1); continue }
         const a = Math.sin((Math.PI * p.life) / p.max) * 0.8
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r, 0, 7)
-        ctx.fillStyle = p.teal ? `rgba(120,240,220,${a})` : `rgba(255,190,90,${a})`
-        ctx.shadowBlur = descent ? 0 : 8
-        ctx.shadowColor = ctx.fillStyle
-        ctx.fill()
+        // Kern r plus Schein; im Abstieg (Handy) kleinerer Schein wie bisher ohne Blur
+        const d = p.r * (descent ? 2.6 : 5)
+        ctx.globalAlpha = a
+        ctx.drawImage(p.teal ? SPR_TEAL : SPR_GOLD, p.x - d / 2, p.y - d / 2, d, d)
       }
+      ctx.globalAlpha = 1
     }
 
     // Der Aufzug fährt: zufälliger Abstand, zufällige Stärke.
