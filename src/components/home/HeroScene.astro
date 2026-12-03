@@ -20,6 +20,7 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
   </div>
   <!-- Nur im mobilen Abstieg sichtbar (Hero.astro): erscheint unten in Vinaborg -->
   <p class="scene__caption"><span class="label">Vinaborg</span><span class="scene__caption-line">The goblin city beneath Vienna.</span></p>
+  <span class="scene__more"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
 </div>
 
 <style>
@@ -32,7 +33,23 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
   .scene img { display: block; width: 100%; height: auto; }
   .scene__wien img { mask-image: linear-gradient(to bottom, #000 74%, transparent 94%); }
   .scene__vin img { mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 80%, transparent 100%); }
-  .scene__caption { display: none; }
+  .scene__caption, .scene__more { display: none; }
+  .scene__more svg { display: block; animation: scene-bob 2.2s ease-in-out infinite; }
+  @keyframes scene-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+  /* Desktop/Tablet: Parallax als scroll-gesteuerte Animation (flüssig, synchron zum Scrollen).
+     Wien bleibt zurück (0,2), Vinaborg wächst um 8 %, über die Höhe der Bühne (--sh misst das Script).
+     Ohne Unterstützung übernimmt das Script. Im mobilen Abstieg gelten die Regeln aus Hero.astro. */
+  @supports (animation-timeline: scroll()) {
+    .scene__wien, .scene__vin {
+      animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: scroll(root); animation-range: 0px var(--sh, 900px);
+    }
+    .scene__box > .scene__wien { animation-name: scene-wien; }
+    .scene__box > .scene__vin { animation-name: scene-vin; }
+  }
+  @keyframes scene-wien { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(var(--sh, 900px) * 0.2), 0); } }
+  @keyframes scene-vin { from { transform: scale(1); } to { transform: scale(1.08); } }
   .scene__fx { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
 
   /* Kanaldeckel: ruhiges Glühen, Ausbrüche kommen per Script */
@@ -62,6 +79,7 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .scene__wien, .scene__vin, .scene__more svg { animation: none !important; }
     .scene__glow { animation: none; }
     .scene__beam { display: none; }
     :global(.scene__glint) { animation: none; opacity: 0.6; }
@@ -93,11 +111,12 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
     let visible = true
     let wienY = 0
     let vinY = 0
+    let geoH = 1
     // Test „Abstieg“ (nur mit ?descent am Handy, Attribut setzt Hero.astro)
     const descent = !!hero?.hasAttribute('data-descent')
     const stage = box.parentElement!
     // Scroll-gesteuerte CSS-Animation (läuft synchron zum Finger, Safari 26+). Sonst bewegt das Script.
-    const cssDriven = descent && CSS.supports('animation-timeline: scroll()')
+    const cssDriven = CSS.supports('animation-timeline: scroll()')
     let fired = false
     let dpr = 1
     type P = { x: number; y: number; r: number; vy: number; vx: number; life: number; max: number; teal: boolean }
@@ -119,6 +138,8 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
       dpr = Math.min(window.devicePixelRatio || 1, descent ? 1.25 : 2)
       cv.width = box.offsetWidth * dpr
       cv.height = box.offsetHeight * dpr
+      geoH = box.offsetHeight
+      box.style.setProperty('--sh', `${geoH}px`)
       measure()
     }
 
@@ -158,10 +179,11 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
     const onScroll = () => {
       if (still || !active()) return
       if (descent) return onDescent()
-      const y = Math.min(Math.max(window.scrollY, 0), box.offsetHeight)
+      const y = Math.min(Math.max(window.scrollY, 0), geoH)
       wienY = y * SPEED_W
+      if (cssDriven) return // Bewegung macht CSS, hier nur die Position für die Partikel
       wien.style.transform = `translateY(${wienY}px)`
-      vin.style.transform = `scale(${1 + (y / box.offsetHeight) * GROW_V})`
+      vin.style.transform = `scale(${1 + (y / geoH) * GROW_V})`
     }
 
     // Partikel in CSS-Pixeln, gezeichnet mit dpr
@@ -241,13 +263,24 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
     new IntersectionObserver(([e]) => { visible = e.isIntersecting }).observe(box)
     if (hero) new MutationObserver(() => { size(); onScroll() }).observe(hero, { attributes: true, attributeFilter: ['data-hero'] })
     window.addEventListener('resize', () => { size(); onScroll() })
-    if (descent) {
-      // Gulli antippen löst einen großen Ausbruch aus
+    // Gulli antippen oder anklicken löst einen großen Ausbruch aus (Handy und Desktop).
+    // Am Desktop liegt die Textebene über dem Bild, deshalb horcht der ganze Hero; Links und Buttons bleiben frei.
+    if (!still && hero) {
       const mh = box.querySelector<HTMLElement>('[data-manhole]')!
-      stage.addEventListener('click', (ev) => {
-        const r = mh.getBoundingClientRect(), pad = 36
-        if (ev.clientX > r.left - pad && ev.clientX < r.right + pad && ev.clientY > r.top - pad && ev.clientY < r.bottom + pad) burst(true)
+      const onManhole = (x: number, y: number) => {
+        const r = mh.getBoundingClientRect(), pad = Math.max(24, r.width * 0.6)
+        return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad
+      }
+      hero.addEventListener('click', (ev) => {
+        if ((ev.target as Element).closest('a, button')) return
+        if (onManhole(ev.clientX, ev.clientY)) burst(true)
       })
+      hero.addEventListener('mousemove', (ev) => {
+        const over = !(ev.target as Element).closest('a, button') && onManhole(ev.clientX, ev.clientY)
+        hero.style.cursor = over ? 'pointer' : ''
+      }, { passive: true })
+    }
+    if (descent) {
       // Nur zum Testen per Screenshot: ?descent&descentP=0.5 springt an diese Stelle
       const dbg = new URLSearchParams(location.search).get('descentP')
       if (dbg) requestAnimationFrame(() => { measure(); window.scrollTo(0, geo.top + Number(dbg) * geo.d) })

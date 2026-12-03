@@ -7,9 +7,9 @@ import HeroScene from './HeroScene.astro'
 const variant = 'c'
 ---
 <section class="hero" id="top" data-hero={variant}>
-  <!-- Test „Abstieg“ (03.12.2026): nur mit ?descent, nur Handy, nicht bei „Bewegung reduzieren“ -->
+  <!-- „Abstieg“ am Handy (Miso, 03.12.2026): bis 600 px, nicht bei „Bewegung reduzieren“ (dann die ruhige Fassung) -->
   <script is:inline>
-    (function () { var h = document.currentScript.parentElement; if (/[?&]descent\b/.test(location.search) && matchMedia('(max-width: 600px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) h.setAttribute('data-descent', '') })()
+    (function () { var h = document.currentScript.parentElement; if (matchMedia('(max-width: 600px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) h.setAttribute('data-descent', '') })()
   </script>
   <HeroScene />
 
@@ -143,7 +143,7 @@ const variant = 'c'
        geschoben, dass der Himmel hinter dem Text liegt und der Gehsteig mit dem Kanaldeckel knapp darunter.
        Ausschnitt: Kanaldeckel bei ca. 25 % der Breite, beide Kuppeln im Bild. */
     [data-hero='c'] .hero__inner { display: contents; }
-    [data-hero='c'] .hero__text { grid-row: 1; position: relative; z-index: 5; padding: 4.75rem var(--gutter) 1rem; max-width: none; }
+    [data-hero='c'] .hero__text { grid-row: 1; position: relative; z-index: 5; padding: 6.25rem var(--gutter) 1rem; max-width: none; }
     [data-hero='c'] > :global(.scene) {
       grid-area: auto; grid-row: 3; z-index: 0; margin-top: calc(-71.8vw + 1.5rem);
       mask-image: linear-gradient(180deg, transparent 0, #000 18%);
@@ -157,7 +157,7 @@ const variant = 'c'
       [data-hero='c'] > :global(.scene) :global(.scene__box) { width: 300vw; margin-left: -90.6vw; aspect-ratio: 2400 / 1504; }
       [data-hero='c'] > :global(.scene) :global(.scene__vin) { top: 42.3%; }
 
-      /* Test „Abstieg“: Das Bild bleibt stehen (sticky), der Text scrollt darüber weg, die Kamera fährt
+      /* „Abstieg“: Das Bild bleibt stehen (sticky), der Text scrollt darüber weg, die Kamera fährt
          von Wien durch den Kanaldeckel nach Vinaborg (Script in HeroScene), dann die Buch-3-Leiste. */
       [data-hero='c'][data-descent] { display: block; overflow: clip; }
       [data-hero='c'][data-descent] > :global(.scene) { position: sticky; top: 0; height: 100svh; margin-top: 0; mask-image: none; }
@@ -175,6 +175,10 @@ const variant = 'c'
         text-align: center; text-shadow: 0 2px 16px rgba(8, 6, 15, 0.95); opacity: 0;
       }
       [data-hero='c'][data-descent] > :global(.scene) :global(.scene__caption .label) { margin: 0; color: var(--gold, #d4a847); }
+      /* Pfeil nach unten, wo der Verlauf beginnt: es geht weiter */
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__more) {
+        display: block; position: absolute; left: 50%; bottom: 7svh; z-index: 6; margin-left: -14px; opacity: 0; color: var(--teal-bright);
+      }
       [data-hero='c'][data-descent] > :global(.scene) :global(.scene__caption-line) { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.25; color: var(--cream); }
 
       /* Bewegung als scroll-gesteuerte Animation: läuft auf der Grafikeinheit, synchron zum Finger.
@@ -196,7 +200,12 @@ const variant = 'c'
           animation-timing-function: linear; animation-fill-mode: both;
           animation-timeline: scroll(root); animation-range: var(--dc, 500px) var(--de, 700px);
         }
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__more) {
+          animation-timing-function: linear; animation-fill-mode: both;
+          animation-timeline: scroll(root); animation-range: var(--dc, 500px) var(--de, 700px);
+        }
         [data-hero='c'][data-descent] > :global(.scene) > :global(.scene__caption) { animation-name: descent-caption; }
+        [data-hero='c'][data-descent] > :global(.scene) > :global(.scene__more) { animation-name: descent-fade; }
       }
     }
     @media (min-width: 601px) {
@@ -227,6 +236,7 @@ const variant = 'c'
   @keyframes descent-wien { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -38.5svh, 0); } }
   @keyframes descent-vin { from { transform: scale(1); } to { transform: scale(1.55); } }
   @keyframes descent-shade { 0% { opacity: 1; } 40%, 100% { opacity: 0; } }
+  @keyframes descent-fade { from { opacity: 0; } to { opacity: 0.85; } }
   @keyframes descent-caption { from { opacity: 0; transform: translateY(0.8rem); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
     .hero__cover:hover, [data-hero='c'] .hero__shelf .hero__cover:nth-child(2):hover { transform: none; }

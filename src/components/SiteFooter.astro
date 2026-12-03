@@ -17,12 +17,12 @@ const year = new Date().getFullYear()
       </a></li>
     </ul>
     <div class="site-footer__meta">
-      <p>© {year} {site.publisher} · All rights reserved</p>
-      <p>
-        <a href={links.authorSite} target="_blank" rel="noopener">michaelsokolar.com</a> ·
-        <a href={links.series} target="_blank" rel="noopener">Get the books</a> ·
-        <a href="/faq">FAQ</a> ·
-        <a href="/imprint">Imprint</a> ·
+      <p class="site-footer__copy"><span>© {year} {site.publisher}</span><span class="site-footer__sep" aria-hidden="true"> · </span><span>All rights reserved</span></p>
+      <p class="site-footer__links">
+        <a href={links.authorSite} target="_blank" rel="noopener">michaelsokolar.com</a><span class="site-footer__sep" aria-hidden="true"> · </span>
+        <a href={links.series} target="_blank" rel="noopener">Get the books</a><span class="site-footer__sep" aria-hidden="true"> · </span>
+        <a href="/faq">FAQ</a><span class="site-footer__sep" aria-hidden="true"> · </span>
+        <a href="/imprint">Imprint</a><span class="site-footer__sep" aria-hidden="true"> · </span>
         <a href="/privacy">Privacy</a>
       </p>
     </div>
@@ -43,8 +43,13 @@ const year = new Date().getFullYear()
   .site-footer__meta p + p { margin-top: 0; }
   .site-footer__meta a { color: var(--text-2); text-decoration: none; }
   .site-footer__meta a:hover { color: var(--teal); }
+  .site-footer__meta a, .site-footer__copy span { white-space: nowrap; }
   @media (max-width: 700px) {
-    .site-footer__inner { flex-direction: column; text-align: center; }
+    .site-footer__inner { flex-direction: column; text-align: center; gap: 1.5rem; }
     .site-footer__meta { text-align: center; }
+    /* Mobil: Copyright in zwei Zeilen, Links zentriert ohne Trennpunkte (sonst bleiben Punkte am Zeilenende hängen) */
+    .site-footer__sep { display: none; }
+    .site-footer__copy span:not(.site-footer__sep) { display: block; }
+    .site-footer__meta .site-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.1rem; margin-top: 0.9rem; }
   }
 </style>
