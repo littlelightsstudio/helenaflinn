@@ -39,8 +39,9 @@
 
 <style>
   .educators { background: var(--deep); border-top: 1px solid var(--teal-faint); border-bottom: 1px solid var(--teal-faint); }
-  .educators__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3.5rem; align-items: center; }
-  .educators__image img { border-radius: var(--radius); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .educators__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3.5rem; align-items: center; }
+  .educators__image { align-self: start; margin-top: 2.6rem; }
+  .educators__image img { border-radius: var(--radius); width: 100%; height: auto; }
   .educators__text > p { max-width: var(--measure); }
   .educators__links { list-style: none; display: grid; gap: 0.75rem; margin-top: 2rem; }
   .educators__links a, .educators__soon {
@@ -55,6 +56,6 @@
   .educators__links .secondary { font-size: calc(var(--body-size) * 0.9); }
   @media (max-width: 900px) {
     .educators__grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .educators__image img { aspect-ratio: 16 / 9; }
+    .educators__image { margin-top: 0; }
   }
 </style>

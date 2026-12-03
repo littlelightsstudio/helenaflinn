@@ -5,6 +5,8 @@
 // Raster, das wachsen kann: Jede Karte ist ein .portal-card mit Bild oben und Text darunter.
 // .portal-card--wide belegt zwei Spalten (Bild links, Text rechts). Neue Karte = neuen Block
 // einfügen, das Raster (auto-fill, dense) ordnet sie ohne weitere Anpassung ein.
+// Bei drei Spalten ist der Codex zwei Reihen hoch: links Quiz über Downloads, rechts der Codex.
+// So bleibt mit drei Karten keine Lücke. Weitere Karten laufen in die Reihen darunter.
 import codexData from '../../../public/codex-data.json'
 import { links } from '../../data/site'
 import { wallpapers, wallUrl, thumbUrl } from '../../data/downloads'
@@ -70,7 +72,7 @@ const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat ==
       </div>
 
       <!-- Wallpapers: Vorschau, alles Weitere auf /downloads -->
-      <div class="portal-card portal-card--wide portal-card--wall">
+      <div class="portal-card portal-card--wall">
         <span id="downloads" class="anchor" aria-hidden="true"></span>
         <ul class="wall-strip portal-card__media">
           {featured.map((w) => (
@@ -89,15 +91,6 @@ const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat ==
         </div>
       </div>
 
-      <!-- Dream Science, bewusst klein -->
-      <div class="portal-card portal-card--dreams">
-        <img class="portal-card__img" src="/images/clearance/web/dream-engineer.jpg" alt="" width="1200" height="509" loading="lazy">
-        <div class="portal-card__body">
-          <span class="label">Dream Science</span>
-          <h3>Six known types of dream</h3>
-          <p class="secondary">From the ordinary Normal Dream to the trainable Lucid Dream. The Vinaborg Dreamcraft Manual lists a seventh. That entry is sealed.</p>
-        </div>
-      </div>
     </div></div>
   </div>
 </section>
@@ -166,11 +159,25 @@ const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat ==
     .portal-card--wide .portal-card__img { height: 100%; aspect-ratio: auto; min-height: 16rem; }
   }
 
-  /* Codex */
+  /* Drei Spalten: Codex zwei Reihen hoch, Bild oben füllt die Höhe, Liste darunter */
+  @container (min-width: 60rem) {
+    .portal-card--codex { grid-row: span 2; flex-direction: column; }
+    .portal-card--codex > .portal-card__media { flex: 1 1 auto; display: block; min-height: 14rem; position: relative; }
+    .portal-card--codex .portal-card__img { position: absolute; inset: 0; height: 100%; min-height: 0; aspect-ratio: auto; }
+    .portal-card--codex .portal-card__body { flex: 0 0 auto; }
+  }
+
+  /* Codex. Feste Höhe pro Eintrag (Name eine Zeile, Beschreibung genau drei Zeilen),
+     damit "Draw again" die Karte nicht größer oder kleiner macht. */
   .codex-list { list-style: none; display: grid; gap: 0.9rem; margin: 0.4rem 0 0.2rem; }
   .codex-list :global(li) { border-left: 2px solid var(--cat, var(--teal)); padding-left: 0.9rem; display: grid; gap: 0.1rem; }
   .codex-list :global(.codex-list__cat) { font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--cat, var(--teal)); }
-  .codex-list :global(.codex-list__desc) { font-size: calc(var(--body-size) * 0.9); color: var(--text-2); line-height: 1.55; }
+  .codex-list :global(strong) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .codex-list :global(.codex-list__desc) {
+    font-size: calc(var(--body-size) * 0.9); color: var(--text-2); line-height: 1.55;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+    height: calc(3 * 1.55em);
+  }
   .portal-card__actions { margin-top: auto; padding-top: 0.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .portal-card__actions .card__link { margin: 0; padding: 0; }
   .portal-card__shuffle {
@@ -201,7 +208,6 @@ const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat ==
   .wall-strip a { display: block; }
   .wall-strip img { height: 13rem; width: auto; border-radius: 6px; border: 1px solid rgba(232, 227, 218, 0.18); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6); transition: border-color var(--transition), transform var(--transition); }
   .wall-strip a:hover img { border-color: var(--teal); transform: translateY(-6px); }
-  @container (min-width: 40rem) { .portal-card--wide .wall-strip img { height: 11.5rem; } }
   @media (max-width: 420px) { .wall-strip img { height: 11rem; } .wall-strip li { margin: 0 -1.2rem; } }
 
   /* Quiz: Bild füllt die Höhe, die der Codex daneben vorgibt */
