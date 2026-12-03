@@ -18,7 +18,7 @@ export const faq: { label: string; items: FaqItem[] }[] = [
       },
       {
         "q": "What order should I read the books?",
-        "a": "<p><strong>Book 1:</strong> <em><a href=\"/secrets-of-the-night\">Helena Flinn and the Secrets of the Night</a></em> (November 2024)</p>\n<p><strong>Book 2:</strong> <em><a href=\"/flickering-realms\">Helena Flinn and the Flickering Realms</a></em> (Autumn 2025)</p>\n<p><strong>Book 3:</strong> Helena Flinn and the Song of the Ancients (early 2027), the final book of the trilogy</p>\n<p>The books should be read in order. Each builds directly on the previous one. Starting with Book 2 is not recommended and has historically produced confusion and, in at least one documented case, mild distress.</p>",
+        "a": "<p><strong>Book 1:</strong> <em><a href=\"/secrets-of-the-night\">Helena Flinn and the Secrets of the Night</a></em> (November 2024)</p>\n<p><strong>Book 2:</strong> <em><a href=\"/flickering-realms\">Helena Flinn and the Flickering Realms</a></em> (December 2025)</p>\n<p><strong>Book 3:</strong> Helena Flinn and the Song of the Ancients (early 2027), the final book of the trilogy</p>\n<p>The books should be read in order. Each builds directly on the previous one. Starting with Book 2 is not recommended and has historically produced confusion and, in at least one documented case, mild distress.</p>",
         "aside": null
       },
       {
@@ -105,7 +105,7 @@ export const faqSchema = {
       "name": "What order should I read the Helena Flinn books?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Book 1: Helena Flinn and the Secrets of the Night (November 2024). Book 2: Helena Flinn and the Flickering Realms (Autumn 2025). Book 3: Helena Flinn and the Song of the Ancients (early 2027), the final book of the trilogy. The books should be read in order."
+        "text": "Book 1: Helena Flinn and the Secrets of the Night (November 2024). Book 2: Helena Flinn and the Flickering Realms (December 2025). Book 3: Helena Flinn and the Song of the Ancients (early 2027), the final book of the trilogy. The books should be read in order."
       }
     },
     {

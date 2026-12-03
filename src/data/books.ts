@@ -111,7 +111,7 @@ export const book2: BookData = {
   ],
   details: [
     { label: 'Ages', value: '8 to 12 years' },
-    { label: 'Published', value: 'Autumn 2025' },
+    { label: 'Published', value: 'December 2025' },
     { label: 'Formats', value: 'eBook, Paperback, Hardcover' },
     { label: 'Series', value: 'Book 2 of 3' },
   ],
@@ -128,7 +128,7 @@ export const book2: BookData = {
   fans: ['Percy Jackson', 'Fablehaven', 'Nevermoor', 'City of Ember', 'The Spiderwick Chronicles'],
   cta: 'Continue the adventure.',
   isbn: { ebook: '978-3-9505606-1-9', paperback: '978-3-9505606-9-5', hardcover: '978-3-9505606-4-0' },
-  datePublished: '2025-10-01',
+  datePublished: '2025-12',
   ldReview: {
     org: 'LoveReading4Kids',
     body: 'The Helena Flinn Chronicles continue with magic, mystery, teamwork, and the power of dreams. The ending is jaw-dropping and will leave you with lots of questions and keen for the next in the Chronicles.',
