@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Build the teacher page sections and the four PDFs from content.py.
 
-  python3 tools/teachers/build.py           # page + PDFs + thumbnails
-  python3 tools/teachers/build.py --page    # only rewrite teachers.html sections
+  python3 tools/teachers/build.py           # page data + PDFs + thumbnails
+  python3 tools/teachers/build.py --page    # only rewrite the page data
 
 Needs Google Chrome (headless print to PDF) and Pillow (thumbnails).
-Writes: public/teachers.html (between GEN markers), public/downloads/teachers/*.pdf,
+Writes: src/data/teachers.json (read by src/pages/teachers.astro), public/downloads/teachers/*.pdf,
 public/images/young-explorers/web/pdf-*.webp. Print sources go to tools/teachers/pdf/.
 """
-import html, re, subprocess, sys, tempfile
+import html, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -32,128 +32,46 @@ def esc(s):
 # --------------------------------------------------------------- page parts
 
 PDFS = [
-    dict(file="mission-briefing.pdf", thumb="pdf-mission-briefing.webp", name="Mission Briefing",
+    dict(key="briefing", file="helena-flinn-mission-briefing.pdf", thumb="pdf-mission-briefing.webp", name="Mission Briefing",
          who="For teachers", pages="1 page",
          desc="The series on one page: both books, age range, themes, content notes and curriculum links. Everything you need to decide in a minute."),
-    dict(file="field-debrief-training-exercises.pdf", thumb="pdf-field-debrief.webp", name="Field Debrief & Training Exercises",
+    dict(key="debrief", file="helena-flinn-field-debrief-training-exercises.pdf", thumb="pdf-field-debrief.webp", name="Field Debrief & Training Exercises",
          who="For teachers", pages=None,
          desc="All 16 reading sequences with discussion questions and vocabulary, plus writing prompts and classroom activities."),
-    dict(file="dream-essence-design-worksheet.pdf", thumb="pdf-dream-essence.webp", name="Dream Essence Design",
+    dict(key="essence", file="helena-flinn-dream-essence-design-worksheet.pdf", thumb="pdf-dream-essence.webp", name="Dream Essence Design",
          who="Student worksheet", pages="1 page",
          desc="Students invent a new Dream Essence: source plant, where it grows, how it is processed, the feeling it creates and its Bureau classification."),
-    dict(file="bureau-field-report-template.pdf", thumb="pdf-field-report.webp", name="Bureau Field Report",
+    dict(key="report", file="helena-flinn-bureau-field-report-template.pdf", thumb="pdf-field-report.webp", name="Bureau Field Report",
          who="Student worksheet", pages="1 page",
          desc="Students document a creature they invent, in the official Bureau voice: Latin name, habitat, behaviour, field notes and a sketch."),
 ]
 
-DL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>'
-
-
-def downloads_html(page_counts):
-    out = []
-    for p in PDFS:
-        pages = p["pages"] or f"{page_counts.get(p['file'], '?')} pages"
-        size = page_counts.get(p["file"] + ":size", "")
-        out.append(f'''      <a class="pdf-card" href="/downloads/teachers/{p["file"]}" download>
-        <div class="pdf-thumb"><img src="/images/young-explorers/web/{p["thumb"]}" width="420" height="594" alt="" loading="lazy"></div>
-        <div class="pdf-meta">
-          <div class="pdf-for">{esc(p["who"])}</div>
-          <h3 class="pdf-name">{esc(p["name"])}</h3>
-          <p class="pdf-desc">{esc(p["desc"])}</p>
-          <span class="pdf-dl">{DL_ICON} Download PDF &middot; {pages}{(" &middot; " + size) if size else ""}</span>
-        </div>
-      </a>''')
-    return "\n".join(out)
-
-
-def books_html():
-    out = []
-    for i, b in enumerate(BOOKS):
-        facts = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in b["facts"])
-        themes = "".join(f"<li>{esc(t)}</li>" for t in b["themes"])
-        notes = "".join(f"<li>{esc(n)}</li>" for n in b["content_notes"])
-        arc = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in b["arc"])
-        out.append(f'''      <article class="book-overview">
-        <span class="book-overview-label">{b["short"]}</span>
-        <h3 class="book-overview-title"><em>{esc(b["title"])}</em></h3>
-        <p class="book-logline">{esc(b["logline"])}</p>
-        <dl class="book-facts">{facts}</dl>
-        <ul class="theme-chips" aria-label="Themes">{themes}</ul>
-        <details class="more"><summary>Content notes for parents and teachers <span class="spoiler-tag">Contains spoilers</span></summary>
-          <div class="more-body"><ul>{notes}</ul></div></details>
-        <details class="more"><summary>How Helena changes <span class="spoiler-tag">Contains spoilers</span></summary>
-          <div class="more-body"><dl class="arc">{arc}</dl></div></details>
-        <a class="book-guide-link" href="#book-{i+1}" data-book="book-{i+1}">Discussion guide for {b["short"]} &rarr;</a>
-      </article>''')
-    return "\n".join(out)
-
-
-def guide_html():
-    out = ['    <div class="book-toggle" role="tablist" aria-label="Choose a book">']
-    for i, b in enumerate(BOOKS):
-        sel = "true" if i == 0 else "false"
-        ti = "" if i == 0 else ' tabindex="-1"'
-        label = esc(b["title"].replace("Helena Flinn and the ", "The "))
-        out.append(f'      <button class="book-toggle-btn" role="tab" id="tab-book-{i+1}" data-book="book-{i+1}" aria-controls="panel-book-{i+1}" aria-selected="{sel}"{ti}>{b["short"]}: {label}</button>')
-    out.append("    </div>")
-    for i, b in enumerate(BOOKS):
-        out.append(f'    <div class="book-panel" role="tabpanel" id="panel-book-{i+1}" aria-labelledby="tab-book-{i+1}"{"" if i == 0 else " hidden"}>')
-        for n, s in enumerate(b["sequences"], 1):
-            qs = "".join(f'<li><span class="q-type">{esc(t)}</span>{esc(q)}</li>' for t, q in s["questions"])
-            note = f'<p class="teacher-note"><b>Teacher note</b>{esc(s["teacher_note"])}</p>' if s.get("teacher_note") else ""
-            vocab = "".join(f"<dt>{esc(w)}</dt><dd>{esc(d)}</dd>" for w, d in s["vocab"])
-            events = "".join(f"<li>{esc(e)}</li>" for e in s["events"])
-            out.append(f'''      <details class="seq" id="b{i+1}-seq-{n}">
-        <summary class="seq-head"><span class="seq-number">Sequence {n} <span>&middot; {esc(s["chapters"])}</span></span><span class="seq-title">{esc(s["title"])}</span></summary>
-        <div class="seq-body">
-        <ol class="seq-questions">{qs}</ol>
-        {note}
-        <details class="more"><summary>Vocabulary &middot; {len(s["vocab"])} words</summary>
-          <div class="more-body"><dl class="vocab">{vocab}</dl></div></details>
-        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
-          <div class="more-body">
-            <span class="sub">Chapters</span><p>{esc(s["chapter_list"])}</p>
-            <span class="sub">Summary</span><p>{esc(s["summary"])}</p>
-            <span class="sub">Key events (chapter)</span><ul>{events}</ul>
-            <span class="sub">Themes</span><p>{esc(s["themes"])}</p>
-            <span class="sub">Content notes</span><p>{esc(s["notes"])}</p>
-          </div></details>
-        </div>
-      </details>''')
-        out.append("    </div>")
-    return "\n".join(out)
-
-
-def stem_html():
-    return "\n".join(f'''      <div class="stem-card">
-        <div class="stem-subject">{esc(subj)}</div>
-        <h3 class="stem-topic">{esc(topic)}</h3>
-        <p class="stem-desc">{esc(desc)}</p>
-        <p class="stem-connects"><b>Connects to</b>{esc(conn)}</p>
-      </div>''' for subj, topic, desc, conn in STEM)
-
-
-def facts_html():
-    return "\n".join(f"          <tr><td>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in FACT_FICTION)
-
-
-def fill(page, marker, body):
-    pat = re.compile(rf"(<!-- GEN:{marker} -->\n).*?(<!-- /GEN:{marker} -->)", re.S)
-    if not pat.search(page):
-        sys.exit(f"marker {marker} missing in teachers.html")
-    return pat.sub(lambda m: m.group(1) + body + "\n" + m.group(2), page)
-
-
 def build_page(page_counts):
-    p = PUBLIC / "teachers.html"
-    page = p.read_text()
-    page = fill(page, "DOWNLOADS", downloads_html(page_counts))
-    page = fill(page, "BOOKS", books_html())
-    page = fill(page, "GUIDE", guide_html())
-    page = fill(page, "STEM", stem_html())
-    page = fill(page, "FACTS", facts_html())
-    p.write_text(page)
-    print("teachers.html updated")
+    """Page data for src/pages/teachers.astro. Text keeps the *italic* markup."""
+    pdfs = []
+    for p in PDFS:
+        pdfs.append({**p,
+                     "pages": p["pages"] or f"{page_counts.get(p['file'], '?')} pages",
+                     "size": page_counts.get(p["file"] + ":size", "")})
+    books = []
+    for b in BOOKS:
+        books.append({
+            **{k: b[k] for k in ("id", "short", "title", "logline", "themes", "content_notes")},
+            "facts": [list(f) for f in b["facts"]],
+            "arc": [list(a) for a in b["arc"]],
+            "sequences": [{**s, "questions": [list(q) for q in s["questions"]],
+                           "vocab": [list(v) for v in s["vocab"]]} for s in b["sequences"]],
+        })
+    data = {
+        "_note": "Generated by tools/teachers/build.py from content.py. Do not edit by hand.",
+        "books": books,
+        "stem": [dict(zip(("subject", "topic", "desc", "connects"), x)) for x in STEM],
+        "factFiction": [list(x) for x in FACT_FICTION],
+        "pdfs": pdfs,
+    }
+    out = ROOT / "src" / "data" / "teachers.json"
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    print(f"{out.relative_to(ROOT)} updated")
 
 
 # --------------------------------------------------------------- PDFs
@@ -163,14 +81,16 @@ PRINT_CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#1d1830;--soft:#4a4460;--teal:#0f766e;--teal-l:#ccfbf1;--purple:#6d28d9;--line:#d9d4e4;--gold:#a16207}
 html{font-size:10.5pt}
-body{font-family:'Literata',serif;color:var(--ink);line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Atkinson Hyperlegible Next',sans-serif;color:var(--ink);line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .band{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--teal);padding-bottom:2.5mm;margin-bottom:5mm}
-.band span{font-family:'Josefin Sans',sans-serif;font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+.band span{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
 h1{font-family:'Cinzel',serif;font-weight:600;font-size:21pt;letter-spacing:.03em;line-height:1.15}
-.sub{font-family:'Josefin Sans',sans-serif;font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:1.5mm 0 4mm}
+.sub{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:8pt;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:1.5mm 0 4mm}
 h2{font-family:'Cinzel',serif;font-weight:600;font-size:12.5pt;margin:5mm 0 2mm;color:var(--ink)}
 h3{font-family:'Cinzel',serif;font-weight:600;font-size:10.5pt;margin:0 0 1mm}
-.lbl{font-family:'Josefin Sans',sans-serif;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+/* Cinzel hat keine Kursive: Buchtitel gerade, wie auf der Website */
+h1 em,h2 em,h3 em{font-style:normal}
+.lbl{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
 p{margin:0 0 2mm}
 em{font-style:italic}
 ul{padding-left:4.5mm;margin:0 0 2mm}
@@ -179,11 +99,24 @@ li{margin:.6mm 0}
 .aside{font-style:italic;color:var(--soft);border-left:2px solid var(--teal);padding-left:3mm;margin-top:3mm}
 """
 
-FONTS = '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Josefin+Sans:wght@400&display=swap" rel="stylesheet">'
+# Schriften des Relaunchs, lokal aus node_modules (@fontsource), kein Google Fonts nötig.
+FONT_DIR = ROOT / "node_modules" / "@fontsource"
+_FACES = [
+    ("Cinzel", "cinzel/files/cinzel-latin-400-normal.woff2", 400, "normal"),
+    ("Cinzel", "cinzel/files/cinzel-latin-600-normal.woff2", 600, "normal"),
+    ("Atkinson Hyperlegible Next", "atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2", 400, "normal"),
+    ("Atkinson Hyperlegible Next", "atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-italic.woff2", 400, "italic"),
+    ("Atkinson Hyperlegible Next", "atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-600-normal.woff2", 600, "normal"),
+    ("IBM Plex Mono", "ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2", 400, "normal"),
+    ("IBM Plex Mono", "ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2", 500, "normal"),
+]
+FONTS = "<style>" + "".join(
+    f"@font-face{{font-family:'{fam}';src:url('{(FONT_DIR / f).as_uri()}') format('woff2');font-weight:{w};font-style:{st}}}"
+    for fam, f, w, st in _FACES) + "</style>"
 
 
 def doc(title, css, body, foot_left):
-    mb = "font-family:'Josefin Sans',sans-serif;font-size:6.5pt;letter-spacing:.15em;text-transform:uppercase;color:#8a849a;vertical-align:top;padding-top:4mm"
+    mb = "font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:6.5pt;letter-spacing:.06em;text-transform:uppercase;color:#8a849a;vertical-align:top;padding-top:4mm"
     pages = '@bottom-center{content:counter(page) " / " counter(pages);%s}' % mb if "Debrief" in title else ""
     page_css = '@page{@bottom-left{content:"%s";%s}@bottom-right{content:"%s";%s}%s}' % (foot_left.replace("&middot;", "·"), mb, SITE, mb, pages)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{esc(title)}</title>{FONTS}
@@ -202,14 +135,14 @@ h2{margin:3.6mm 0 1.6mm;font-size:11.5pt}
 .box h3{font-size:9.6pt}
 .box .lbl{display:block;margin-bottom:1mm}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:.3mm 3mm;font-size:8.6pt;margin-top:1.5mm}
-.facts dt{font-family:'Josefin Sans',sans-serif;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:.6mm}
+.facts dt{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding-top:.6mm}
 .logline{font-style:italic;font-size:9pt;margin-bottom:1mm}
 .series{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;font-size:8.6pt}
 .series div{background:#f4f1f8;border-radius:2mm;padding:2mm 3mm}
 .chips{display:flex;flex-wrap:wrap;gap:1.2mm;font-size:8.2pt}
 .chips span{border:1px solid #c9b8ec;border-radius:3mm;padding:.5mm 2.5mm}
 .stem{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.6mm 4mm;font-size:8.6pt}
-.stem b{font-family:'Josefin Sans',sans-serif;font-weight:400;font-size:7pt;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);display:block}
+.stem b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-weight:400;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);display:block}
 .notes li{font-size:8.8pt;margin:.3mm 0}
 """
     b1, b2 = BOOKS
@@ -266,7 +199,7 @@ def field_debrief():
 .seq h3{font-size:11pt;margin-bottom:1.5mm}
 ol.q{list-style:none;padding:0;margin:0 0 2mm}
 ol.q li{font-size:9.5pt;margin:0 0 1.2mm}
-ol.q b{font-family:'Josefin Sans',sans-serif;font-weight:400;font-size:6.8pt;letter-spacing:.15em;text-transform:uppercase;color:var(--purple);margin-right:1.5mm}
+ol.q b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-weight:400;font-size:6.8pt;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);margin-right:1.5mm}
 .note{font-size:8.8pt;border-left:2px solid var(--gold);background:#fdf8ec;padding:1.2mm 2.5mm;margin:0 0 2mm}
 .vocab{font-size:8.5pt;color:var(--soft);columns:2;column-gap:6mm}
 .vocab div{break-inside:avoid;margin-bottom:.6mm}
@@ -323,8 +256,11 @@ WS_CSS = """
 .box{border:1px solid #b9b2c9;border-radius:2mm}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
 .check{display:flex;flex-wrap:wrap;gap:2mm 5mm;font-size:9pt}
+.stamp .opts{letter-spacing:.03em;white-space:nowrap}
+.stamp i{display:inline-block;width:2.4mm;height:2.4mm;border:1px solid currentColor;border-radius:.4mm;margin:0 1mm 0 0;vertical-align:-.3mm}
+.stamp i:not(:first-child){margin-left:2mm}
 .check span::before{content:'';display:inline-block;width:3.2mm;height:3.2mm;border:1px solid #6d6680;border-radius:.6mm;margin-right:1.5mm;vertical-align:-.5mm}
-.stamp{border:1.5px solid var(--teal);color:var(--teal);border-radius:2mm;padding:2mm 3mm;font-family:'Josefin Sans',sans-serif;font-size:7pt;letter-spacing:.15em;text-transform:uppercase;line-height:1.6}
+.stamp{border:1.5px solid var(--teal);color:var(--teal);border-radius:2mm;padding:2mm 3mm;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;line-height:1.6}
 .example{font-size:8.6pt;background:#f4f1f8;border-radius:2mm;padding:2mm 3mm;margin-bottom:3.5mm}
 """
 
@@ -369,7 +305,7 @@ def field_report():
 <div class="band"><span>IBMDN Field Archive &middot; Form FR-3</span><span>Young Explorers Programme</span></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6mm">
  <div><h1>Bureau Field Report</h1><div class="sub">Documentation of a nocturnal species</div></div>
- <div class="stamp">Clearance<br><span style="letter-spacing:.05em">&#9744; Public &#9744; Restricted &#9744; Classified</span></div>
+ <div class="stamp">Clearance<br><span class="opts"><i></i>Public <i></i>Restricted <i></i>Classified</span></div>
 </div>
 {who_row()}
 <p class="example"><b>Write like the Bureau:</b> formal, factual, slightly dry. No "I think" and no exclamation marks. Example: <em>"The specimen is approximately the size of a teacup. It is not considered dangerous, although it has been observed to remove buttons from unattended coats."</em></p>

@@ -15,7 +15,7 @@ export const nav = [
   { label: 'The World', href: '/#portal' },
   { label: 'Codex', href: '/codex' },
   { label: 'Downloads', href: '/downloads' },
-  { label: 'About', href: '/#author' },
+  { label: 'Teachers', href: '/teachers' },
   { label: 'Newsletter', href: '/#newsletter' },
 ]
 

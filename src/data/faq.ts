@@ -73,7 +73,7 @@ export const faq: { label: string; items: FaqItem[] }[] = [
       },
       {
         "q": "Are there classroom resources available?",
-        "a": "<p>Resources for teachers and librarians are in development. In the meantime, the <a href=\"/codex\">Nocturne Codex</a> on helenaflinn.com provides rich worldbuilding material suitable for classroom discussion about creative writing, world design, and scientific thinking within fiction.</p>\n<p>If you would like to be notified when classroom materials are available, <a href=\"/#contact\">get in touch</a>.</p>",
+        "a": "<p>Yes. The <a href=\"/teachers\">Young Explorers Programme</a> offers free classroom resources for both books: a discussion guide for all 16 reading sequences with vocabulary for English learners, STEM connections, classroom activities and four printable PDFs, including two student worksheets.</p>\n<p>Michael Sokolar also visits schools and libraries. To arrange a visit, <a href=\"/#contact-visit\">get in touch</a>.</p>",
         "aside": "The Bureau's Education Liaison Office has observed that children who encounter dream engineering in a classroom setting ask, on average, forty-seven percent more questions than anticipated. Lesson plans should be adjusted accordingly."
       }
     ]

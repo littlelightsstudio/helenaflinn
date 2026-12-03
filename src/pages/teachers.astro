@@ -1,0 +1,668 @@
+---
+// Young Explorers Programme: Unterrichtsmaterial für Lehrkräfte und Bibliotheken.
+// Inhalte: tools/teachers/content.py → `python3 tools/teachers/build.py` → src/data/teachers.json
+// (die PDFs baut dasselbe Skript). Hier nur Darstellung, keine Texte zu Büchern oder Sequenzen.
+import Base from '../layouts/Base.astro'
+import Particles from '../components/Particles.astro'
+import data from '../data/teachers.json'
+import { book1, book2 } from '../data/books'
+import { site } from '../data/site'
+
+const DESC = 'Free classroom resources for The Helena Flinn Chronicles (ages 8 to 12): discussion guides for 16 reading sequences, STEM links, activities and printable worksheets for teachers and librarians.'
+
+// *kursiv* → <em>, alles andere escapt
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const md = (s: string) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>')
+
+const covers = [book1.cover, book2.cover]
+const books = data.books.map((b, i) => ({ ...b, cover: covers[i], n: i + 1, tabLabel: b.title.replace('Helena Flinn and the ', 'The ') }))
+const seqCount = books.reduce((n, b) => n + b.sequences.length, 0)
+// PDFs per Schlüssel (briefing, debrief, essence, report), Dateinamen stehen nur in build.py
+const pdfUrl = (key: string) => `/downloads/teachers/${data.pdfs.find((p) => p.key === key)!.file}`
+const two = (n: number) => String(n).padStart(2, '0')
+
+// Farben der STEM-Karten aus der Codex-Palette
+const STEM_COLORS = ['var(--cat-technology)', 'var(--cat-fauna)', 'var(--cat-locations)', 'var(--cat-lore)', 'var(--cat-vinaborg)', 'var(--cat-essences)']
+
+const ACTIVITIES = [
+  {
+    name: 'Design Your Own Dream Essence',
+    desc: 'Students invent a new Dream Essence: its name, the plant or fungus it comes from, where that grows, how it is harvested and processed, the feeling it creates and its Bureau classification. Combines creative writing, scientific classification and emotional vocabulary in one exercise.',
+    tags: ['Creative Writing', 'Science', 'Emotional Vocabulary', 'Ages 8–12'],
+    file: 'essence',
+  },
+  {
+    name: 'Bureau Field Report',
+    desc: 'Students write an archive entry about a creature they invent. It must include a Latin name, a physical description, habitat, behaviour and a Bureau classification note. The challenge: write in the formal, slightly dry Bureau voice. A creative constraint that teaches tone and register.',
+    tags: ['Creative Writing', 'Tone & Register', 'Classification', 'Ages 8–12'],
+    file: 'report',
+  },
+  {
+    name: 'Map Your Hidden City',
+    desc: 'The goblin city of Vinaborg lies beneath Vienna. What could be beneath your school, your town, your city? Students design a hidden underground city with named districts, a purpose for each area and at least one secret. Connects geography, urban planning and creative worldbuilding.',
+    tags: ['Geography', 'Worldbuilding', 'Art & Design', 'Ages 8–12'],
+  },
+]
+
+const JUMP = [
+  ['books', 'The Books'],
+  ['stem', 'STEM'],
+  ['activities', 'Activities'],
+  ['guide', 'Discussion Guide'],
+  ['downloads', 'Downloads'],
+  ['visits', 'Author Visits'],
+]
+
+const pageUrl = `${site.url}/teachers`
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage', '@id': `${pageUrl}#page`, url: pageUrl,
+  name: 'Young Explorers Programme: Teacher Resources', description: DESC, inLanguage: 'en',
+  isPartOf: { '@type': 'WebSite', name: site.name, url: site.url },
+  about: { '@type': 'BookSeries', name: site.name, author: { '@type': 'Person', name: site.author } },
+  audience: { '@type': 'EducationalAudience', educationalRole: 'teacher' },
+  breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Teacher Resources', item: pageUrl },
+  ] },
+}
+
+const DL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>'
+---
+<Base
+  title="Teacher Resources — The Helena Flinn Chronicles | Young Explorers Programme"
+  description={DESC}
+  image="/images/young-explorers/web/explorers-forest.webp"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <header class="tx-head">
+    <picture class="tx-head__img" aria-hidden="true">
+      <source media="(max-width: 900px)" srcset="/images/young-explorers/web/explorers-forest-800.webp">
+      <img src="/images/young-explorers/web/explorers-forest.webp" alt="" width="1376" height="768" fetchpriority="high">
+    </picture>
+    <Particles count={14} />
+    <div class="container tx-head__inner">
+      <div class="tx-head__text">
+        <p class="label">IBMDN · Field Training Division</p>
+        <h1>Young Explorers Programme</h1>
+        <p class="tx-head__lede">Free classroom resources for <em>The Helena Flinn Chronicles</em>: reading guides for both books, STEM links, activities and printable worksheets. For teachers and librarians working with ages 8 to 12.</p>
+        <ul class="tx-stats" aria-label="What is on this page">
+          <li><strong>{seqCount}</strong> reading sequences</li>
+          <li><strong>{data.stem.length}</strong> STEM links</li>
+          <li><strong>{data.pdfs.length}</strong> printable PDFs</li>
+        </ul>
+        <div class="tx-head__cta">
+          <a class="btn btn--primary" href={pdfUrl('briefing')} download>Mission Briefing · PDF</a>
+          <a class="btn btn--ghost" href="#downloads" data-jump>All materials</a>
+        </div>
+      </div>
+
+      <aside class="tx-dossier" aria-label="About this programme">
+        <div class="tx-dossier__bar">
+          <span class="tx-dossier__seal" aria-hidden="true"></span>
+          <span>Educational Deployment Package</span>
+        </div>
+        <div class="tx-dossier__body">
+          <p>The Bureau's Field Training Division has prepared the following materials for deployment in human educational settings. They introduce foundational concepts in a structured environment, where questions can be supervised and misinformation corrected promptly.</p>
+          <dl class="tx-dossier__meta">
+            <div><dt>Clearance</dt><dd>Public</dd></div>
+            <div><dt>Ages</dt><dd>8–12</dd></div>
+            <div><dt>Cost</dt><dd>Free for classroom use</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="tx-bar" aria-label="On this page">
+    <div class="container tx-bar__inner">
+      {JUMP.map(([id, label]) => <a href={`#${id}`} data-jump data-spy={id}>{label}</a>)}
+    </div>
+  </nav>
+
+  <!-- BOOKS -->
+  <section class="section tx-section" id="books">
+    <div class="container">
+      <div class="tx-intro">
+        <p class="label">Mission Overview</p>
+        <h2>The Books at a Glance</h2>
+        <p>Two published books, read in order. Here is what you need to decide whether they suit your class: age range, reading level, themes and content notes.</p>
+      </div>
+      <div class="tx-books">
+        {books.map((b) => (
+          <article class="card tx-book">
+            <div class="tx-book__head">
+              {b.cover && <img class="tx-book__cover" src={b.cover} alt="" width="120" height="180" loading="lazy" />}
+              <div>
+                <p class="label">{b.short}</p>
+                <h3><em>{b.title}</em></h3>
+              </div>
+            </div>
+            <p class="tx-book__logline" set:html={md(b.logline)} />
+            <dl class="tx-facts">
+              {b.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+            <ul class="tx-chips" aria-label="Themes">
+              {b.themes.map((t) => <li>{t}</li>)}
+            </ul>
+            <details class="tx-more">
+              <summary><span class="tx-plus" aria-hidden="true"></span><span class="tx-more__label">Content notes for parents and teachers <span class="tx-spoiler">Spoilers</span></span></summary>
+              <ul class="tx-more__body">{b.content_notes.map((n) => <li set:html={md(n)} />)}</ul>
+            </details>
+            <details class="tx-more">
+              <summary><span class="tx-plus" aria-hidden="true"></span><span class="tx-more__label">How Helena changes <span class="tx-spoiler">Spoilers</span></span></summary>
+              <dl class="tx-more__body tx-arc">{b.arc.map(([k, v]) => <><dt>{k}</dt><dd set:html={md(v)} /></>)}</dl>
+            </details>
+            <div class="card__footer">
+              <a class="card__link" href={`#book-${b.n}`} data-book={`book-${b.n}`}>Discussion guide for {b.short} →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- STEM -->
+  <section class="section tx-section tx-section--deep" id="stem">
+    <div class="container">
+      <div class="tx-intro">
+        <p class="label">STEM Connections</p>
+        <h2>Where the Storyworld Meets the Curriculum</h2>
+        <p>The series is built on one idea: <strong>creativity and emotion work alongside science and logic</strong>, not against them. The storyworld gives natural starting points for science, history and geography. Where the books invent something, we say so.</p>
+      </div>
+      <div class="tx-stem">
+        {data.stem.map((s, i) => (
+          <article class="tx-stem__card" style={`--c: ${STEM_COLORS[i % STEM_COLORS.length]}`}>
+            <p class="label">{s.subject}</p>
+            <h3>{s.topic}</h3>
+            <p class="tx-stem__desc" set:html={md(s.desc)} />
+            <p class="tx-stem__conn"><span class="label label--muted">Connects to</span>{s.connects}</p>
+          </article>
+        ))}
+      </div>
+      <p class="tx-aside"><span class="label">Bureau note</span>Students who encounter dream engineering in a classroom setting demonstrate a forty-seven percent increase in questions asked relative to projections. Lesson plans should be adjusted accordingly.</p>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="section tx-section" id="activities">
+    <div class="container">
+      <div class="tx-intro">
+        <p class="label">Training Exercises</p>
+        <h2>Classroom Activities</h2>
+        <p>Four activities that work with or without the books. Two come with a printable student worksheet.</p>
+      </div>
+      <div class="tx-acts">
+        {ACTIVITIES.map((a) => (
+          <article class="card tx-act">
+            <h3>{a.name}</h3>
+            <p>{a.desc}</p>
+            <ul class="tx-tags">{a.tags.map((t) => <li>{t}</li>)}</ul>
+            {a.file && (
+              <div class="card__footer">
+                <a class="btn btn--ghost btn--small tx-dl" href={pdfUrl(a.file)} download><Fragment set:html={DL} /> Student worksheet · PDF</a>
+              </div>
+            )}
+          </article>
+        ))}
+        <article class="card tx-act tx-act--wide">
+          <h3>The Science of Dreams: Fact vs. Fiction</h3>
+          <p>Students research real sleep science (sleep stages, REM sleep, why we dream) and compare it with dream engineering in the books. What did the author borrow from real science, and what is invented? Start with the examples below, then let students find their own.</p>
+          <div class="tx-ff" role="table" aria-label="Fact vs. fiction examples">
+            <div class="tx-ff__row tx-ff__row--head" role="row">
+              <span role="columnheader" class="label">Real science in the books</span>
+              <span role="columnheader" class="label tx-ff__fic">Invented for the story</span>
+            </div>
+            {data.factFiction.map(([fact, fic]) => (
+              <div class="tx-ff__row" role="row">
+                <span role="cell" set:html={md(fact)} />
+                <span role="cell" set:html={md(fic)} />
+              </div>
+            ))}
+          </div>
+          <ul class="tx-tags">{['Research Skills', 'Sleep Science', 'Compare & Contrast', 'Ages 10–12'].map((t) => <li>{t}</li>)}</ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCUSSION GUIDE -->
+  <section class="section tx-section tx-section--deep" id="guide">
+    <div class="container">
+      <div class="tx-intro">
+        <p class="label">Field Debrief Protocols</p>
+        <h2>Discussion Guide by Reading Sequence</h2>
+        <p>Each book is divided into <strong>eight reading sequences</strong> of three to seven chapters. Open a sequence to see its four discussion questions (comprehension, inference, personal response and a cross-curricular link) and vocabulary for English learners. Chapter numbers work with every edition.</p>
+        <p class="secondary">The summaries inside are written for teachers and contain spoilers. Open them when you plan a lesson, not in front of the class.</p>
+      </div>
+
+      <div class="tx-tabs" role="tablist" aria-label="Choose a book">
+        {books.map((b, i) => (
+          <button class="tx-tab" role="tab" id={`tab-book-${b.n}`} data-book={`book-${b.n}`} aria-controls={`panel-book-${b.n}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <span class="label">{b.short}</span>
+            <span class="tx-tab__title">{b.tabLabel}</span>
+          </button>
+        ))}
+      </div>
+
+      {books.map((b, i) => (
+        <div class="tx-panel" role="tabpanel" id={`panel-book-${b.n}`} aria-labelledby={`tab-book-${b.n}`} hidden={i !== 0}>
+          {b.sequences.map((s, j) => (
+            <details class="tx-seq" id={`b${b.n}-seq-${j + 1}`}>
+              <summary>
+                <span class="tx-seq__num" aria-hidden="true">{two(j + 1)}</span>
+                <span class="tx-seq__head">
+                  <span class="label label--muted">Sequence {j + 1} · {s.chapters}</span>
+                  <span class="tx-seq__title" set:html={md(s.title)} />
+                </span>
+                <span class="tx-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="tx-seq__body">
+                <ol class="tx-qs">
+                  {s.questions.map(([type, q]) => <li><span class="tx-qs__type">{type}</span><span set:html={md(q)} /></li>)}
+                </ol>
+                {s.teacher_note && <p class="tx-note"><span class="label">Teacher note</span><span set:html={md(s.teacher_note)} /></p>}
+                <details class="tx-more">
+                  <summary><span class="tx-plus" aria-hidden="true"></span><span class="tx-more__label">Vocabulary · {s.vocab.length} words</span></summary>
+                  <dl class="tx-more__body tx-vocab">{s.vocab.map(([w, d]) => <div><dt set:html={md(w)} /><dd set:html={md(d)} /></div>)}</dl>
+                </details>
+                <details class="tx-more">
+                  <summary><span class="tx-plus" aria-hidden="true"></span><span class="tx-more__label">Summary and key events <span class="tx-spoiler">For teachers · Spoilers</span></span></summary>
+                  <div class="tx-more__body tx-sum">
+                    <p class="label label--muted">Chapters</p><p set:html={md(s.chapter_list)} />
+                    <p class="label label--muted">Summary</p><p set:html={md(s.summary)} />
+                    <p class="label label--muted">Key events (chapter)</p><ul>{s.events.map((e) => <li set:html={md(e)} />)}</ul>
+                    <p class="label label--muted">Themes</p><p set:html={md(s.themes)} />
+                    <p class="label label--muted">Content notes</p><p set:html={md(s.notes)} />
+                  </div>
+                </details>
+              </div>
+            </details>
+          ))}
+        </div>
+      ))}
+
+      <div class="tx-guide-foot">
+        <a class="btn btn--ghost btn--small tx-dl" href={pdfUrl('debrief')} download><Fragment set:html={DL} /> All {seqCount} sequences as a printable PDF</a>
+      </div>
+      <p class="tx-aside"><span class="label">Bureau note</span>Starting with Sequence 8 is not recommended and has historically produced confusion and, in at least one documented case, mild distress. The Bureau advises sequential progression.</p>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section class="section tx-section" id="downloads">
+    <div class="container">
+      <div class="tx-intro">
+        <p class="label">Field Training Documents</p>
+        <h2>All Materials to Download</h2>
+        <p>Everything from this page as print-ready PDFs in A4, free to copy for classroom use. The two worksheets work on their own, with or without the books.</p>
+      </div>
+      <div class="tx-pdfs">
+        {data.pdfs.map((p) => (
+          <a class="tx-pdf" href={pdfUrl(p.key)} download>
+            <span class="tx-pdf__thumb"><img src={`/images/young-explorers/web/${p.thumb}`} width="420" height="594" alt="" loading="lazy" /></span>
+            <span class="tx-pdf__meta">
+              <span class="label">{p.who}</span>
+              <strong class="tx-pdf__name">{p.name}</strong>
+              <span class="tx-pdf__desc">{p.desc}</span>
+              <span class="tx-pdf__dl"><span class="tx-pdf__get"><Fragment set:html={DL} /> PDF</span><span class="tx-pdf__info">{p.pages}{p.size && ` · ${p.size}`}</span></span>
+            </span>
+          </a>
+        ))}
+      </div>
+      <p class="tx-aside"><span class="label">Bureau note</span>These materials have been reviewed for accuracy. Certain details have been simplified for civilian comprehension. The Bureau does not consider this a compromise. It considers it practical.</p>
+    </div>
+  </section>
+
+  <!-- AUTHOR VISITS -->
+  <section class="section tx-section tx-section--deep" id="visits">
+    <div class="container tx-visit">
+      <figure class="tx-visit__img">
+        <img src="/images/young-explorers/web/explorers-library-01-800.webp" srcset="/images/young-explorers/web/explorers-library-01-800.webp 800w, /images/young-explorers/web/explorers-library-01.webp 1376w" sizes="(max-width: 900px) 100vw, 50vw" width="1376" height="768" alt="A teacher shows a glowing book to a group of children in a library" loading="lazy">
+      </figure>
+      <div>
+        <p class="label">Bureau Representative Deployment</p>
+        <h2>Author Visits</h2>
+        <p><strong>Michael Sokolar</strong> visits schools and libraries to talk about the storyworld, the writing process and where science and imagination meet. Sessions can be tailored to different age groups and class sizes.</p>
+        <ul class="tx-topics">
+          <li>How to build a fictional world</li>
+          <li>Where stories come from</li>
+          <li>The real science behind the fiction</li>
+          <li>What it takes to write a book</li>
+        </ul>
+        <a class="btn btn--primary" href="/#contact-visit">Request a visit</a>
+        <p class="tx-aside"><span class="label">Bureau note</span>Bureau representatives have been trained to handle the volume of questions that typically follows exposure to dream engineering concepts. Nonetheless, a time limit is advisable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tx-section">
+    <div class="container">
+      <div class="tx-cta">
+        <p>The Bureau's Field Training Division trusts these materials will be deployed responsibly. Questions, feedback from your classroom or a request for a visit: the Bureau is prepared to assist.</p>
+        <a class="btn btn--ghost" href="/#contact">Contact the Bureau</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Buch-Reiter im Discussion Guide
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tx-tab')]
+  const guide = document.getElementById('guide')!
+  const lenis = () => (window as any).lenis
+  const OFFSET = -130 // Header + Leiste
+
+  function scrollToEl(el: Element) {
+    const l = lenis()
+    if (l) l.scrollTo(el, { offset: OFFSET })
+    else el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+
+  function showBook(id: string, focus = false) {
+    tabs.forEach((t) => {
+      const on = t.dataset.book === id
+      t.setAttribute('aria-selected', String(on))
+      t.tabIndex = on ? 0 : -1
+      if (on && focus) t.focus()
+    })
+    document.querySelectorAll<HTMLElement>('.tx-panel').forEach((p) => (p.hidden = p.id !== `panel-${id}`))
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { showBook(t.dataset.book!); history.replaceState(null, '', `#${t.dataset.book}`) })
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]
+      showBook(n.dataset.book!, true)
+    })
+  })
+
+  // "Discussion guide for Book N" in den Buchkarten
+  document.querySelectorAll<HTMLAnchorElement>('a[data-book]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation()
+      showBook(a.dataset.book!)
+      history.replaceState(null, '', `#${a.dataset.book}`)
+      scrollToEl(guide)
+    }, true),
+  )
+
+  // Sprunglinks: eigener Abstand wegen der Leiste (Lenis' Ankerabstand reicht hier nicht)
+  document.querySelectorAll<HTMLAnchorElement>('a[data-jump]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      const el = document.querySelector(a.getAttribute('href')!)
+      if (!el) return
+      e.preventDefault(); e.stopPropagation()
+      history.replaceState(null, '', a.getAttribute('href'))
+      scrollToEl(el)
+    }, true),
+  )
+
+  // Direktlinks: #book-2, #b1-seq-3
+  const h = location.hash.slice(1)
+  const seq = h.match(/^b(\d)-seq-\d+$/)
+  if (/^book-\d$/.test(h) && document.getElementById(`tab-${h}`)) {
+    showBook(h)
+    requestAnimationFrame(() => scrollToEl(guide))
+  } else if (seq) {
+    showBook(`book-${seq[1]}`)
+    const d = document.getElementById(h) as HTMLDetailsElement | null
+    if (d) { d.open = true; requestAnimationFrame(() => scrollToEl(d)) }
+  }
+
+  // Geöffnete Sequenz in die Adresse schreiben (zum Teilen)
+  document.querySelectorAll<HTMLDetailsElement>('.tx-seq').forEach((d) =>
+    d.addEventListener('toggle', () => { if (d.open) history.replaceState(null, '', `#${d.id}`) }),
+  )
+
+  // Leiste: aktiven Abschnitt markieren
+  const spyLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')]
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return
+      spyLinks.forEach((l) => l.toggleAttribute('aria-current', l.dataset.spy === en.target.id))
+      const cur = spyLinks.find((l) => l.dataset.spy === en.target.id)
+      cur?.scrollIntoView({ block: 'nearest', inline: 'center' })
+    })
+  }, { rootMargin: '-40% 0px -55% 0px' })
+  spyLinks.forEach((l) => { const s = document.getElementById(l.dataset.spy!); if (s) io.observe(s) })
+</script>
+
+<style>
+  /* Kopf: wie /codex (Bild rechts, Verlauf links, unten in die Seite) */
+  .tx-head {
+    position: relative; overflow: hidden; isolation: isolate;
+    padding: calc(var(--section-y) + 3rem) 0 clamp(2.5rem, 5vw, 4rem);
+    background: var(--void);
+  }
+  .tx-head__img { position: absolute; inset: 0 0 0 auto; width: min(78%, 1500px); z-index: -2; }
+  .tx-head__img img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 45%; }
+  .tx-head::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(90deg, var(--void) 22%, rgba(8, 6, 15, 0.85) 42%, rgba(8, 6, 15, 0.25) 70%, rgba(8, 6, 15, 0.1)),
+      linear-gradient(180deg, rgba(8, 6, 15, 0.55), transparent 25%, transparent 65%, var(--void));
+  }
+  .tx-head__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+  .tx-head h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); margin-bottom: 1rem; text-shadow: 0 2px 24px rgba(8, 6, 15, 0.9); }
+  .tx-head__lede { max-width: 34rem; margin-bottom: 1.5rem; }
+  .tx-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-bottom: 2rem; font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-2); }
+  .tx-stats strong { color: var(--teal-bright); font-weight: 500; margin-right: 0.3rem; font-size: 1rem; }
+  .tx-head__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  /* Dossier-Karte (Nachfolger der Field-Manual-Karte, Form wie das Codex-Terminal) */
+  .tx-dossier { background: rgba(8, 6, 15, 0.82); border: 1px solid var(--teal-line); border-radius: var(--radius); overflow: hidden; backdrop-filter: blur(6px); max-width: 28rem; justify-self: end; }
+  .tx-dossier__bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 1.1rem; background: var(--teal-faint); border-bottom: 1px solid rgba(45, 212, 191, 0.12); font-family: var(--font-label); font-size: 0.7rem; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-2); }
+  .tx-dossier__seal { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--teal); box-shadow: inset 0 0 0 3px var(--void), inset 0 0 0 4px var(--teal-line); }
+  .tx-dossier__body { padding: 1.1rem 1.3rem 1.2rem; }
+  .tx-dossier__body > p { font-size: 0.95rem; line-height: 1.6; font-style: italic; color: var(--text-2); }
+  .tx-dossier__meta { display: grid; gap: 0.35rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px dashed var(--teal-line); font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; }
+  .tx-dossier__meta div { display: flex; gap: 0.75rem; }
+  .tx-dossier__meta dt { color: var(--text-2); min-width: 6.5rem; }
+  .tx-dossier__meta dd { color: var(--teal-bright); }
+
+  /* Sprungleiste (bleibt oben stehen, wie die Codex-Filter) */
+  .tx-bar { position: sticky; top: 3.6rem; z-index: 20; background: rgba(8, 6, 15, 0.94); border-block: 1px solid var(--teal-faint); }
+  .tx-bar__inner { display: flex; gap: 0.4rem; padding-block: 0.65rem; overflow-x: auto; scrollbar-width: none; }
+  .tx-bar__inner::-webkit-scrollbar { display: none; }
+  .tx-bar a {
+    flex: none; font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; letter-spacing: var(--label-track);
+    text-transform: uppercase; text-decoration: none; color: var(--text-2);
+    padding: 0.45rem 0.85rem; border: 1px solid transparent; border-radius: 999px; transition: color var(--transition), border-color var(--transition), background var(--transition);
+  }
+  .tx-bar a:hover { color: var(--teal-bright); border-color: var(--teal-line); }
+  .tx-bar a[aria-current] { color: var(--void); background: var(--teal); }
+
+  /* Abschnitte */
+  .tx-section { scroll-margin-top: 7rem; }
+  .tx-section--deep { background: var(--deep); border-block: 1px solid var(--teal-faint); }
+  .tx-intro { max-width: var(--measure); margin-bottom: 2.5rem; }
+  .tx-intro h2 { margin-bottom: 1rem; }
+
+  /* Bücher */
+  .tx-books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .tx-book { gap: 1.1rem; }
+  .tx-book__head { display: flex; gap: 1.25rem; align-items: center; }
+  .tx-book__head .label { margin-bottom: 0.4rem; }
+  .tx-book__head h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; line-height: 1.3; color: var(--cream); margin: 0; }
+  .tx-book__head h3 em { font-style: normal; }
+  .tx-book__cover { width: 76px; height: auto; border-radius: 3px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); flex: none; }
+  .tx-facts { display: grid; gap: 0; border-block: 1px solid var(--teal-faint); }
+  .tx-facts div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: 0.5rem 0; font-size: 0.95rem; }
+  .tx-facts div + div { border-top: 1px solid rgba(45, 212, 191, 0.05); }
+  .tx-facts dt { font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-2); padding-top: 0.2rem; }
+  .tx-chips, .tx-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tx-chips li, .tx-tags li { font-size: 0.85rem; line-height: 1.45; padding: 0.25rem 0.7rem; border-radius: 0.9rem; background: var(--teal-faint); border: 1px solid rgba(45, 212, 191, 0.14); color: var(--text); }
+
+  /* Aufklapper (gleiche Form wie FAQ) */
+  .tx-more { border-top: 1px solid var(--teal-faint); }
+  .tx-more summary {
+    display: flex; align-items: baseline; gap: 0.8rem; cursor: pointer; list-style: none;
+    padding: 0.75rem 0; font-size: 0.98rem; font-weight: 600; color: var(--cream);
+  }
+  .tx-more summary .tx-plus { top: 0.1rem; }
+  .tx-more__label .tx-spoiler { margin-left: 0.5rem; white-space: nowrap; vertical-align: 0.1em; }
+  .tx-more summary::-webkit-details-marker, .tx-seq summary::-webkit-details-marker { display: none; }
+  .tx-more summary:hover { color: var(--teal-bright); }
+  .tx-more__body { padding: 0 0 1rem 1.55rem; font-size: 0.98rem; }
+  .tx-more__body li + li { margin-top: 0.5rem; }
+  ul.tx-more__body { padding-left: 2.6rem; }
+  .tx-plus { position: relative; flex: 0 0 0.75rem; height: 0.75rem; }
+  .tx-plus::before, .tx-plus::after { content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: var(--teal); transition: transform var(--transition); }
+  .tx-plus::after { transform: rotate(90deg); }
+  details[open] > summary > .tx-plus::after { transform: rotate(0deg); }
+  .tx-spoiler { font-family: var(--font-label); font-size: 0.68rem; font-weight: 500; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--gold); border: 1px solid rgba(212, 168, 71, 0.4); border-radius: 4px; padding: 0.1rem 0.45rem; }
+  .tx-arc dt { font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--teal); margin-top: 0.75rem; }
+  .tx-arc dt:first-child { margin-top: 0; }
+
+  /* STEM */
+  .tx-stem { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .tx-stem__card {
+    display: flex; flex-direction: column; padding: 1.5rem;
+    background: linear-gradient(180deg, var(--mid), var(--deep)); border: 1px solid rgba(45, 212, 191, 0.1); border-top: 2px solid var(--c); border-radius: var(--radius);
+  }
+  .tx-stem__card > .label { color: var(--c); margin-bottom: 0.6rem; }
+  .tx-stem__card h3 { font-size: 1.15rem; color: var(--cream); }
+  .tx-stem__desc { font-size: 0.98rem; line-height: 1.6; }
+  .tx-stem__conn { margin-top: auto !important; padding-top: 1rem; font-size: 0.92rem; color: var(--text-2); }
+  .tx-stem__conn .label { margin-bottom: 0.25rem; }
+
+  /* Bureau-Einschübe */
+  .tx-aside {
+    max-width: var(--measure); margin-top: 2rem !important; padding: 1rem 1.2rem; font-size: 1rem; font-style: italic; color: var(--text-2);
+    border-left: 2px solid var(--teal-line); background: var(--teal-faint); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  .tx-aside .label { font-style: normal; margin-bottom: 0.35rem; }
+
+  /* Aktivitäten */
+  .tx-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .tx-act { gap: 0.9rem; }
+  .tx-act h3 { color: var(--cream); margin: 0; }
+  .tx-act .card__footer { padding-top: 0.25rem; }
+  .tx-act--wide { grid-column: 1 / -1; }
+  .tx-act--wide > p { max-width: var(--measure); }
+  .tx-dl { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .tx-ff { border: 1px solid var(--teal-faint); border-radius: var(--radius-sm); overflow: hidden; }
+  .tx-ff__row { display: grid; grid-template-columns: 1fr 1fr; }
+  .tx-ff__row > span { padding: 0.7rem 1rem; font-size: 0.95rem; line-height: 1.5; }
+  .tx-ff__row > span + span { border-left: 1px solid var(--teal-faint); background: rgba(192, 132, 252, 0.04); }
+  .tx-ff__row + .tx-ff__row { border-top: 1px solid var(--teal-faint); }
+  .tx-ff__row--head { background: var(--deep); }
+  .tx-ff__row--head .label { margin: 0; }
+  .tx-ff__row--head > span + span { background: rgba(192, 132, 252, 0.06); }
+  .tx-ff__fic { color: var(--purple-light); }
+
+  /* Discussion Guide */
+  .tx-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+  .tx-tab {
+    display: grid; gap: 0.2rem; text-align: left; cursor: pointer; font: inherit; color: var(--text-2);
+    padding: 0.9rem 1.2rem; background: transparent; border: 1px solid var(--teal-line); border-radius: var(--radius-sm);
+    transition: border-color var(--transition), background var(--transition), color var(--transition);
+  }
+  .tx-tab .label { margin: 0; color: inherit; }
+  .tx-tab__title { font-family: var(--font-display); font-size: 1.1rem; color: var(--cream); }
+  .tx-tab:hover { border-color: var(--teal); }
+  .tx-tab[aria-selected='true'] { background: var(--mid); border-color: var(--teal); color: var(--teal); box-shadow: inset 0 -2px 0 var(--teal); }
+
+  .tx-panel { border-top: 1px solid var(--teal-faint); }
+  .tx-seq { border-bottom: 1px solid var(--teal-faint); scroll-margin-top: 8rem; }
+  .tx-seq > summary { display: flex; align-items: center; gap: 1.25rem; padding: 1.1rem 0.25rem; cursor: pointer; list-style: none; }
+  .tx-seq > summary:hover .tx-seq__title { color: var(--teal-bright); }
+  .tx-seq__num { font-family: var(--font-display); font-size: 1.6rem; color: var(--teal); opacity: 0.7; min-width: 2.2rem; }
+  .tx-seq__head { flex: 1; display: grid; gap: 0.15rem; }
+  .tx-seq__head .label { margin: 0; }
+  .tx-seq__title { font-size: 1.12rem; font-weight: 600; color: var(--cream); transition: color var(--transition); }
+  .tx-seq[open] { background: linear-gradient(180deg, rgba(45, 212, 191, 0.03), transparent 40%); }
+  .tx-seq[open] .tx-seq__num { opacity: 1; }
+  .tx-seq__body { padding: 0 0.25rem 1.5rem calc(2.2rem + 1.5rem); max-width: calc(var(--measure) + 4rem); }
+  .tx-qs { list-style: none; display: grid; gap: 0.9rem; margin-bottom: 1.25rem; counter-reset: q; }
+  .tx-qs li { display: grid; gap: 0.15rem; }
+  .tx-qs__type { font-family: var(--font-label); font-size: 0.72rem; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--teal); }
+  .tx-note { padding: 0.85rem 1.1rem; margin-bottom: 1rem; background: rgba(212, 168, 71, 0.06); border-left: 2px solid rgba(212, 168, 71, 0.5); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.98rem; }
+  .tx-note .label { color: var(--gold); margin-bottom: 0.3rem; }
+  .tx-vocab { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem 1.5rem; }
+  .tx-vocab dt { font-weight: 600; color: var(--cream); }
+  .tx-vocab dd { font-size: 0.92rem; color: var(--text-2); }
+  .tx-sum .label { margin: 1rem 0 0.25rem; }
+  .tx-sum .label:first-child { margin-top: 0; }
+  .tx-sum p + p { margin-top: 0; }
+  .tx-sum ul { padding-left: 1.1rem; }
+  .tx-guide-foot { margin-top: 1.75rem; }
+
+  /* Downloads */
+  .tx-pdfs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+  .tx-pdf {
+    display: flex; flex-direction: column; text-decoration: none; color: var(--text);
+    background: var(--mid); border: 1px solid rgba(45, 212, 191, 0.12); border-radius: var(--radius); overflow: hidden;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .tx-pdf:hover { border-color: var(--teal-line); transform: translateY(-3px); }
+  .tx-pdf__thumb { display: block; padding: 1.25rem 1.25rem 0; background: radial-gradient(ellipse at 50% 100%, rgba(45, 212, 191, 0.12), transparent 70%), var(--deep); }
+  .tx-pdf__thumb img { border-radius: 3px 3px 0 0; box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.45); aspect-ratio: 420 / 594; object-fit: cover; object-position: top; max-height: 15rem; width: 100%; }
+  .tx-pdf__meta { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.1rem 1.25rem 1.25rem; flex: 1; }
+  .tx-pdf__meta .label { margin: 0; }
+  .tx-pdf__name { font-size: 1.05rem; }
+  .tx-pdf__desc { font-size: 0.92rem; line-height: 1.55; color: var(--text-2); }
+  .tx-pdf__dl { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--teal-faint); font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; }
+  .tx-pdf__get { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--teal-bright); }
+  .tx-pdf__info { color: var(--text-2); white-space: nowrap; font-size: 0.7rem; }
+  .tx-pdf__meta .label + .tx-pdf__name { margin-top: 0.1rem; }
+
+  /* Lesungen */
+  .tx-visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  .tx-visit__img { position: sticky; top: 8rem; }
+  .tx-visit__img img { border-radius: var(--radius); width: 100%; }
+  .tx-topics { list-style: none; display: grid; gap: 0.4rem; margin: 1.25rem 0 1.75rem; }
+  .tx-topics li { padding-left: 1.4rem; position: relative; }
+  .tx-topics li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.55rem; height: 1px; background: var(--teal); }
+
+  .tx-cta { padding: 2rem; text-align: center; background: var(--mid); border: 1px solid var(--teal-line); border-radius: var(--radius); }
+  .tx-cta p { max-width: 56ch; margin: 0 auto 1.5rem; font-style: italic; }
+
+  @media (max-width: 1000px) {
+    .tx-pdfs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tx-stem, .tx-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .tx-head { padding-top: 0; }
+    .tx-head__img { position: relative; inset: auto; display: block; width: 100%; height: 40svh; max-height: 20rem; }
+    .tx-head::before { background: linear-gradient(180deg, rgba(8, 6, 15, 0.5), transparent 4rem, transparent calc(min(40svh, 20rem) - 11.5rem), rgba(8, 6, 15, 0.82) calc(min(40svh, 20rem) - 6rem), var(--void) min(40svh, 20rem)); }
+    .tx-head__inner { margin-top: -9.5rem; grid-template-columns: 1fr; gap: 2rem; }
+    .tx-dossier { justify-self: stretch; max-width: none; }
+    .tx-books, .tx-visit { grid-template-columns: 1fr; }
+    .tx-visit { gap: 2rem; }
+  }
+  @media (max-width: 640px) {
+    .tx-head__cta { flex-wrap: nowrap; gap: 0.5rem; }
+    .tx-head__cta .btn { padding: 0.8rem 0.8rem; font-size: var(--label-size); white-space: nowrap; }
+    .tx-dossier__body > p { display: none; }
+    .tx-dossier__meta { margin-top: 0; padding-top: 0; border-top: 0; }
+    .tx-section .card { padding: 1.25rem; }
+    .tx-stem__card { padding: 1.25rem; }
+    .tx-visit__img { position: static; }
+    .tx-pdf__dl { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+    .tx-stem, .tx-acts { grid-template-columns: 1fr; }
+    .tx-tabs { gap: 0.5rem; }
+    .tx-tab { padding: 0.7rem 0.85rem; }
+    .tx-tab__title { font-size: 0.95rem; line-height: 1.3; }
+    .tx-pdfs { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .tx-pdf__desc { display: none; }
+    .tx-pdf__thumb { padding: 0.75rem 0.75rem 0; }
+    .tx-pdf__meta { padding: 0.85rem; }
+    .tx-facts div { grid-template-columns: 1fr; gap: 0; }
+    .tx-ff__row { grid-template-columns: 1fr; }
+    .tx-ff__row > span + span { border-left: 0; border-top: 1px dashed var(--teal-faint); }
+    .tx-ff__row--head { display: none; }
+    .tx-ff__row > span:first-child::before { content: 'Real · '; font-family: var(--font-label); font-size: 0.7rem; text-transform: uppercase; color: var(--teal); }
+    .tx-ff__row > span + span::before { content: 'Invented · '; font-family: var(--font-label); font-size: 0.7rem; text-transform: uppercase; color: var(--purple-light); }
+    .tx-seq > summary { gap: 0.9rem; }
+    .tx-seq__num { font-size: 1.3rem; min-width: 1.8rem; }
+    .tx-seq__body { padding-left: 0.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tx-plus::after, .tx-pdf { transition: none; }
+    .tx-pdf:hover { transform: none; }
+  }
+</style>
