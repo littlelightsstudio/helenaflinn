@@ -4,7 +4,7 @@
 // Partikel steigen auf. Der Kanaldeckel (Aufzug-Eingang) flammt in zufälligen Abständen auf.
 // Bilder: images-src/hero/ (Originale, nicht im Repo), hier als webp in drei Breiten.
 // Maße: wien 2400×1190, vinaborg 2400×868. Grenze (Überlappung) 0,35 der Wien-Höhe.
-const sizes = '(max-width: 900px) 190vw, 100vw'
+const sizes = '(max-width: 600px) 300vw, (max-width: 900px) 150vw, 100vw'
 const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}.webp ${w}w`).join(', ')
 ---
 <div class="scene" aria-hidden="true">

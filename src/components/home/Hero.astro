@@ -135,16 +135,24 @@ const variant = 'c'
   [data-hero='c'] .hero__book3 { grid-row: 2; }
 
   @media (max-width: 900px) {
-    /* Mobil: Das Bild liegt hinter dem Text. Die Bühne ist 250vw breit und wird so weit unter den Text
+    /* Mobil: Das Bild liegt hinter dem Text. Die Bühne ist 210vw breit (vorher 250vw, Vinaborg kam erst unterhalb des ersten Bildschirms) und wird so weit unter den Text
        geschoben, dass der Himmel hinter dem Text liegt und der Gehsteig mit dem Kanaldeckel knapp darunter.
        Ausschnitt: Kanaldeckel bei ca. 25 % der Breite, beide Kuppeln im Bild. */
     [data-hero='c'] .hero__inner { display: contents; }
-    [data-hero='c'] .hero__text { grid-row: 1; position: relative; z-index: 5; padding: 6rem var(--gutter) 1rem; max-width: none; }
+    [data-hero='c'] .hero__text { grid-row: 1; position: relative; z-index: 5; padding: 4.75rem var(--gutter) 1rem; max-width: none; }
     [data-hero='c'] > :global(.scene) {
-      grid-area: auto; grid-row: 3; z-index: 0; margin-top: calc(-85.5vw + 1.5rem);
+      grid-area: auto; grid-row: 3; z-index: 0; margin-top: calc(-71.8vw + 1.5rem);
       mask-image: linear-gradient(180deg, transparent 0, #000 18%);
     }
-    [data-hero='c'] > :global(.scene) :global(.scene__box) { width: 250vw; margin-left: -75.5vw; }
+    [data-hero='c'] > :global(.scene) :global(.scene__box) { width: 210vw; margin-left: -59.4vw; }
+    @media (max-width: 600px) {
+      /* Handy (Miso, 03.12.2026): stärker gezoomt für mehr Details, Ränder und Stephansdom dürfen weg,
+         der Kanaldeckel bleibt bei ca. 30 % der Breite. Damit Vinaborg trotzdem im ersten Bildschirm liegt,
+         rückt es näher unter den Gehsteig (Oberkante 0,265 statt 0,322 der Bühnenbreite). */
+      [data-hero='c'] > :global(.scene) { margin-top: calc(-102.6vw + 1.5rem); }
+      [data-hero='c'] > :global(.scene) :global(.scene__box) { width: 300vw; margin-left: -90.6vw; aspect-ratio: 2400 / 1504; }
+      [data-hero='c'] > :global(.scene) :global(.scene__vin) { top: 42.3%; }
+    }
     @media (min-width: 601px) {
       /* Tablet: weniger stark vergrößert */
       [data-hero='c'] > :global(.scene) { margin-top: calc(-51.3vw + 1.5rem); }
@@ -154,8 +162,12 @@ const variant = 'c'
       display: block; inset: 0 0 auto 0; height: 34%; mask-image: none;
       background: linear-gradient(180deg, rgba(8, 6, 15, 0.65) 0, rgba(8, 6, 15, 0.35) 60%, transparent);
     }
-    [data-hero='c'] .hero__shelf { grid-row: 2; grid-column: auto; margin: 0.5rem 0 0; padding: 0 var(--gutter); width: 100%; max-width: calc(20rem + 2 * var(--gutter)); position: relative; z-index: 5; justify-self: center; }
-    [data-hero='c'] .hero__actions { gap: 0.7rem; }
+    [data-hero='c'] .hero__shelf { grid-row: 2; grid-column: auto; margin: 0.5rem 0 0; padding: 0 var(--gutter); width: 100%; max-width: calc(18rem + 2 * var(--gutter)); position: relative; z-index: 5; justify-self: center; }
+    /* Mobil (Miso, 03.12.2026): Autor nicht im Label (steht weiter unten), Buttons kleiner und nebeneinander,
+       damit das Bild höher beginnt und man auf den ersten Blick Wien und Vinaborg sieht. */
+    [data-hero='c'] .hero__label-by { display: none; }
+    [data-hero='c'] .hero__actions { gap: 0.6rem; flex-wrap: nowrap; }
+    [data-hero='c'] .hero__actions .btn { flex: 1 1 auto; white-space: nowrap; font-size: 0.72rem; padding: 0.8rem 0.9rem; }
     [data-hero='c'] .hero__shelf .hero__cover:nth-child(2) { transform: none; }
     [data-hero='c'] .hero__book3 { grid-row: 4; }
     [data-hero='c'] .hero__text { padding-bottom: 0.5rem; }
