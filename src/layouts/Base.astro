@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { title, description, image = site.defaultImage, noindex = false } = Astro.props
-const canonical = new URL(Astro.url.pathname.replace(/\/index$/, '/'), site.url).href
+const canonical = new URL(Astro.url.pathname.replace(/\/index(\.html)?$/, '/'), site.url).href
 const ogImage = new URL(image, site.url).href
 ---
 <!doctype html>

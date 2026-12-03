@@ -1,0 +1,203 @@
+---
+// Bühne für Hero-Variante C: Wien oben, Vinaborg darunter, als zwei Parallax-Ebenen.
+// Beim Scrollen bleibt Wien zurück und Vinaborg kommt entgegen. In der Stadt blitzen Lichter,
+// Partikel steigen auf. Der Kanaldeckel (Aufzug-Eingang) flammt in zufälligen Abständen auf.
+// Bilder: images-src/hero/ (Originale, nicht im Repo), hier als webp in drei Breiten.
+// Maße: wien 2400×1190, vinaborg 2400×868. Grenze (Überlappung) 0,35 der Wien-Höhe.
+const sizes = '(max-width: 900px) 190vw, 100vw'
+const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}.webp ${w}w`).join(', ')
+---
+<div class="scene" aria-hidden="true">
+  <div class="scene__box" data-scene>
+    <div class="scene__wien" data-wien>
+      <img src="/images/hero/wien-1600.webp" srcset={set('wien')} sizes={sizes} width="2400" height="1190" alt="" fetchpriority="high">
+      <span class="scene__manhole" data-manhole><i class="scene__glow"></i><i class="scene__beam"></i></span>
+    </div>
+    <div class="scene__vin" data-vin>
+      <img src="/images/hero/vinaborg-1600.webp" srcset={set('vinaborg')} sizes={sizes} width="2400" height="868" alt="" loading="eager">
+    </div>
+    <canvas class="scene__fx" data-fx></canvas>
+  </div>
+</div>
+
+<style>
+  /* Höhe der Bühne: Wien × (1 − 0,35) + Vinaborg = 2400 : 1641,6 */
+  .scene { position: relative; overflow: hidden; }
+  .scene__box { position: relative; width: 100%; aspect-ratio: 2400 / 1641.6; }
+  .scene__wien, .scene__vin { position: absolute; left: 0; width: 100%; will-change: transform; }
+  .scene__wien { top: 0; z-index: 2; }
+  .scene__vin { top: 47.1%; z-index: 1; transform-origin: 50% 100%; }
+  .scene img { display: block; width: 100%; height: auto; }
+  .scene__wien img { mask-image: linear-gradient(to bottom, #000 74%, transparent 94%); }
+  .scene__vin img { mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 80%, transparent 100%); }
+  .scene__fx { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+
+  /* Kanaldeckel: ruhiges Glühen, Ausbrüche kommen per Script */
+  .scene__manhole { position: absolute; left: 40.2%; top: 72.3%; width: 5.5%; aspect-ratio: 3 / 1; transform: translate(-50%, -50%); }
+  .scene__glow {
+    position: absolute; inset: -60% -40%; border-radius: 50%; mix-blend-mode: screen; opacity: 0.6;
+    background: radial-gradient(ellipse, rgba(255, 214, 130, 0.95) 0, rgba(255, 160, 60, 0.55) 30%, rgba(255, 120, 40, 0.15) 55%, transparent 72%);
+    animation: scene-pulse 4.5s ease-in-out infinite;
+  }
+  .scene__beam {
+    position: absolute; left: 50%; bottom: 50%; width: 70%; height: 0; transform: translateX(-50%); opacity: 0;
+    background: linear-gradient(to top, rgba(255, 190, 100, 0.45), rgba(255, 190, 100, 0.12) 40%, transparent);
+    filter: blur(6px); mix-blend-mode: screen;
+  }
+  @keyframes scene-pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.9; } }
+
+  :global(.scene__glint) {
+    position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, #ffd27a 0, rgba(255, 170, 60, 0.55) 35%, transparent 70%);
+    animation: scene-glint var(--d, 5s) ease-in-out var(--delay, 0s) infinite;
+  }
+  :global(.scene__glint--teal) { background: radial-gradient(circle, #9ff5e6 0, rgba(45, 212, 191, 0.5) 35%, transparent 70%); }
+  @keyframes scene-glint {
+    0%, 70%, 100% { opacity: 0; transform: scale(0.6); }
+    78% { opacity: 1; transform: scale(1.5); }
+    86% { opacity: 0.5; transform: scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene__glow { animation: none; }
+    .scene__beam { display: none; }
+    :global(.scene__glint) { animation: none; opacity: 0.6; }
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-scene]')
+  if (box) {
+    const hero = box.closest<HTMLElement>('[data-hero]')
+    const wien = box.querySelector<HTMLElement>('[data-wien]')!
+    const vin = box.querySelector<HTMLElement>('[data-vin]')!
+    const wienImg = wien.querySelector('img')!
+    const glow = box.querySelector<HTMLElement>('.scene__glow')!
+    const beam = box.querySelector<HTMLElement>('.scene__beam')!
+    const cv = box.querySelector<HTMLCanvasElement>('[data-fx]')!
+    const ctx = cv.getContext('2d')!
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    // Wien bleibt beim Scrollen etwas zurück. Vinaborg kommt entgegen, indem es leicht wächst,
+    // mit dem unteren Rand als Anker: so bleibt unten nie ein leerer Streifen, und Wien schiebt
+    // sich nur wenig über die Stadt.
+    const SPEED_W = 0.2
+    const GROW_V = 0.08 // Vinaborg wächst über die Höhe der Bühne um 8 %
+    const CITY = [28, 74, 55, 98] // Stadt im Vinaborg-Bild, in Prozent: x0, x1, y0, y1
+    const MANHOLE = { x: 0.402, y: 0.723 } // im Wien-Bild
+
+    const active = () => hero?.dataset.hero === 'c'
+    let visible = true
+    let wienY = 0
+    let dpr = 1
+    type P = { x: number; y: number; r: number; vy: number; vx: number; life: number; max: number; teal: boolean }
+    const parts: P[] = []
+
+    // Lichter, die in der Stadt aufblitzen
+    for (let i = 0; i < 26; i++) {
+      const g = document.createElement('span')
+      g.className = 'scene__glint' + (Math.random() < 0.2 ? ' scene__glint--teal' : '')
+      g.style.left = `${CITY[0] + Math.random() * (CITY[1] - CITY[0])}%`
+      g.style.top = `${CITY[2] + Math.random() * (CITY[3] - CITY[2])}%`
+      g.style.setProperty('--d', `${3 + Math.random() * 5}s`)
+      g.style.setProperty('--delay', `${-Math.random() * 8}s`)
+      vin.appendChild(g)
+    }
+
+    const size = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      cv.width = box.offsetWidth * dpr
+      cv.height = box.offsetHeight * dpr
+    }
+
+    const onScroll = () => {
+      if (still || !active()) return
+      const y = Math.min(Math.max(window.scrollY, 0), box.offsetHeight)
+      wienY = y * SPEED_W
+      wien.style.transform = `translateY(${wienY}px)`
+      vin.style.transform = `scale(${1 + (y / box.offsetHeight) * GROW_V})`
+    }
+
+    // Partikel in CSS-Pixeln, gezeichnet mit dpr
+    const fromManhole = (burst: boolean): P => {
+      const w = box.offsetWidth
+      return {
+        x: w * MANHOLE.x + (Math.random() - 0.5) * w * 0.044,
+        y: wienImg.offsetHeight * MANHOLE.y + wienY - Math.random() * 4,
+        r: 0.7 + Math.random() * 1.6,
+        vy: (burst ? 0.9 : 0.35) + Math.random() * (burst ? 1.4 : 0.5),
+        vx: (Math.random() - 0.5) * (burst ? 0.6 : 0.25),
+        life: 0, max: 260 + Math.random() * 420, teal: Math.random() < 0.15,
+      }
+    }
+    const fromCity = (): P => {
+      const w = box.offsetWidth, h = box.offsetHeight
+      if (Math.random() < 0.22) return fromManhole(false)
+      return {
+        x: w * (CITY[0] + Math.random() * (CITY[1] - CITY[0])) / 100,
+        y: h * (0.75 + Math.random() * 0.25),
+        r: 0.6 + Math.random() * 1.8, vy: 0.25 + Math.random() * 0.6, vx: (Math.random() - 0.5) * 0.2,
+        life: 0, max: 500 + Math.random() * 700, teal: Math.random() < 0.3,
+      }
+    }
+
+    const tick = () => {
+      requestAnimationFrame(tick)
+      if (!visible || !active()) return
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.clearRect(0, 0, cv.width, cv.height)
+      while (parts.length < 80) parts.push(fromCity())
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i]
+        p.life++
+        p.y -= p.vy
+        p.x += p.vx + Math.sin(p.life / 40) * 0.15
+        if (p.life > p.max || p.y < 0) { parts.splice(i, 1); continue }
+        const a = Math.sin((Math.PI * p.life) / p.max) * 0.8
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.r, 0, 7)
+        ctx.fillStyle = p.teal ? `rgba(120,240,220,${a})` : `rgba(255,190,90,${a})`
+        ctx.shadowBlur = 8
+        ctx.shadowColor = ctx.fillStyle
+        ctx.fill()
+      }
+    }
+
+    // Der Aufzug fährt: zufälliger Abstand, zufällige Stärke.
+    // Meist ein mittleres Aufglühen, manchmal nur ein Flackern, ab und zu ein großer Ausbruch.
+    const flare = () => {
+      setTimeout(flare, 5000 + Math.random() * 15000)
+      if (!visible || !active() || document.hidden) return
+      const r = Math.random(), big = r < 0.3, tiny = r > 0.75
+      const s = big ? 1.5 + Math.random() * 0.4 : tiny ? 1.05 + Math.random() * 0.15 : 1.2 + Math.random() * 0.25
+      const dur = big ? 2400 : tiny ? 900 : 1600
+      const flicker = tiny && Math.random() < 0.6
+        ? [{ opacity: 0.5, transform: 'scale(1)', offset: 0.35 }, { opacity: 1, transform: `scale(${s})`, offset: 0.5 }]
+        : []
+      glow.animate([
+        { opacity: 0.6, transform: 'scale(1)' },
+        { opacity: 1, transform: `scale(${s})`, offset: 0.15 },
+        ...flicker,
+        { opacity: 0.6, transform: 'scale(1)' },
+      ], { duration: dur, easing: 'ease-out' })
+      if (!tiny) beam.animate([
+        { height: '0%', opacity: 0 },
+        { height: `${big ? 900 : 450}%`, opacity: big ? 1 : 0.6, offset: 0.2 },
+        { height: `${big ? 1400 : 700}%`, opacity: 0 },
+      ], { duration: dur + 200, easing: 'ease-out' })
+      const n = big ? 35 + Math.random() * 25 : tiny ? 3 + Math.random() * 5 : 10 + Math.random() * 12
+      setTimeout(() => { for (let i = 0; i < n; i++) parts.push(fromManhole(big)) }, 100)
+    }
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting }).observe(box)
+    if (hero) new MutationObserver(() => { size(); onScroll() }).observe(hero, { attributes: true, attributeFilter: ['data-hero'] })
+    window.addEventListener('resize', size)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    size()
+    onScroll()
+    if (!still) {
+      requestAnimationFrame(tick)
+      setTimeout(flare, 400 + Math.random() * 2600)
+    }
+  }
+</script>

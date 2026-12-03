@@ -1,0 +1,67 @@
+---
+// Abschluss: kurzes Autorenporträt und Newsletter (über /api/subscribe, subscribe-form.js).
+import { links } from '../../data/site'
+---
+<section class="section author" id="author">
+  <span id="about" class="anchor" aria-hidden="true"></span>
+  <div class="container author__grid">
+    <div class="author__bio">
+      <img class="author__photo" src="/images/author/michael-sokolar-headshot-square.jpg" alt="Michael Sokolar" width="600" height="600" loading="lazy">
+      <div>
+        <p class="label">The Author</p>
+        <h2>Michael Sokolar</h2>
+        <p>I live just outside Vienna with my wife and two daughters. By day I run Little Lights Studio, a film and brand agency, and tell stories for other people. The Helena Flinn Chronicles is where I tell one for myself.</p>
+        <p>It began as a short story about goblin engineers manufacturing dreams in a lab. The goblins came first. Then the city beneath Vienna. Then Helena.</p>
+        <p class="author__more"><a class="card__link" href={links.authorSite} target="_blank" rel="noopener">More at michaelsokolar.com →</a></p>
+      </div>
+    </div>
+
+    <div class="card newsletter" id="newsletter">
+      <p class="label">The Author Newsletter</p>
+      <h3>A letter from my desk</h3>
+      <p>How the books get made, what I’m reading, and news on Helena Flinn, including the first look at Book 3.</p>
+      <div id="nl-home-form">
+        <form class="newsletter__form" action="/api/subscribe" method="post" data-subscribe data-hide="#nl-home-form" data-success="#nl-home-ok" data-error-class="newsletter__error">
+          <input type="hidden" name="source" value="helenaflinn">
+          <label class="sr-only" for="nl-home-email">Email address</label>
+          <input class="newsletter__input" id="nl-home-email" type="email" name="fields[email]" placeholder="your@email.com" autocomplete="email" required>
+          <button class="btn btn--primary" type="submit">Subscribe</button>
+        </form>
+        <p class="newsletter__note secondary">No spam. Unsubscribe any time.</p>
+      </div>
+      <div id="nl-home-ok" class="newsletter__ok" hidden>
+        <p><strong>Almost there.</strong> Please check your inbox and confirm your email.</p>
+      </div>
+      <p class="newsletter__arc secondary">Do you review books? <a href="/arc">Apply for the ARC team</a> and read Book 3 before anyone else.</p>
+    </div>
+  </div>
+</section>
+
+<script is:inline src="/subscribe-form.js" defer></script>
+
+<style>
+  .author__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3.5rem; align-items: start; }
+  .author__bio { display: grid; grid-template-columns: 140px 1fr; gap: 2rem; align-items: start; }
+  .author__photo { border-radius: 50%; border: 1px solid var(--teal-line); }
+  .author__bio p:not(.label) { max-width: var(--measure); }
+  .author__more { margin-top: 1.5rem; }
+
+  .newsletter { background: var(--mid); border-color: var(--teal-line); }
+  .newsletter h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .newsletter__form { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+  .newsletter__input {
+    flex: 1 1 14rem; min-width: 0;
+    font-family: var(--font-body); font-size: 1rem; color: var(--cream);
+    background: var(--void); border: 1px solid var(--teal-line); border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+  }
+  .newsletter__input::placeholder { color: var(--text-2); }
+  .newsletter__input:focus { outline: 2px solid var(--teal-bright); outline-offset: 1px; }
+  .newsletter__note { font-size: 0.9rem; margin-top: 0.75rem; }
+  .newsletter__ok { margin-top: 1.5rem; padding: 1rem 1.25rem; border-left: 2px solid var(--teal); background: var(--teal-faint); }
+  .newsletter__arc { font-size: 0.95rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--teal-faint); }
+  :global(.newsletter__error) { font-size: 0.9rem !important; }
+
+  @media (max-width: 960px) { .author__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .author__bio { grid-template-columns: 1fr; } .author__photo { width: 110px; } }
+</style>

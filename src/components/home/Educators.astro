@@ -1,0 +1,60 @@
+---
+// Für Eltern & Lehrkräfte: eigener Streifen unter dem Portal (Brief, Abschnitt 3 und 4).
+---
+<section class="section educators" id="parents">
+  <div class="container educators__grid">
+    <figure class="educators__image">
+      <img src="/images/young-explorers/web/explorers-library-01-800.webp" alt="A class gathered around a reading table in a library" width="800" height="446" loading="lazy">
+    </figure>
+    <div class="educators__text">
+      <p class="label">For Parents &amp; Educators</p>
+      <h2>Is it right for my reader?</h2>
+      <p>Written for ages 8 to 12, and read happily by adults too. The books are about friendship, belonging and courage. There are nightmares and moments of genuine tension, but nothing graphic or gratuitously frightening. No romance, no bad language.</p>
+      <ul class="educators__links">
+        <li>
+          <div class="educators__soon">
+            <span class="label">Young Explorers Programme · Coming soon</span>
+            <strong>Free teacher resources</strong>
+            <span class="secondary">Reading guides for both books, STEM links, classroom activities and printable worksheets.</span>
+          </div>
+        </li>
+        <li>
+          <a href="/faq">
+            <span class="label">The Bureau Answers</span>
+            <strong>Questions from parents</strong>
+            <span class="secondary">Reading order, age, themes and where to buy.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/#contact-visit">
+            <span class="label">Author Visits</span>
+            <strong>Invite Michael to your school</strong>
+            <span class="secondary">Worldbuilding, where stories come from and the real science behind the fiction.</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .educators { background: var(--deep); border-top: 1px solid var(--teal-faint); border-bottom: 1px solid var(--teal-faint); }
+  .educators__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3.5rem; align-items: center; }
+  .educators__image img { border-radius: var(--radius); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .educators__text > p { max-width: var(--measure); }
+  .educators__links { list-style: none; display: grid; gap: 0.75rem; margin-top: 2rem; }
+  .educators__links a, .educators__soon {
+    display: grid; gap: 0.15rem; padding: 1rem 1.25rem; text-decoration: none; color: var(--text);
+    border: 1px solid rgba(45, 212, 191, 0.12); border-radius: var(--radius-sm); background: var(--mid);
+    transition: border-color var(--transition);
+  }
+  .educators__soon { border-style: dashed; background: transparent; }
+  .educators__links a:hover { border-color: var(--teal-line); }
+  .educators__links a:hover strong { color: var(--teal-bright); }
+  .educators__links .label { margin: 0; }
+  .educators__links .secondary { font-size: calc(var(--body-size) * 0.9); }
+  @media (max-width: 900px) {
+    .educators__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .educators__image img { aspect-ratio: 16 / 9; }
+  }
+</style>

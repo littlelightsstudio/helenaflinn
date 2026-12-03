@@ -1,0 +1,78 @@
+---
+import { links } from '../../data/site'
+
+const books = [
+  {
+    no: 'Book One', title: 'Helena Flinn and the Secrets of the Night', start: true,
+    cover: '/images/books/hf1/hf1-ebook-cover.jpg', page: '/secrets-of-the-night', buy: links.book1,
+    text: 'Helena has suffered from sleepless nights and terrible nightmares for as long as she can remember. Then a desperate goblin arrives at her window with a plea for help, and leads her into a hidden steampunk city beneath the streets she grew up on.',
+  },
+  {
+    no: 'Book Two', title: 'Helena Flinn and the Flickering Realms', start: false,
+    cover: '/images/books/hf2/hf2-ebook-cover.jpg', page: '/flickering-realms', buy: links.book2,
+    text: 'Almost a year later, Helena moves between two worlds: an ordinary twelve-year-old by day, a regular in the goblin dream factory by night. But dream essences are losing their power, and a shadowy enemy is at work.',
+  },
+]
+---
+<section class="section books-section" id="books">
+  <div class="container">
+    <p class="label">The Books</p>
+    <h2>Three books. One hidden world.</h2>
+    <div class="books">
+      {books.map((b) => (
+        <article class="card book">
+          <a class="book__cover" href={b.page} tabindex="-1" aria-hidden="true">
+            <img src={b.cover} alt="" width="1600" height="2560" loading="lazy">
+          </a>
+          <div class="book__body">
+            {b.start && <span class="label label--tag">Start here</span>}
+            <span class="label label--muted">{b.no}</span>
+            <h3><a href={b.page}>{b.title}</a></h3>
+            <p>{b.text}</p>
+            <div class="card__footer book__links">
+              <a class="btn btn--primary btn--small" href={b.buy} target="_blank" rel="noopener">Get the book</a>
+              <a class="card__link" href={b.page}>Details & reviews →</a>
+            </div>
+          </div>
+        </article>
+      ))}
+      <article class="card book book--soon">
+        <div class="book__cover" aria-hidden="true">
+          <span class="book__ghost"><span class="label">Cover reveal soon</span></span>
+        </div>
+        <div class="book__body">
+          <span class="label label--muted">Book Three · Early 2027</span>
+          <h3>Helena Flinn and the Song of the Ancients</h3>
+          <p>The trilogy reaches its conclusion. The questions left open in <em>The Flickering Realms</em> find their answers here.</p>
+          <div class="card__footer book__links">
+            <a class="btn btn--ghost btn--small" href="/arc">Join the ARC team</a>
+            <a class="card__link" href="#newsletter">Get notified →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .books { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .book { padding: 0; overflow: hidden; }
+  .book__cover { display: block; background: var(--deep); padding: 1.75rem 1.75rem 0; }
+  .book__cover img { width: 62%; margin: 0 auto; border-radius: 3px 3px 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5); }
+  .book__body { padding: 1.5rem 1.75rem 1.75rem; display: flex; flex-direction: column; flex: 1; }
+  .book__body .label--tag { margin-bottom: 0.75rem; }
+  .book__body .label--muted { margin-bottom: 0.5rem; }
+  .book h3 a { color: inherit; text-decoration: none; }
+  .book h3 a:hover { color: var(--teal-bright); }
+  .book__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .book--soon { border-style: dashed; background: var(--deep); }
+  .book__ghost {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    width: 62%; aspect-ratio: 5 / 8; margin: 0 auto; padding: 1rem;
+    border: 1px dashed rgba(179, 172, 198, 0.45); border-bottom: 0; border-radius: 3px 3px 0 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(45, 212, 191, 0.12), transparent 70%);
+  }
+  .book__ghost .label { margin: 0; }
+  @media (max-width: 960px) { .books { grid-template-columns: 1fr; max-width: 560px; } }
+  @media (max-width: 560px) { .book__cover img, .book__ghost { width: 46%; } }
+</style>

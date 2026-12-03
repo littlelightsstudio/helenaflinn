@@ -12,10 +12,9 @@ export const site = {
 // Höchstens 6 Punkte, in Seitenreihenfolge (Brief, Abschnitt 4).
 export const nav = [
   { label: 'Books', href: '/#books' },
-  { label: 'The World', href: '/#world' },
-  // TODO Schritt 5: auf /codex umstellen, sobald die Codex-Seite steht
-  { label: 'Codex', href: '/test/codex.html' },
-  { label: 'Teachers', href: '/teachers' },
+  { label: 'The World', href: '/#portal' },
+  { label: 'Codex', href: '/codex' },
+  { label: 'Downloads', href: '/downloads' },
   { label: 'About', href: '/#author' },
   { label: 'Newsletter', href: '/#newsletter' },
 ]
@@ -28,4 +27,6 @@ export const links = {
   instagram: 'https://www.instagram.com/michael_sokolar_author/',
   facebook: 'https://www.facebook.com/michaelsokolar.author/',
   goodreads: 'https://www.goodreads.com/series/430828-the-helena-flinn-chronicles',
+  goodreadsBook1: 'https://www.goodreads.com/book/show/219878883-helena-flinn-and-the-secrets-of-the-night',
+  codex: '/codex',
 }
