@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro'
 import Particles from '../components/Particles.astro'
 import codexData from '../../public/codex-data.json'
 import { site } from '../data/site'
+import { codexSlug } from '../data/codex'
 
 const DESC = 'Explore the storyworld of The Helena Flinn Chronicles: dream goblins, underground Vienna and the creatures that shape your sleep. The field archive for fans of the series.'
 
@@ -25,7 +26,7 @@ const sealed = entries.filter((e) => e.classified).length
 // Quelle aus dem Tag ("Fauna — Kornelius Flinn's Journal" → "Kornelius Flinn's Journal")
 const source = (e: Entry) => (e.tag.includes(' — ') ? e.tag.split(' — ').slice(1).join(' — ') : '')
 // Sprungziel pro Eintrag: /codex#dusk-fawn öffnet die Akte direkt
-const slug = (e: Entry) => e.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const slug = (e: Entry) => codexSlug(e.name)
 
 // Strukturierte Daten: der Codex als Begriffssammlung der Serie, nur freigegebene Einträge
 const pageUrl = `${site.url}/codex`
