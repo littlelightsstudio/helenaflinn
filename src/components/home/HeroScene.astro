@@ -18,6 +18,8 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
     </div>
     <canvas class="scene__fx" data-fx></canvas>
   </div>
+  <!-- Nur im mobilen Abstieg sichtbar (Hero.astro): erscheint unten in Vinaborg -->
+  <p class="scene__caption"><span class="label">Vinaborg</span><span class="scene__caption-line">The goblin city beneath Vienna.</span></p>
 </div>
 
 <style>
@@ -30,6 +32,7 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
   .scene img { display: block; width: 100%; height: auto; }
   .scene__wien img { mask-image: linear-gradient(to bottom, #000 74%, transparent 94%); }
   .scene__vin img { mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 80%, transparent 100%); }
+  .scene__caption { display: none; }
   .scene__fx { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
 
   /* Kanaldeckel: ruhiges Glühen, Ausbrüche kommen per Script */
@@ -93,6 +96,8 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
     // Test „Abstieg“ (nur mit ?descent am Handy, Attribut setzt Hero.astro)
     const descent = !!hero?.hasAttribute('data-descent')
     const stage = box.parentElement!
+    // Scroll-gesteuerte CSS-Animation (läuft synchron zum Finger, Safari 26+). Sonst bewegt das Script.
+    const cssDriven = descent && CSS.supports('animation-timeline: scroll()')
     let fired = false
     let dpr = 1
     type P = { x: number; y: number; r: number; vy: number; vx: number; life: number; max: number; teal: boolean }
@@ -125,22 +130,26 @@ const set = (n: string) => [1000, 1600, 2400].map((w) => `/images/hero/${n}-${w}
       const top = hero!.getBoundingClientRect().top + window.scrollY
       const sh = stage.offsetHeight
       const b3Top = b3.getBoundingClientRect().top + window.scrollY - top
-      // Fahrt endet bei 72 % der Strecke bis zur Buch-3-Leiste, danach steht Vinaborg noch eine Weile
-      geo = { top, sh, h: box.offsetHeight, d: Math.max(1, (b3Top - sh) * 0.72) }
+      // Fahrt endet bei 85 % der Strecke bis zur Buch-3-Leiste, danach steht Vinaborg kurz mit Schriftzug
+      geo = { top, sh, h: box.offsetHeight, d: Math.max(1, (b3Top - sh) * 0.85) }
+      hero!.style.setProperty('--dt', `${top}px`)
+      hero!.style.setProperty('--de', `${top + geo.d}px`)
+      hero!.style.setProperty('--dc', `${top + geo.d * 0.75}px`)
     }
     let queued = false
     const applyDescent = () => {
       queued = false
       const { top, sh, h, d } = geo
       const p = Math.min(Math.max((window.scrollY - top) / d, 0), 1)
+      wienY = -p * sh * 0.385
+      if (p > 0.12 && !fired) { fired = true; burst(true) }
+      if (p < 0.05) fired = false
+      if (cssDriven) return
       // Wien hebt sich wie ein Deckel nach oben weg, Vinaborg wächst (Anker unten) und rückt in die Bildmitte
       box.style.transform = `translate3d(0, ${-p * (Math.max(0, h - sh) + sh * 0.08)}px, 0)`
-      wienY = -p * sh * 0.385
       wien.style.transform = `translate3d(0, ${wienY}px, 0)`
       vin.style.transform = `scale(${1 + p * 0.55})`
       stage.style.setProperty('--shade', String(Math.max(0, 1 - p * 2.5)))
-      if (p > 0.12 && !fired) { fired = true; burst(true) }
-      if (p < 0.05) fired = false
     }
     const onDescent = () => {
       if (!queued) { queued = true; requestAnimationFrame(applyDescent) }

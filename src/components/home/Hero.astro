@@ -167,7 +167,37 @@ const variant = 'c'
       [data-hero='c'][data-descent] .hero__text { margin-top: -100svh; }
       /* Covers im Abstieg ausgeblendet (Miso: mobil zu viel, die Bücher kommen gleich danach) */
       [data-hero='c'][data-descent] .hero__shelf { display: none; }
-      [data-hero='c'][data-descent] .hero__book3 { margin-top: 170svh; }
+      [data-hero='c'][data-descent] .hero__book3 { margin-top: 150svh; }
+      /* Schriftzug in Vinaborg am Ende der Fahrt (Miso: unten sonst zu leer) */
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__caption) {
+        display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+        position: absolute; left: 0; right: 0; top: 24%; z-index: 6; margin: 0; padding: 0 var(--gutter);
+        text-align: center; text-shadow: 0 2px 16px rgba(8, 6, 15, 0.95); opacity: 0;
+      }
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__caption .label) { margin: 0; color: var(--gold, #d4a847); }
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__caption-line) { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.25; color: var(--cream); }
+
+      /* Bewegung als scroll-gesteuerte Animation: läuft auf der Grafikeinheit, synchron zum Finger.
+         Start/Ende (--dt, --de, --dc) misst das Script. Ohne Unterstützung bewegt das Script die Ebenen. */
+      @supports (animation-timeline: scroll()) {
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__box),
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__wien),
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__vin),
+        [data-hero='c'][data-descent] > :global(.scene)::after {
+          animation-timing-function: linear; animation-fill-mode: both;
+          animation-timeline: scroll(root); animation-range: var(--dt, 0px) var(--de, 700px);
+        }
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__box) { animation-name: descent-box; }
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__wien) { animation-name: descent-wien; }
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__vin) { animation-name: descent-vin; }
+        [data-hero='c'][data-descent] > :global(.scene)::after { animation-name: descent-shade; opacity: 1; }
+        /* Name in eigener Regel: sonst fasst der Minifier alles zu einer ungültigen Kurzform zusammen */
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__caption) {
+          animation-timing-function: linear; animation-fill-mode: both;
+          animation-timeline: scroll(root); animation-range: var(--dc, 500px) var(--de, 700px);
+        }
+        [data-hero='c'][data-descent] > :global(.scene) > :global(.scene__caption) { animation-name: descent-caption; }
+      }
     }
     @media (min-width: 601px) {
       /* Tablet: weniger stark vergrößert */
@@ -192,6 +222,12 @@ const variant = 'c'
   @media (max-width: 900px) {
     .hero__shelf { max-width: 420px; }
   }
+  /* Abstieg: Bühnenhöhe 340vw × 0,684 = 232,6vw, am Ende 8 % des Fensters über den unteren Rand hinaus */
+  @keyframes descent-box { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-232.6vw + 92svh), 0); } }
+  @keyframes descent-wien { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -38.5svh, 0); } }
+  @keyframes descent-vin { from { transform: scale(1); } to { transform: scale(1.55); } }
+  @keyframes descent-shade { 0% { opacity: 1; } 40%, 100% { opacity: 0; } }
+  @keyframes descent-caption { from { opacity: 0; transform: translateY(0.8rem); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
     .hero__cover:hover, [data-hero='c'] .hero__shelf .hero__cover:nth-child(2):hover { transform: none; }
   }
