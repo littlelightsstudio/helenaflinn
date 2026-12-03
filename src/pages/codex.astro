@@ -309,7 +309,7 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
   .cx-term.is-booting .cx-line { opacity: 0; transform: translateY(4px); }
   .cx-term__body .cx-line { margin: 0; transition: opacity 0.35s ease, transform 0.35s ease; }
   .cx-term__body .cx-prompt { margin-top: 0.5rem; }
-  .cx-line.is-on { opacity: 1; transform: none; }
+  .cx-term.is-booting .cx-line.is-on { opacity: 1; transform: none; }
   /* Punkte „tippen“ während der Verbindung */
   .cx-term.is-booting .cx-dots { display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; animation: cx-dots 0.8s steps(3, end) 0.65s forwards; }
   @keyframes cx-dots { to { width: 3ch; } }
