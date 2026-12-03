@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Build the teacher page sections and the four PDFs from content.py.
 
-  python3 tools/teachers/build.py           # page + PDFs + thumbnails
-  python3 tools/teachers/build.py --page    # only rewrite teachers.html sections
+  python3 tools/teachers/build.py           # page data + PDFs + thumbnails
+  python3 tools/teachers/build.py --page    # only rewrite the page data
 
 Needs Google Chrome (headless print to PDF) and Pillow (thumbnails).
-Writes: public/teachers.html (between GEN markers), public/downloads/teachers/*.pdf,
+Writes: src/data/teachers.json (read by src/pages/teachers.astro), public/downloads/teachers/*.pdf,
 public/images/young-explorers/web/pdf-*.webp. Print sources go to tools/teachers/pdf/.
 """
-import html, re, subprocess, sys, tempfile
+import html, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -46,114 +46,32 @@ PDFS = [
          desc="Students document a creature they invent, in the official Bureau voice: Latin name, habitat, behaviour, field notes and a sketch."),
 ]
 
-DL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>'
-
-
-def downloads_html(page_counts):
-    out = []
-    for p in PDFS:
-        pages = p["pages"] or f"{page_counts.get(p['file'], '?')} pages"
-        size = page_counts.get(p["file"] + ":size", "")
-        out.append(f'''      <a class="pdf-card" href="/downloads/teachers/{p["file"]}" download>
-        <div class="pdf-thumb"><img src="/images/young-explorers/web/{p["thumb"]}" width="420" height="594" alt="" loading="lazy"></div>
-        <div class="pdf-meta">
-          <div class="pdf-for">{esc(p["who"])}</div>
-          <h3 class="pdf-name">{esc(p["name"])}</h3>
-          <p class="pdf-desc">{esc(p["desc"])}</p>
-          <span class="pdf-dl">{DL_ICON} Download PDF &middot; {pages}{(" &middot; " + size) if size else ""}</span>
-        </div>
-      </a>''')
-    return "\n".join(out)
-
-
-def books_html():
-    out = []
-    for i, b in enumerate(BOOKS):
-        facts = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in b["facts"])
-        themes = "".join(f"<li>{esc(t)}</li>" for t in b["themes"])
-        notes = "".join(f"<li>{esc(n)}</li>" for n in b["content_notes"])
-        arc = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in b["arc"])
-        out.append(f'''      <article class="book-overview">
-        <span class="book-overview-label">{b["short"]}</span>
-        <h3 class="book-overview-title"><em>{esc(b["title"])}</em></h3>
-        <p class="book-logline">{esc(b["logline"])}</p>
-        <dl class="book-facts">{facts}</dl>
-        <ul class="theme-chips" aria-label="Themes">{themes}</ul>
-        <details class="more"><summary>Content notes for parents and teachers <span class="spoiler-tag">Contains spoilers</span></summary>
-          <div class="more-body"><ul>{notes}</ul></div></details>
-        <details class="more"><summary>How Helena changes <span class="spoiler-tag">Contains spoilers</span></summary>
-          <div class="more-body"><dl class="arc">{arc}</dl></div></details>
-        <a class="book-guide-link" href="#book-{i+1}" data-book="book-{i+1}">Discussion guide for {b["short"]} &rarr;</a>
-      </article>''')
-    return "\n".join(out)
-
-
-def guide_html():
-    out = ['    <div class="book-toggle" role="tablist" aria-label="Choose a book">']
-    for i, b in enumerate(BOOKS):
-        sel = "true" if i == 0 else "false"
-        ti = "" if i == 0 else ' tabindex="-1"'
-        label = esc(b["title"].replace("Helena Flinn and the ", "The "))
-        out.append(f'      <button class="book-toggle-btn" role="tab" id="tab-book-{i+1}" data-book="book-{i+1}" aria-controls="panel-book-{i+1}" aria-selected="{sel}"{ti}>{b["short"]}: {label}</button>')
-    out.append("    </div>")
-    for i, b in enumerate(BOOKS):
-        out.append(f'    <div class="book-panel" role="tabpanel" id="panel-book-{i+1}" aria-labelledby="tab-book-{i+1}"{"" if i == 0 else " hidden"}>')
-        for n, s in enumerate(b["sequences"], 1):
-            qs = "".join(f'<li><span class="q-type">{esc(t)}</span>{esc(q)}</li>' for t, q in s["questions"])
-            note = f'<p class="teacher-note"><b>Teacher note</b>{esc(s["teacher_note"])}</p>' if s.get("teacher_note") else ""
-            vocab = "".join(f"<dt>{esc(w)}</dt><dd>{esc(d)}</dd>" for w, d in s["vocab"])
-            events = "".join(f"<li>{esc(e)}</li>" for e in s["events"])
-            out.append(f'''      <details class="seq" id="b{i+1}-seq-{n}">
-        <summary class="seq-head"><span class="seq-number">Sequence {n} <span>&middot; {esc(s["chapters"])}</span></span><span class="seq-title">{esc(s["title"])}</span></summary>
-        <div class="seq-body">
-        <ol class="seq-questions">{qs}</ol>
-        {note}
-        <details class="more"><summary>Vocabulary &middot; {len(s["vocab"])} words</summary>
-          <div class="more-body"><dl class="vocab">{vocab}</dl></div></details>
-        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
-          <div class="more-body">
-            <span class="sub">Chapters</span><p>{esc(s["chapter_list"])}</p>
-            <span class="sub">Summary</span><p>{esc(s["summary"])}</p>
-            <span class="sub">Key events (chapter)</span><ul>{events}</ul>
-            <span class="sub">Themes</span><p>{esc(s["themes"])}</p>
-            <span class="sub">Content notes</span><p>{esc(s["notes"])}</p>
-          </div></details>
-        </div>
-      </details>''')
-        out.append("    </div>")
-    return "\n".join(out)
-
-
-def stem_html():
-    return "\n".join(f'''      <div class="stem-card">
-        <div class="stem-subject">{esc(subj)}</div>
-        <h3 class="stem-topic">{esc(topic)}</h3>
-        <p class="stem-desc">{esc(desc)}</p>
-        <p class="stem-connects"><b>Connects to</b>{esc(conn)}</p>
-      </div>''' for subj, topic, desc, conn in STEM)
-
-
-def facts_html():
-    return "\n".join(f"          <tr><td>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in FACT_FICTION)
-
-
-def fill(page, marker, body):
-    pat = re.compile(rf"(<!-- GEN:{marker} -->\n).*?(<!-- /GEN:{marker} -->)", re.S)
-    if not pat.search(page):
-        sys.exit(f"marker {marker} missing in teachers.html")
-    return pat.sub(lambda m: m.group(1) + body + "\n" + m.group(2), page)
-
-
 def build_page(page_counts):
-    p = PUBLIC / "teachers.html"
-    page = p.read_text()
-    page = fill(page, "DOWNLOADS", downloads_html(page_counts))
-    page = fill(page, "BOOKS", books_html())
-    page = fill(page, "GUIDE", guide_html())
-    page = fill(page, "STEM", stem_html())
-    page = fill(page, "FACTS", facts_html())
-    p.write_text(page)
-    print("teachers.html updated")
+    """Page data for src/pages/teachers.astro. Text keeps the *italic* markup."""
+    pdfs = []
+    for p in PDFS:
+        pdfs.append({**p,
+                     "pages": p["pages"] or f"{page_counts.get(p['file'], '?')} pages",
+                     "size": page_counts.get(p["file"] + ":size", "")})
+    books = []
+    for b in BOOKS:
+        books.append({
+            **{k: b[k] for k in ("id", "short", "title", "logline", "themes", "content_notes")},
+            "facts": [list(f) for f in b["facts"]],
+            "arc": [list(a) for a in b["arc"]],
+            "sequences": [{**s, "questions": [list(q) for q in s["questions"]],
+                           "vocab": [list(v) for v in s["vocab"]]} for s in b["sequences"]],
+        })
+    data = {
+        "_note": "Generated by tools/teachers/build.py from content.py. Do not edit by hand.",
+        "books": books,
+        "stem": [dict(zip(("subject", "topic", "desc", "connects"), x)) for x in STEM],
+        "factFiction": [list(x) for x in FACT_FICTION],
+        "pdfs": pdfs,
+    }
+    out = ROOT / "src" / "data" / "teachers.json"
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    print(f"{out.relative_to(ROOT)} updated")
 
 
 # --------------------------------------------------------------- PDFs

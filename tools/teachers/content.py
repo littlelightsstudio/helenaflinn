@@ -40,7 +40,7 @@ BOOKS = [
       "Teasing: a classmate calls Helena \"Lepsy\", from narcolepsy. Later Helena helps that same classmate.",
       "Scary dream imagery: Helena's dreams are seen through the eyes of a hunting shadow creature. Camp children describe folklore monsters.",
       "Peril: a goblin friend is captured while Helena has to run away alone at night; later the children are surrounded in a dark tower and Helena panics. Both are resolved with help from an adult and her friends.",
-      "Helena goes on night-time adventures without her parents knowing and keeps the nocturnal world a secret from her family. The secrecy is not fully resolved in Book 1.",
+      "Helena keeps her night-time adventures secret from her parents, which the story treats as a real dilemma. The secrecy is not fully resolved in Book 1.",
       "Sadness and guilt after the capture. A therapist briefly mentions her parents' divorce.",
       "No romance, no swearing, no graphic violence.",
     ],
