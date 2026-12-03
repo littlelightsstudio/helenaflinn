@@ -39,9 +39,9 @@ app.get('/health', (_req, res) => res.json({ ok: true }))
 app.get('/api/config', metaConfig)
 app.use('/api', subscribeRouter())
 
-// Noch nicht veröffentlicht: /teachers geht erst nach dem Relaunch live (Miso, 03.12.2026).
-// Zum Freischalten diese Liste leeren und Nav-Link in src/data/site.ts sowie Sitemap ergänzen.
-const UNRELEASED = [/^\/teachers(\.html)?\/?$/, /^\/downloads\/teachers\//]
+// Noch nicht veröffentlichte Pfade liefern 404 (Liste von regulären Ausdrücken).
+// /teachers ist seit 03.12.2026 live.
+const UNRELEASED = []
 app.use((req, res, next) => {
   if (UNRELEASED.some((re) => re.test(req.path))) return res.status(404).sendFile(NOT_FOUND)
   next()
