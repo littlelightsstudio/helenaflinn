@@ -8,6 +8,8 @@
 // Bei drei Spalten ist der Codex zwei Reihen hoch: links Quiz über Downloads, rechts der Codex.
 // So bleibt mit drei Karten keine Lücke. Weitere Karten laufen in die Reihen darunter.
 import codexData from '../../../public/codex-data.json'
+import { links } from '../../data/site'
+import { codexSlug } from '../../data/codex'
 import { wallpapers, wallUrl, thumbUrl } from '../../data/downloads'
 
 // Codex: nur freigegebene Einträge, ohne Klassifiziertes. Drei werden im Browser zufällig gezogen,
@@ -19,7 +21,7 @@ const catLabel: Record<string, string> = {
 type Entry = { cat: string; name: string; desc: string; classified: boolean }
 const pool = (codexData as Entry[])
   .filter((e) => !e.classified && catLabel[e.cat])
-  .map((e) => ({ cat: e.cat, label: catLabel[e.cat], name: e.name, desc: e.desc }))
+  .map((e) => ({ cat: e.cat, label: catLabel[e.cat], name: e.name, desc: e.desc, href: `${links.codex}#${codexSlug(e.name)}` }))
 const featured = wallpapers.filter((w) => w.featured && w.device === 'Phone').slice(0, 3)
 
 const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat === 'essence'), pool.find((e) => e.cat === 'location')]
@@ -48,9 +50,9 @@ const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat ==
       <!-- Codex -->
       <div class="portal-card portal-card--wide portal-card--codex">
         <span id="codex" class="anchor" aria-hidden="true"></span>
-        <div class="portal-card__media">
+        <a class="portal-card__media" href={links.codex} tabindex="-1" aria-hidden="true">
           <img class="portal-card__img" src="/images/portal/codex-archive-800.webp" srcset="/images/portal/codex-archive-800.webp 800w, /images/portal/codex-archive-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 480px" alt="" width="800" height="600" loading="lazy">
-        </div>
+        </a>
         <div class="portal-card__body">
           <span class="label">Nocturne Codex · Field Archive</span>
           <h3>Three files from the archive</h3>
@@ -58,13 +60,13 @@ const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat ==
             {first.map((e) => (
               <li data-cat={e.label.toLowerCase()}>
                 <span class="codex-list__cat">{e.label}</span>
-                <strong>{e.name}</strong>
+                <a class="codex-list__name" href={e.href}>{e.name}</a>
                 <span class="codex-list__desc">{e.desc}</span>
               </li>
             ))}
           </ul>
           <div class="portal-card__actions">
-            <!-- Link auf /codex folgt, wenn die Codex-Seite überarbeitet ist -->
+            <a class="card__link" href={links.codex}>Open the Codex →</a>
             <button class="portal-card__shuffle" type="button" id="codex-shuffle" hidden>Draw again</button>
           </div>
         </div>
@@ -97,7 +99,7 @@ const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat ==
 <script type="application/json" id="codex-pool" set:html={JSON.stringify(pool)} />
 
 <script>
-  type E = { cat: string; label: string; name: string; desc: string }
+  type E = { cat: string; label: string; name: string; desc: string; href: string }
   const pool: E[] = JSON.parse(document.getElementById('codex-pool')?.textContent || '[]')
   const list = document.getElementById('codex-preview')
   const btn = document.getElementById('codex-shuffle') as HTMLButtonElement | null
@@ -115,7 +117,7 @@ const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat ==
       const li = document.createElement('li')
       li.dataset.cat = e.label.toLowerCase()
       const cat = Object.assign(document.createElement('span'), { className: 'codex-list__cat', textContent: e.label })
-      const name = Object.assign(document.createElement('strong'), { textContent: e.name })
+      const name = Object.assign(document.createElement('a'), { className: 'codex-list__name', href: e.href, textContent: e.name })
       const desc = Object.assign(document.createElement('span'), { className: 'codex-list__desc', textContent: e.desc })
       li.append(cat, name, desc)
       return li
@@ -171,7 +173,8 @@ const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat ==
   .codex-list { list-style: none; display: grid; gap: 0.9rem; margin: 0.4rem 0 0.2rem; }
   .codex-list :global(li) { border-left: 2px solid var(--cat, var(--teal)); padding-left: 0.9rem; display: grid; gap: 0.1rem; }
   .codex-list :global(.codex-list__cat) { font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--cat, var(--teal)); }
-  .codex-list :global(strong) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .codex-list :global(.codex-list__name) { font-weight: 700; color: var(--cream); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .codex-list :global(.codex-list__name:hover) { color: var(--teal-bright); text-decoration: underline; text-underline-offset: 3px; }
   .codex-list :global(.codex-list__desc) {
     font-size: calc(var(--body-size) * 0.9); color: var(--text-2); line-height: 1.55;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
