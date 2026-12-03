@@ -1,0 +1,101 @@
+---
+// FAQ "The Bureau Answers". Inhalte und Schema in src/data/faq.ts.
+import Base from '../layouts/Base.astro'
+import Particles from '../components/Particles.astro'
+import { faq, faqSchema } from '../data/faq'
+
+const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+---
+<Base
+  title="The Bureau Answers — FAQ | The Helena Flinn Chronicles"
+  description="Frequently asked questions about The Helena Flinn Chronicles: reading order, age group, the storyworld beneath Vienna, dream engineering, and how to book school visits."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <header class="faq-head">
+    <Particles count={16} />
+    <div class="container faq-narrow">
+      <p class="label">IBMDN · Public Inquiries Division · Ref: FAQ-2026-PUB</p>
+      <h1>The Bureau Answers</h1>
+      <p class="faq-head__sub">The International Bureau for Matters of Day and Night receives inquiries. These are the most common. Further questions may be directed through official channels.</p>
+      <p class="faq-head__note secondary">Responses have been reviewed for accuracy by the Bureau’s Public Communications Office. Certain details remain withheld at senior council discretion. The Bureau considers this sufficient. It usually is.</p>
+    </div>
+  </header>
+
+  <section class="section faq-body">
+    <div class="container faq-narrow">
+      <nav class="faq-toc" aria-label="Topics">
+        {faq.map((c) => <a href={`#${slug(c.label)}`}>{c.label}</a>)}
+      </nav>
+
+      {faq.map((c) => (
+        <section class="faq-cat" id={slug(c.label)} aria-labelledby={`h-${slug(c.label)}`}>
+          <h2 class="label" id={`h-${slug(c.label)}`}>{c.label}</h2>
+          {c.items.map((it) => (
+            <details class="faq-item">
+              <summary><span class="faq-item__icon" aria-hidden="true"></span><span>{it.q}</span></summary>
+              <div class="faq-item__a">
+                <Fragment set:html={it.a} />
+                {it.aside && <p class="faq-aside"><span class="label">Bureau note</span>{it.aside}</p>}
+              </div>
+            </details>
+          ))}
+        </section>
+      ))}
+
+      <div class="faq-cta">
+        <p>The Bureau’s Public Communications Office trusts this has been helpful. If not, the Bureau is prepared to answer further questions with equal confidence.</p>
+        <a class="btn btn--primary" href="/#contact">Contact the Bureau</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faq-narrow { max-width: calc(48rem + 2 * var(--gutter)); }
+  .faq-head {
+    position: relative; overflow: hidden;
+    padding: calc(var(--section-y) + 3rem) 0 clamp(2.5rem, 5vw, 4rem);
+    background: radial-gradient(ellipse 60% 70% at 30% 30%, rgba(45, 212, 191, 0.09), transparent 70%), linear-gradient(180deg, var(--void), var(--deep));
+    border-bottom: 1px solid var(--teal-faint);
+  }
+  .faq-head .container { position: relative; z-index: 1; }
+  .faq-head h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 1.25rem; }
+  .faq-head__sub { font-size: 1.2rem; max-width: var(--measure); }
+  .faq-head__note { font-size: 1rem; font-style: italic; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--teal-faint); max-width: var(--measure); }
+
+  .faq-body { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .faq-toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 3rem; }
+  .faq-toc a {
+    font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; letter-spacing: var(--label-track);
+    text-transform: uppercase; text-decoration: none; color: var(--text-2);
+    padding: 0.45rem 0.85rem; border: 1px solid var(--teal-line); border-radius: 999px;
+  }
+  .faq-toc a:hover { color: var(--teal-bright); border-color: var(--teal); }
+
+  .faq-cat { margin-bottom: 3rem; scroll-margin-top: 6rem; }
+  .faq-cat > .label { margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--teal-faint); }
+
+  .faq-item { border-bottom: 1px solid var(--teal-faint); }
+  .faq-item summary {
+    display: flex; gap: 1rem; align-items: baseline; cursor: pointer; list-style: none;
+    padding: 1.15rem 0; font-size: 1.1rem; font-weight: 600; color: var(--cream);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary:hover { color: var(--teal-bright); }
+  .faq-item__icon { position: relative; flex: 0 0 0.8rem; height: 0.8rem; top: 0.05rem; }
+  .faq-item__icon::before, .faq-item__icon::after { content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: var(--teal); transition: transform var(--transition); }
+  .faq-item__icon::after { transform: rotate(90deg); }
+  .faq-item[open] .faq-item__icon::after { transform: rotate(0deg); }
+  .faq-item__a { padding: 0 0 1.5rem 1.8rem; max-width: calc(var(--measure) + 1.8rem); }
+  .faq-item__a :global(p + p) { margin-top: 0.9em; }
+  .faq-aside {
+    margin-top: 1.25rem !important; padding: 1rem 1.2rem; font-size: 1rem; font-style: italic; color: var(--text-2);
+    border-left: 2px solid var(--teal-line); background: var(--teal-faint); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  .faq-aside .label { font-style: normal; margin-bottom: 0.35rem; }
+
+  .faq-cta { margin-top: 3.5rem; padding: 2rem; text-align: center; background: var(--mid); border: 1px solid var(--teal-line); border-radius: var(--radius); }
+  .faq-cta p { max-width: 52ch; margin: 0 auto 1.5rem; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { .faq-item__icon::after { transition: none; } }
+</style>
