@@ -81,14 +81,16 @@ PRINT_CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#1d1830;--soft:#4a4460;--teal:#0f766e;--teal-l:#ccfbf1;--purple:#6d28d9;--line:#d9d4e4;--gold:#a16207}
 html{font-size:10.5pt}
-body{font-family:'Literata',serif;color:var(--ink);line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Atkinson Hyperlegible Next',sans-serif;color:var(--ink);line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .band{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--teal);padding-bottom:2.5mm;margin-bottom:5mm}
-.band span{font-family:'Josefin Sans',sans-serif;font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+.band span{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
 h1{font-family:'Cinzel',serif;font-weight:600;font-size:21pt;letter-spacing:.03em;line-height:1.15}
-.sub{font-family:'Josefin Sans',sans-serif;font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:1.5mm 0 4mm}
+.sub{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:8pt;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:1.5mm 0 4mm}
 h2{font-family:'Cinzel',serif;font-weight:600;font-size:12.5pt;margin:5mm 0 2mm;color:var(--ink)}
 h3{font-family:'Cinzel',serif;font-weight:600;font-size:10.5pt;margin:0 0 1mm}
-.lbl{font-family:'Josefin Sans',sans-serif;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+/* Cinzel hat keine Kursive: Buchtitel gerade, wie auf der Website */
+h1 em,h2 em,h3 em{font-style:normal}
+.lbl{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
 p{margin:0 0 2mm}
 em{font-style:italic}
 ul{padding-left:4.5mm;margin:0 0 2mm}
@@ -97,11 +99,24 @@ li{margin:.6mm 0}
 .aside{font-style:italic;color:var(--soft);border-left:2px solid var(--teal);padding-left:3mm;margin-top:3mm}
 """
 
-FONTS = '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Josefin+Sans:wght@400&display=swap" rel="stylesheet">'
+# Schriften des Relaunchs, lokal aus node_modules (@fontsource), kein Google Fonts nötig.
+FONT_DIR = ROOT / "node_modules" / "@fontsource"
+_FACES = [
+    ("Cinzel", "cinzel/files/cinzel-latin-400-normal.woff2", 400, "normal"),
+    ("Cinzel", "cinzel/files/cinzel-latin-600-normal.woff2", 600, "normal"),
+    ("Atkinson Hyperlegible Next", "atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2", 400, "normal"),
+    ("Atkinson Hyperlegible Next", "atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-italic.woff2", 400, "italic"),
+    ("Atkinson Hyperlegible Next", "atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-600-normal.woff2", 600, "normal"),
+    ("IBM Plex Mono", "ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2", 400, "normal"),
+    ("IBM Plex Mono", "ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2", 500, "normal"),
+]
+FONTS = "<style>" + "".join(
+    f"@font-face{{font-family:'{fam}';src:url('{(FONT_DIR / f).as_uri()}') format('woff2');font-weight:{w};font-style:{st}}}"
+    for fam, f, w, st in _FACES) + "</style>"
 
 
 def doc(title, css, body, foot_left):
-    mb = "font-family:'Josefin Sans',sans-serif;font-size:6.5pt;letter-spacing:.15em;text-transform:uppercase;color:#8a849a;vertical-align:top;padding-top:4mm"
+    mb = "font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:6.5pt;letter-spacing:.06em;text-transform:uppercase;color:#8a849a;vertical-align:top;padding-top:4mm"
     pages = '@bottom-center{content:counter(page) " / " counter(pages);%s}' % mb if "Debrief" in title else ""
     page_css = '@page{@bottom-left{content:"%s";%s}@bottom-right{content:"%s";%s}%s}' % (foot_left.replace("&middot;", "·"), mb, SITE, mb, pages)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{esc(title)}</title>{FONTS}
@@ -120,14 +135,14 @@ h2{margin:3.6mm 0 1.6mm;font-size:11.5pt}
 .box h3{font-size:9.6pt}
 .box .lbl{display:block;margin-bottom:1mm}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:.3mm 3mm;font-size:8.6pt;margin-top:1.5mm}
-.facts dt{font-family:'Josefin Sans',sans-serif;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:.6mm}
+.facts dt{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding-top:.6mm}
 .logline{font-style:italic;font-size:9pt;margin-bottom:1mm}
 .series{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;font-size:8.6pt}
 .series div{background:#f4f1f8;border-radius:2mm;padding:2mm 3mm}
 .chips{display:flex;flex-wrap:wrap;gap:1.2mm;font-size:8.2pt}
 .chips span{border:1px solid #c9b8ec;border-radius:3mm;padding:.5mm 2.5mm}
 .stem{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.6mm 4mm;font-size:8.6pt}
-.stem b{font-family:'Josefin Sans',sans-serif;font-weight:400;font-size:7pt;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);display:block}
+.stem b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-weight:400;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);display:block}
 .notes li{font-size:8.8pt;margin:.3mm 0}
 """
     b1, b2 = BOOKS
@@ -184,7 +199,7 @@ def field_debrief():
 .seq h3{font-size:11pt;margin-bottom:1.5mm}
 ol.q{list-style:none;padding:0;margin:0 0 2mm}
 ol.q li{font-size:9.5pt;margin:0 0 1.2mm}
-ol.q b{font-family:'Josefin Sans',sans-serif;font-weight:400;font-size:6.8pt;letter-spacing:.15em;text-transform:uppercase;color:var(--purple);margin-right:1.5mm}
+ol.q b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-weight:400;font-size:6.8pt;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);margin-right:1.5mm}
 .note{font-size:8.8pt;border-left:2px solid var(--gold);background:#fdf8ec;padding:1.2mm 2.5mm;margin:0 0 2mm}
 .vocab{font-size:8.5pt;color:var(--soft);columns:2;column-gap:6mm}
 .vocab div{break-inside:avoid;margin-bottom:.6mm}
@@ -241,8 +256,11 @@ WS_CSS = """
 .box{border:1px solid #b9b2c9;border-radius:2mm}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
 .check{display:flex;flex-wrap:wrap;gap:2mm 5mm;font-size:9pt}
+.stamp .opts{letter-spacing:.03em;white-space:nowrap}
+.stamp i{display:inline-block;width:2.4mm;height:2.4mm;border:1px solid currentColor;border-radius:.4mm;margin:0 1mm 0 0;vertical-align:-.3mm}
+.stamp i:not(:first-child){margin-left:2mm}
 .check span::before{content:'';display:inline-block;width:3.2mm;height:3.2mm;border:1px solid #6d6680;border-radius:.6mm;margin-right:1.5mm;vertical-align:-.5mm}
-.stamp{border:1.5px solid var(--teal);color:var(--teal);border-radius:2mm;padding:2mm 3mm;font-family:'Josefin Sans',sans-serif;font-size:7pt;letter-spacing:.15em;text-transform:uppercase;line-height:1.6}
+.stamp{border:1.5px solid var(--teal);color:var(--teal);border-radius:2mm;padding:2mm 3mm;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;line-height:1.6}
 .example{font-size:8.6pt;background:#f4f1f8;border-radius:2mm;padding:2mm 3mm;margin-bottom:3.5mm}
 """
 
@@ -287,7 +305,7 @@ def field_report():
 <div class="band"><span>IBMDN Field Archive &middot; Form FR-3</span><span>Young Explorers Programme</span></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6mm">
  <div><h1>Bureau Field Report</h1><div class="sub">Documentation of a nocturnal species</div></div>
- <div class="stamp">Clearance<br><span style="letter-spacing:.05em">&#9744; Public &#9744; Restricted &#9744; Classified</span></div>
+ <div class="stamp">Clearance<br><span class="opts"><i></i>Public <i></i>Restricted <i></i>Classified</span></div>
 </div>
 {who_row()}
 <p class="example"><b>Write like the Bureau:</b> formal, factual, slightly dry. No "I think" and no exclamation marks. Example: <em>"The specimen is approximately the size of a teacup. It is not considered dangerous, although it has been observed to remove buttons from unattended coats."</em></p>
