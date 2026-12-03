@@ -1,0 +1,183 @@
+---
+// ARC-Bewerbung für Buch 3. Ziel der Meta-Anzeigen. Formular geht an /api/arc (subscribe-form.js),
+// Feldnamen und IDs nicht ändern: Server, Prüfung unten und Lead-Event hängen daran.
+import Base from '../layouts/Base.astro'
+---
+<Base
+  title="Join the ARC Team | The Helena Flinn Chronicles"
+  description="Apply to read the final Helena Flinn book before it comes out. Advance reader copies for reviewers who love middle-grade fantasy."
+>
+  <section class="section arc">
+    <div class="container arc__grid">
+      <div class="arc__intro">
+        <p class="label">Advance reader copies · Book 3</p>
+        <h1>Read the final book before anyone else</h1>
+        <p class="arc__lead">The third and last Helena Flinn book, <em>Helena Flinn and the Song of the Ancients</em>, is nearly ready. Before it reaches the shops, I’m putting together a small team of advance readers: people who love middle-grade fantasy and will tell others what they honestly think of it.</p>
+
+        <div class="arc__deal">
+          <div>
+            <h2 class="label">What you get</h2>
+            <ul>
+              <li>Book 3 as an eBook, before it is released</li>
+              <li>Books 1 and 2 for free, to catch up or reread</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="label">What I ask</h2>
+            <ul>
+              <li>An honest review in launch week</li>
+              <li>Wherever you usually review. Glowing, mixed or critical, every honest review helps.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="arc__covers" aria-hidden="true">
+          <img src="/images/books/hf1/hf1-ebook-cover.jpg" alt="" width="1600" height="2560">
+          <img src="/images/books/hf2/hf2-ebook-cover.jpg" alt="" width="1600" height="2560">
+          <span class="arc__ghost"><span class="label">Book 3</span></span>
+        </div>
+      </div>
+
+      <div class="card arc__card">
+        <div id="arc-form-wrap">
+          <h2>Apply for the ARC team</h2>
+          <form id="arc-form" class="arc__form" action="/api/arc" method="post" data-subscribe data-endpoint="arc" data-hide="#arc-form-wrap" data-success="#arc-ok" data-error-class="arc__error" novalidate>
+            <input type="hidden" name="source" value="arc">
+            <div class="field">
+              <label class="label label--muted" for="arc-name">Your name</label>
+              <input class="input" id="arc-name" type="text" name="name" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label class="label label--muted" for="arc-email">Your email</label>
+              <input class="input" id="arc-email" type="email" name="fields[email]" autocomplete="email" placeholder="your@email.com" required>
+            </div>
+            <fieldset class="field">
+              <legend class="label label--muted">Where do you review? <span class="opt">Tick all that apply.</span></legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="platforms" value="Amazon"><span>Amazon</span></label>
+                <label class="choice"><input type="checkbox" name="platforms" value="Goodreads"><span>Goodreads</span></label>
+                <label class="choice"><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label>
+                <label class="choice"><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label>
+                <label class="choice"><input type="checkbox" name="platforms" value="Blog"><span>Blog</span></label>
+                <label class="choice"><input type="checkbox" name="platforms" value="Other"><span>Other</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="label label--muted" for="arc-link">Link to your reviewer profile <span class="opt">Optional.</span></label>
+              <input class="input" id="arc-link" type="text" inputmode="url" name="profile_link" maxlength="300" placeholder="goodreads.com/your-profile">
+            </div>
+            <fieldset class="field">
+              <legend class="label label--muted">Have you read Books 1 and 2?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="read_books" value="Both" required><span>Both</span></label>
+                <label class="choice"><input type="radio" name="read_books" value="Book 1 only"><span>Book 1 only</span></label>
+                <label class="choice"><input type="radio" name="read_books" value="Not yet"><span>Not yet</span></label>
+              </div>
+            </fieldset>
+
+            <label class="pledge"><input type="checkbox" name="pledge" value="yes" required> <span>I’ll post an honest review in launch week.</span></label>
+
+            <p class="fine secondary">ARC readers also get my author newsletter, so you hear when the copies are ready. I’ll send a confirmation email first. You can unsubscribe at any time. Details in the <a href="/privacy">privacy policy</a>.</p>
+
+            <button class="btn btn--primary" type="submit">Send my application</button>
+          </form>
+        </div>
+
+        <div class="arc__ok" id="arc-ok" role="status" hidden>
+          <h2>Thank you, your application is in</h2>
+          <p>Check your inbox, your copies of Books 1 and 2 are on their way.</p>
+          <p>One small step first: please confirm your email address with the link in the confirmation email. The books follow right after.</p>
+          <p>The advance copy of Book 3 follows once the line edit is done. I’ll write to you as soon as it’s ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    // Pflichtfelder prüfen, bevor subscribe-form.js abschickt (Fehlerzeile statt Browser-Blasen).
+    // Muss vor subscribe-form.js laufen, deshalb inline und vor dem Skript eingebunden.
+    (function () {
+      var form = document.getElementById('arc-form')
+      form.addEventListener('submit', function (e) {
+        var msg = null
+        if (!form.querySelector('#arc-name').value.trim()) msg = 'Please enter your name.'
+        else if (!form.querySelector('#arc-email').checkValidity()) msg = 'Please enter a valid email address.'
+        else if (!form.querySelector('input[name=platforms]:checked')) msg = 'Please tick at least one place where you review.'
+        else if (!form.querySelector('input[name=read_books]:checked')) msg = 'Please tell me whether you have read Books 1 and 2.'
+        else if (!form.querySelector('input[name=pledge]').checked) msg = 'Please confirm that you will post an honest review in launch week.'
+        if (msg) {
+          e.preventDefault()
+          e.stopImmediatePropagation()
+          if (form._err) { form._err.textContent = msg; form._err.style.display = 'block' }
+        }
+      })
+    })()
+  </script>
+  <script is:inline src="/subscribe-form.js"></script>
+</Base>
+
+<style>
+  .arc { padding-top: calc(var(--section-y) + 3rem); }
+  .arc__grid { display: grid; grid-template-columns: 1fr minmax(0, 30rem); gap: 4rem; align-items: start; }
+  .arc h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 1.5rem; }
+  .arc__lead { max-width: var(--measure); font-size: 1.2rem; }
+
+  .arc__deal { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2.5rem 0; }
+  .arc__deal > div { background: var(--deep); border: 1px solid rgba(45, 212, 191, 0.12); border-radius: var(--radius); padding: 1.25rem 1.35rem; }
+  .arc__deal .label { margin-bottom: 0.75rem; }
+  .arc__deal ul { list-style: none; display: grid; gap: 0.5rem; }
+  .arc__deal li { position: relative; padding-left: 1rem; font-size: 1rem; }
+  .arc__deal li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+
+  .arc__covers { display: flex; align-items: flex-end; gap: 1rem; }
+  .arc__covers img, .arc__ghost { width: 7.5rem; aspect-ratio: 5 / 8; border-radius: 3px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+  .arc__ghost {
+    display: flex; align-items: center; justify-content: center;
+    border: 1px dashed rgba(179, 172, 198, 0.45);
+    background: radial-gradient(ellipse at 50% 40%, rgba(45, 212, 191, 0.16), transparent 70%), var(--deep);
+  }
+  .arc__ghost .label { margin: 0; }
+
+  .arc__card { border-color: var(--teal-line); padding: 2rem 1.75rem; }
+  .arc__card h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+  .arc__form { display: grid; gap: 1.35rem; }
+  .field { border: 0; display: grid; gap: 0.5rem; }
+  .field .label { margin: 0; }
+  .opt { text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-style: italic; font-size: 0.95rem; }
+  .input {
+    width: 100%; font-family: var(--font-body); font-size: 1rem; color: var(--cream);
+    background: var(--void); border: 1px solid var(--teal-line); border-radius: var(--radius-sm); padding: 0.8rem 0.95rem;
+  }
+  .input::placeholder { color: var(--text-2); }
+  .input:focus { outline: 2px solid var(--teal-bright); outline-offset: 1px; }
+
+  .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choice span {
+    display: inline-block; padding: 0.45rem 0.95rem; border: 1px solid var(--teal-line); border-radius: 999px;
+    font-size: 1rem; color: var(--text); cursor: pointer; user-select: none;
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .choice span:hover { border-color: var(--teal); }
+  .choice input:checked + span { background: rgba(45, 212, 191, 0.16); border-color: var(--teal); color: var(--cream); }
+  .choice input:focus-visible + span { outline: 2px solid var(--teal-bright); outline-offset: 2px; }
+
+  .pledge { display: flex; gap: 0.7rem; align-items: flex-start; cursor: pointer; color: var(--cream); }
+  .pledge input { margin-top: 0.35rem; width: 1.1rem; height: 1.1rem; accent-color: var(--teal); flex-shrink: 0; }
+  .fine { font-size: 0.95rem; }
+  :global(.arc__error) { font-size: 0.95rem !important; }
+
+  .arc__ok h2 { color: var(--teal-bright); }
+
+  @media (max-width: 960px) {
+    .arc__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .arc__card { max-width: 36rem; }
+    .arc__covers { display: none; }
+  }
+  @media (max-width: 560px) {
+    .arc__deal { grid-template-columns: 1fr; }
+    .arc__card { padding: 1.6rem 1.15rem; }
+    .arc__card .btn { width: 100%; }
+  }
+</style>

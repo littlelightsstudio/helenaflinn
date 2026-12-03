@@ -20,7 +20,8 @@ interface Props {
 }
 
 const { title, description, image = site.defaultImage, noindex = false } = Astro.props
-const canonical = new URL(Astro.url.pathname.replace(/\/index(\.html)?$/, '/'), site.url).href
+// build.format 'file' liefert /arc.html. Kanonisch ist /arc (und / für die Startseite).
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), site.url).href
 const ogImage = new URL(image, site.url).href
 ---
 <!doctype html>
