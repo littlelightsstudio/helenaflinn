@@ -9,11 +9,11 @@ export const site = {
   umamiId: '70f0e6f5-a651-4be1-962f-99bbe2065166',
 }
 
-// Codex-Seite (/codex) ist vorerst nicht verlinkt, kommt später gesondert (Miso, 03.12.2026).
 // Höchstens 6 Punkte, in Seitenreihenfolge (Brief, Abschnitt 4).
 export const nav = [
   { label: 'Books', href: '/#books' },
   { label: 'The World', href: '/#portal' },
+  { label: 'Codex', href: '/codex' },
   { label: 'Downloads', href: '/downloads' },
   { label: 'About', href: '/#author' },
   { label: 'Newsletter', href: '/#newsletter' },

@@ -4,6 +4,9 @@
 import Base from '../layouts/Base.astro'
 import Particles from '../components/Particles.astro'
 import codexData from '../../public/codex-data.json'
+import { site } from '../data/site'
+
+const DESC = 'Explore the storyworld of The Helena Flinn Chronicles: dream goblins, underground Vienna and the creatures that shape your sleep. The field archive for fans of the series.'
 
 type Entry = { cat: string; name: string; latin: string; tag: string; full: string; desc: string; classified: boolean }
 const entries = codexData as Entry[]
@@ -21,13 +24,46 @@ const counts = Object.fromEntries(Object.keys(CATS).map((c) => [c, entries.filte
 const sealed = entries.filter((e) => e.classified).length
 // Quelle aus dem Tag ("Fauna — Kornelius Flinn's Journal" → "Kornelius Flinn's Journal")
 const source = (e: Entry) => (e.tag.includes(' — ') ? e.tag.split(' — ').slice(1).join(' — ') : '')
+// Sprungziel pro Eintrag: /codex#dusk-fawn öffnet die Akte direkt
+const slug = (e: Entry) => e.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+// Strukturierte Daten: der Codex als Begriffssammlung der Serie, nur freigegebene Einträge
+const pageUrl = `${site.url}/codex`
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage', '@id': `${pageUrl}#page`, url: pageUrl,
+      name: 'The Nocturne Codex', description: DESC, inLanguage: 'en',
+      isPartOf: { '@type': 'WebSite', name: site.name, url: site.url },
+      about: { '@type': 'BookSeries', name: site.name, author: { '@type': 'Person', name: site.author } },
+      mainEntity: { '@id': `${pageUrl}#codex` },
+      breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'The Nocturne Codex', item: pageUrl },
+      ] },
+    },
+    {
+      '@type': 'DefinedTermSet', '@id': `${pageUrl}#codex`, name: 'The Nocturne Codex',
+      description: 'The in-universe field archive of The Helena Flinn Chronicles by Michael Sokolar: creatures, flora, locations, dream technology, lore and essences of the hidden world beneath Vienna.',
+      hasDefinedTerm: entries.filter((e) => !e.classified).map((e) => ({
+        '@type': 'DefinedTerm', '@id': `${pageUrl}#${slug(e)}`, url: `${pageUrl}#${slug(e)}`, name: e.name,
+        ...(e.latin ? { alternateName: e.latin } : {}),
+        termCode: CATS[e.cat]?.label ?? e.cat,
+        description: e.full || e.desc,
+      })),
+    },
+  ],
+}
+
 const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.slice(0, 2).toUpperCase()}`
 ---
 <Base
-  title="The Nocturne Codex — Field Archive | The Helena Flinn Chronicles"
-  noindex
-  description="The Nocturne Codex: the Bureau's field archive of nocturnal creatures, flora, locations, dream technology and essences from The Helena Flinn Chronicles."
+  title="The Nocturne Codex — Creatures & Lore of Underground Vienna"
+  description={DESC}
+  image="/images/portal/codex-archive-1200.webp"
 >
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
   <header class="cx-head">
     <picture class="cx-head__img" aria-hidden="true">
       <img src="/images/portal/codex-archive-1600.webp"
@@ -44,14 +80,17 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
         <li><strong>{Object.values(counts).filter(Boolean).length}</strong> categories</li>
         <li class="cx-stats__sealed"><strong>{sealed}</strong> sealed</li>
       </ul>
-      <div class="cx-term">
+      <div class="cx-term" id="cx-term">
         <div class="cx-term__bar" aria-hidden="true">
           <span class="cx-dot cx-dot--r"></span><span class="cx-dot cx-dot--y"></span><span class="cx-dot cx-dot--g"></span>
           <span class="cx-term__title">IBMDN — Bureau Archive Terminal <span class="muted">v4.7.2</span></span>
         </div>
         <div class="cx-term__body">
-          <p><span class="dim">&gt;</span> Connecting to Vinaborg Central Records<span class="dim">...</span> <span class="bright">Connection established.</span></p>
-          <label class="cx-prompt">
+          <p class="cx-line"><span class="dim">&gt;</span> IBMDN ARCHIVE SYSTEM <span class="muted">v4.7.2</span></p>
+          <p class="cx-line"><span class="dim">&gt;</span> Connecting to Vinaborg Central Records<span class="cx-dots dim">...</span></p>
+          <p class="cx-line"><span class="dim">&gt;</span> <span class="bright">Connection established.</span></p>
+          <p class="cx-line"><span class="dim">&gt;</span> <span data-count={entries.length}>{entries.length}</span> entries loaded. <span class="warn"><span data-count={sealed}>{sealed}</span> sealed by senior council.</span></p>
+          <label class="cx-prompt cx-line">
             <span class="dim" aria-hidden="true">&gt;</span>
             <span class="sr-only">Search the archive</span>
             <input id="cx-search" type="search" placeholder="Type to search the archive..." autocomplete="off">
@@ -59,6 +98,10 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
           <p class="cx-result" id="cx-result" role="status" aria-live="polite"></p>
         </div>
       </div>
+      <script is:inline>
+        // Vor dem ersten Bild: Zeilen verstecken, damit die Startsequenz nicht flackert
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('cx-term').classList.add('is-booting')
+      </script>
     </div>
   </header>
 
@@ -81,7 +124,7 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
           const m = CATS[e.cat] ?? { label: e.cat, color: 'var(--cat-classified)' }
           const src = e.classified ? '' : source(e)
           return (
-            <li class={`cx-entry${e.classified ? ' is-sealed' : ''}`} data-cat={e.cat} data-sealed={e.classified ? '1' : undefined}
+            <li id={slug(e)} class={`cx-entry${e.classified ? ' is-sealed' : ''}`} data-cat={e.cat} data-sealed={e.classified ? '1' : undefined}
                 data-text={`${e.name} ${e.latin} ${e.tag} ${e.desc} ${e.full} ${m.label}`.toLowerCase()}
                 style={`--c:${e.classified ? 'var(--cat-classified)' : m.color}`}>
               <div class="cx-entry__bar">
@@ -126,6 +169,26 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
 </Base>
 
 <script>
+  // Startsequenz im Terminal: Zeilen nacheinander, Zahlen zählen hoch, dann blinkt der Cursor
+  const term = document.getElementById('cx-term')
+  if (term?.classList.contains('is-booting')) {
+    const lines = [...term.querySelectorAll<HTMLElement>('.cx-line')]
+    const steps = [250, 650, 1500, 1900, 2500]
+    lines.forEach((el, i) => setTimeout(() => {
+      el.classList.add('is-on')
+      el.querySelectorAll<HTMLElement>('[data-count]').forEach((c) => {
+        const to = Number(c.dataset.count), t0 = performance.now(), dur = 700
+        const tick = (t: number) => {
+          const k = Math.min(1, (t - t0) / dur)
+          c.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))))
+          if (k < 1) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      })
+      if (i === lines.length - 1) term.classList.replace('is-booting', 'is-ready')
+    }, steps[i] ?? 2500 + i * 300))
+  }
+
   const items = [...document.querySelectorAll<HTMLElement>('.cx-entry')]
   const search = document.getElementById('cx-search') as HTMLInputElement
   const result = document.getElementById('cx-result')!
@@ -172,10 +235,7 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
   const dlg = document.getElementById('cx-file') as HTMLDialogElement
   const $ = (id: string) => document.getElementById(id)!
   const lenis = () => (window as any).lenis as { stop(): void; start(): void } | undefined
-  document.getElementById('cx-grid')?.addEventListener('click', (ev) => {
-    const btn = (ev.target as Element).closest('.cx-entry__open')
-    if (!btn) return
-    const li = btn.closest<HTMLElement>('.cx-entry')!
+  const openFile = (li: HTMLElement) => {
     dlg.style.setProperty('--c', li.style.getPropertyValue('--c'))
     $('cx-file-tag').textContent = li.querySelector('.cx-entry__tag')?.textContent || ''
     $('cx-file-ref').textContent = li.querySelector('.cx-entry__ref')?.textContent || ''
@@ -186,10 +246,30 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
     dlg.showModal()
     dlg.scrollTop = 0
     lenis()?.stop()
+    // Adresse zeigt den Eintrag, damit man ihn teilen kann
+    if (location.hash !== `#${li.id}`) history.replaceState(null, '', `#${li.id}`)
+  }
+  document.getElementById('cx-grid')?.addEventListener('click', (ev) => {
+    const btn = (ev.target as Element).closest('.cx-entry__open')
+    if (btn) openFile(btn.closest<HTMLElement>('.cx-entry')!)
   })
   $('cx-file-close').addEventListener('click', () => dlg.close())
   dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close() })
-  dlg.addEventListener('close', () => lenis()?.start())
+  dlg.addEventListener('close', () => {
+    lenis()?.start()
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+  })
+
+  // /codex#dusk-fawn: Akte öffnen (versiegelte Einträge nur anspringen)
+  const fromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1))
+    const li = id ? document.getElementById(id) : null
+    if (!li || !li.classList.contains('cx-entry')) return
+    li.scrollIntoView({ block: 'center' })
+    if (li.querySelector('.cx-entry__open')) openFile(li)
+  }
+  fromHash()
+  window.addEventListener('hashchange', fromHash)
 </script>
 
 <style>
@@ -224,6 +304,23 @@ const ref = (e: Entry, i: number) => `VBG-${String(1001 + i).slice(-4)}-${e.cat.
   .cx-term__body { padding: 1rem 1.3rem 0.9rem; font-family: var(--font-label); font-size: 0.85rem; line-height: 1.8; color: var(--teal); }
   .cx-term__body .dim { color: #0f9b8e; }
   .cx-term__body .bright { color: var(--teal-bright); }
+  .cx-term__body .warn { color: var(--gold); }
+  .cx-term__body .muted { color: var(--text-2); }
+  .cx-term.is-booting .cx-line { opacity: 0; transform: translateY(4px); }
+  .cx-term__body .cx-line { margin: 0; transition: opacity 0.35s ease, transform 0.35s ease; }
+  .cx-term__body .cx-prompt { margin-top: 0.5rem; }
+  .cx-line.is-on { opacity: 1; transform: none; }
+  /* Punkte „tippen“ während der Verbindung */
+  .cx-term.is-booting .cx-dots { display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; animation: cx-dots 0.8s steps(3, end) 0.65s forwards; }
+  @keyframes cx-dots { to { width: 3ch; } }
+  /* Blinkender Cursor, solange das Suchfeld leer ist */
+  .cx-term.is-ready .cx-prompt input:placeholder-shown:not(:focus) { caret-color: transparent; padding-left: 0.9em; }
+  .cx-prompt { position: relative; }
+  .cx-term.is-ready .cx-prompt:has(input:placeholder-shown:not(:focus))::after {
+    content: ''; position: absolute; left: calc(1ch + 0.7rem); top: 50%; width: 0.55em; height: 1.1em; margin-top: -0.55em;
+    background: var(--teal-bright); animation: cx-blink 1.05s steps(1) infinite;
+  }
+  @keyframes cx-blink { 50% { opacity: 0; } }
   .cx-prompt { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
   .cx-prompt input {
     flex: 1; min-width: 0; background: transparent; border: 0; border-bottom: 1px solid var(--teal-line);
