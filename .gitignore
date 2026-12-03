@@ -7,5 +7,9 @@ node_modules/
 # Lokal: nur für Bild-Generierung, nicht live
 images/clearance/large/
 
-# Lokal: noch nicht launched
-images/young-explorers/
+# Lokal: Originale, nur die WebP-Versionen in web/ sind live
+images/young-explorers/large/
+
+# Lehrerseite: erzeugte Druckvorlagen
+tools/teachers/pdf/
+__pycache__/

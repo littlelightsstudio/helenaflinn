@@ -9,4 +9,7 @@ npm-debug.log
 
 # Lokale Dev-Bilder (nicht im Git, aber zur Sicherheit auch hier)
 images/clearance/large
-images/young-explorers
+images/young-explorers/large
+
+# Build-Werkzeuge (Lehrerseite), nur lokal
+tools

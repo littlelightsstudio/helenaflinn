@@ -30,7 +30,7 @@ app.get('/api/config', metaConfig)
 app.use('/api', subscribeRouter())
 
 // Server-Code und Paketdateien nicht als statische Dateien ausliefern
-const PRIVATE_PATH = /^\/(lib\/|node_modules\/|server\.js$|package(-lock)?\.json$)/i
+const PRIVATE_PATH = /^\/(lib\/|tools\/|node_modules\/|server\.js$|package(-lock)?\.json$)/i
 app.use((req, res, next) => {
   if (!PRIVATE_PATH.test(req.path)) return next()
   res.status(404).sendFile(join(__dirname, '404.html'))
