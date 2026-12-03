@@ -11,6 +11,7 @@ import '../styles/global.css'
 import SiteHeader from '../components/SiteHeader.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import { site } from '../data/site'
+import SmoothScroll from '../components/SmoothScroll.astro'
 
 interface Props {
   title: string
@@ -64,5 +65,6 @@ const ogImage = new URL(image, site.url).href
     <slot />
   </main>
   <SiteFooter />
+  <SmoothScroll />
 </body>
 </html>
