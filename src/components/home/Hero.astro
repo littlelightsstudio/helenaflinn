@@ -1,0 +1,244 @@
+---
+// Hero der Startseite, Variante C "Schnitt" (Miso, 03.12.2026): Wien über Vinaborg als
+// Parallax-Bühne (HeroScene), Text links, Covers rechts auf der Grenze.
+// Die Varianten A "Split" und B "Panorama" aus dem Prototyp sind entfernt (Git-Verlauf: Branch relaunch).
+import HeroScene from './HeroScene.astro'
+
+const variant = 'c'
+---
+<section class="hero" id="top" data-hero={variant}>
+  <!-- „Abstieg“ am Handy (Miso, 03.12.2026): bis 600 px, nicht bei „Bewegung reduzieren“ (dann die ruhige Fassung) -->
+  <script is:inline>
+    (function () { var h = document.currentScript.parentElement; if (matchMedia('(max-width: 600px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) h.setAttribute('data-descent', '') })()
+  </script>
+  <HeroScene />
+
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="label">Middle-grade fantasy trilogy · Ages 8–12<span class="hero__label-by"> · by Michael Sokolar</span></p>
+      <h1>Every dream is made by someone.</h1>
+      <p class="hero__lead">Beneath the streets of Vienna, goblin engineers build the dreams the city sleeps in. One girl is about to find out how.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#books">Start with Book 1</a>
+        <a class="btn btn--ghost" href="#portal">Enter the world</a>
+      </div>
+    </div>
+
+    <div class="hero__shelf">
+      <a class="hero__cover" href="/secrets-of-the-night">
+        <img src="/images/books/hf1/hf1-ebook-cover.jpg" alt="Book 1: Helena Flinn and the Secrets of the Night" width="1600" height="2560">
+      </a>
+      <a class="hero__cover" href="/flickering-realms">
+        <img src="/images/books/hf2/hf2-ebook-cover.jpg" alt="Book 2: Helena Flinn and the Flickering Realms" width="1600" height="2560">
+      </a>
+      <a class="hero__cover hero__cover--soon" href="/arc">
+        <span class="label label--muted">Book 3</span>
+        <span class="hero__soon-title">Song of the Ancients</span>
+        <span class="label">Early 2027</span>
+      </a>
+    </div>
+  </div>
+
+  <a class="hero__book3" href="/arc">
+    <span class="label">New</span>
+    <span>Book 3, <em>Helena Flinn and the Song of the Ancients</em>, arrives early 2027.</span>
+    <span class="hero__book3-cta">Read it early →</span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: linear-gradient(180deg, var(--void), var(--deep));
+  }
+  .hero__inner { position: relative; z-index: 1; }
+  .hero__sub { font-size: calc(var(--body-size) * 1.15); font-weight: 600; color: var(--cream); margin: 1.25rem 0 1rem; }
+  .hero__label-by { display: none; }
+  .hero__by { display: block; font-weight: 400; color: var(--text-2); font-size: var(--body-size); margin-top: 0.2rem; }
+  .hero__lead { max-width: 44ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+
+  .hero__shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: end; }
+  .hero__cover { display: block; border-radius: 4px; transition: transform var(--transition); }
+  .hero__cover:hover { transform: translateY(-6px); }
+  .hero__cover img { border-radius: 4px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65); }
+  .hero__cover--soon {
+    aspect-ratio: 5 / 8; border: 1px dashed rgba(179, 172, 198, 0.5);
+    background: radial-gradient(ellipse at 50% 35%, rgba(45, 212, 191, 0.14), transparent 70%), rgba(17, 13, 31, 0.85);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.8rem; text-align: center; text-decoration: none;
+    /* Genau so groß wie die Covers daneben: Inhalt skaliert mit der Kartenbreite, nie umgekehrt */
+    container-type: inline-size; min-width: 0; overflow: hidden; border-radius: 4px;
+  }
+  .hero__cover--soon:hover { border-color: var(--teal); }
+  .hero__cover--soon .label { margin: 0; }
+  .hero__soon-title { font-family: var(--font-display); color: var(--cream); font-size: clamp(0.72rem, 12.5cqi, 1.15rem); line-height: 1.2; }
+  @container (max-width: 7.5rem) {
+    .hero__cover--soon { padding: 0.5rem 0.35rem; gap: 0.35rem; }
+    .hero__cover--soon .label { font-size: 0.66rem; letter-spacing: 0.03em; }
+  }
+
+  /* Buch-3-Leiste am unteren Rand des Hero */
+  .hero__book3 {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1rem;
+    padding: 1rem var(--gutter); text-align: center; text-decoration: none; color: var(--text);
+    background: rgba(8, 6, 15, 0.82); border-top: 1px solid var(--teal-line);
+    transition: background var(--transition);
+  }
+  .hero__book3:hover { background: rgba(28, 20, 48, 0.95); }
+  .hero__book3 .label { margin: 0; }
+  .hero__book3 em { color: var(--cream); }
+  .hero__book3-cta { font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--teal-bright); }
+
+  /* Variante C: Schnitt durch Wien und Vinaborg */
+  .hero > :global(.scene) { display: none; }
+  [data-hero='c'] {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    /* Breite der Bühne: mindestens so breit, dass sie den Bildschirm füllt (Höhe = 0,684 × Breite).
+       Bei schmalen, hohen Fenstern wird links und rechts beschnitten statt unten Platz zu lassen. */
+    --sw: max(100vw, 146.2svh);
+  }
+  [data-hero='c'] > :global(.scene) { display: block; grid-area: 1 / 1; }
+  [data-hero='c'] > :global(.scene) :global(.scene__box) { width: var(--sw); margin-left: calc((100% - var(--sw)) / 2); }
+  /* Lesbarkeit links oben, ohne das Bild zuzudecken */
+  [data-hero='c'] > :global(.scene)::after {
+    content: ''; position: absolute; inset: 0 0 40% 0; z-index: 4; pointer-events: none;
+    mask-image: linear-gradient(180deg, #000 55%, transparent);
+    background:
+      linear-gradient(180deg, rgba(8, 6, 15, 0.55) 0, transparent 22%),
+      linear-gradient(90deg, rgba(8, 6, 15, 0.8) 0, rgba(8, 6, 15, 0.45) 32%, transparent 52%);
+  }
+  [data-hero='c'] .hero__inner {
+    grid-area: 1 / 1; z-index: 5; width: 100%;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-content: start;
+    /* Textblock so tief wie möglich: die Buttons enden ca. 3rem über dem Gehsteig (0,342 × Bühnenbreite).
+       238px + h1 (2 Zeilen à 3,3vw) ≈ Höhe des Textblocks. Mindestens 5.5rem, höchstens 14rem. */
+    padding-top: clamp(5.5rem, calc(0.342 * var(--sw) - 238px - min(7.6vw, 8rem)), 14rem); padding-bottom: 3rem;
+  }
+  /* Kompakt halten: der Textblock soll über dem Gehsteig enden, damit der Kanaldeckel frei bleibt */
+  [data-hero='c'] .hero__text { align-self: start; max-width: 40rem; text-shadow: 0 2px 18px rgba(8, 6, 15, 0.9); }
+  [data-hero='c'] h1 { font-size: clamp(2rem, 3.3vw, 3.5rem); }
+  /* In C steht alles im Label, keine Unterzeile (Seriename steht schon im Logo) */
+  [data-hero='c'] .hero__sub { display: none; }
+  [data-hero='c'] .hero__lead { margin-top: 1.1rem; }
+  [data-hero='c'] .hero__by { display: none; }
+  [data-hero='c'] .hero__label-by { display: inline; color: var(--text-2); }
+  [data-hero='c'] .hero__lead { color: var(--text); max-width: 40ch; }
+  [data-hero='c'] .hero__actions { margin-top: 1.4rem; }
+  /* Covers rechts neben dem Text, vertikal an ihm ausgerichtet (nicht am Gehsteig),
+     damit sie beim Verkleinern oben bleiben. Rechter Rand bei ca. 88 % der Fensterbreite,
+     auf breiten Schirmen auch über den Seitenrand hinaus. */
+  [data-hero='c'] .hero__shelf {
+    grid-column: 2; align-self: center; width: min(32vw, 30rem); gap: 1.2rem;
+    margin-top: 3rem;
+    margin-right: calc(min(var(--gutter), var(--page-max) / 2 - 38vw) - var(--gutter));
+  }
+  [data-hero='c'] .hero__shelf .hero__cover:nth-child(2) { transform: translateY(-1.5rem); }
+  [data-hero='c'] .hero__shelf .hero__cover:nth-child(2):hover { transform: translateY(-2rem); }
+  [data-hero='c'] .hero__book3 { grid-row: 2; }
+
+  @media (max-width: 900px) {
+    /* Mobil: Das Bild liegt hinter dem Text. Die Bühne ist 210vw breit (vorher 250vw, Vinaborg kam erst unterhalb des ersten Bildschirms) und wird so weit unter den Text
+       geschoben, dass der Himmel hinter dem Text liegt und der Gehsteig mit dem Kanaldeckel knapp darunter.
+       Ausschnitt: Kanaldeckel bei ca. 25 % der Breite, beide Kuppeln im Bild. */
+    [data-hero='c'] .hero__inner { display: contents; }
+    [data-hero='c'] .hero__text { grid-row: 1; position: relative; z-index: 5; padding: 6.25rem var(--gutter) 1rem; max-width: none; }
+    [data-hero='c'] > :global(.scene) {
+      grid-area: auto; grid-row: 3; z-index: 0; margin-top: calc(-71.8vw + 1.5rem);
+      mask-image: linear-gradient(180deg, transparent 0, #000 18%);
+    }
+    [data-hero='c'] > :global(.scene) :global(.scene__box) { width: 210vw; margin-left: -59.4vw; }
+    @media (max-width: 600px) {
+      /* Handy (Miso, 03.12.2026): stärker gezoomt für mehr Details, Ränder und Stephansdom dürfen weg,
+         der Kanaldeckel bleibt bei ca. 30 % der Breite. Damit Vinaborg trotzdem im ersten Bildschirm liegt,
+         rückt es näher unter den Gehsteig (Oberkante 0,265 statt 0,322 der Bühnenbreite). */
+      [data-hero='c'] > :global(.scene) { margin-top: calc(-102.6vw + 1.5rem); }
+      [data-hero='c'] > :global(.scene) :global(.scene__box) { width: 300vw; margin-left: -90.6vw; aspect-ratio: 2400 / 1504; }
+      [data-hero='c'] > :global(.scene) :global(.scene__vin) { top: 42.3%; }
+
+      /* „Abstieg“: Das Bild bleibt stehen (sticky), der Text scrollt darüber weg, die Kamera fährt
+         von Wien durch den Kanaldeckel nach Vinaborg (Script in HeroScene), dann die Buch-3-Leiste. */
+      [data-hero='c'][data-descent] { display: block; overflow: clip; }
+      [data-hero='c'][data-descent] > :global(.scene) { position: sticky; top: 0; height: 100svh; margin-top: 0; mask-image: none; }
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__box) { width: 340vw; margin-left: -106.7vw; aspect-ratio: 2400 / 1641.6; will-change: transform; }
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__vin) { top: 47.1%; }
+      [data-hero='c'][data-descent] > :global(.scene)::after { height: 60%; opacity: var(--shade, 1); }
+      [data-hero='c'][data-descent] .hero__text { margin-top: -100svh; }
+      /* Covers im Abstieg ausgeblendet (Miso: mobil zu viel, die Bücher kommen gleich danach) */
+      [data-hero='c'][data-descent] .hero__shelf { display: none; }
+      [data-hero='c'][data-descent] .hero__book3 { margin-top: 150svh; }
+      /* Schriftzug in Vinaborg am Ende der Fahrt (Miso: unten sonst zu leer) */
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__caption) {
+        display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+        position: absolute; left: 0; right: 0; top: 24%; z-index: 6; margin: 0; padding: 0 var(--gutter);
+        text-align: center; text-shadow: 0 2px 16px rgba(8, 6, 15, 0.95); opacity: 0;
+      }
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__caption .label) { margin: 0; color: var(--gold, #d4a847); }
+      /* Pfeil nach unten, wo der Verlauf beginnt: es geht weiter */
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__more) {
+        display: block; position: absolute; left: 50%; bottom: 7svh; z-index: 6; margin-left: -14px; opacity: 0; color: var(--teal-bright);
+      }
+      [data-hero='c'][data-descent] > :global(.scene) :global(.scene__caption-line) { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.25; color: var(--cream); }
+
+      /* Bewegung als scroll-gesteuerte Animation: läuft auf der Grafikeinheit, synchron zum Finger.
+         Start/Ende (--dt, --de, --dc) misst das Script. Ohne Unterstützung bewegt das Script die Ebenen. */
+      @supports (animation-timeline: scroll()) {
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__box),
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__wien),
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__vin),
+        [data-hero='c'][data-descent] > :global(.scene)::after {
+          animation-timing-function: linear; animation-fill-mode: both;
+          animation-timeline: scroll(root); animation-range: var(--dt, 0px) var(--de, 700px);
+        }
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__box) { animation-name: descent-box; }
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__wien) { animation-name: descent-wien; }
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__vin) { animation-name: descent-vin; }
+        [data-hero='c'][data-descent] > :global(.scene)::after { animation-name: descent-shade; opacity: 1; }
+        /* Name in eigener Regel: sonst fasst der Minifier alles zu einer ungültigen Kurzform zusammen */
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__caption) {
+          animation-timing-function: linear; animation-fill-mode: both;
+          animation-timeline: scroll(root); animation-range: var(--dc, 500px) var(--de, 700px);
+        }
+        [data-hero='c'][data-descent] > :global(.scene) :global(.scene__more) {
+          animation-timing-function: linear; animation-fill-mode: both;
+          animation-timeline: scroll(root); animation-range: var(--dc, 500px) var(--de, 700px);
+        }
+        [data-hero='c'][data-descent] > :global(.scene) > :global(.scene__caption) { animation-name: descent-caption; }
+        [data-hero='c'][data-descent] > :global(.scene) > :global(.scene__more) { animation-name: descent-fade; }
+      }
+    }
+    @media (min-width: 601px) {
+      /* Tablet: weniger stark vergrößert */
+      [data-hero='c'] > :global(.scene) { margin-top: calc(-51.3vw + 1.5rem); }
+      [data-hero='c'] > :global(.scene) :global(.scene__box) { width: 150vw; margin-left: -35.3vw; }
+    }
+    [data-hero='c'] > :global(.scene)::after {
+      display: block; inset: 0 0 auto 0; height: 34%; mask-image: none;
+      background: linear-gradient(180deg, rgba(8, 6, 15, 0.65) 0, rgba(8, 6, 15, 0.35) 60%, transparent);
+    }
+    [data-hero='c'] .hero__shelf { grid-row: 2; grid-column: auto; margin: 0.5rem 0 0; padding: 0 var(--gutter); width: 100%; max-width: calc(18rem + 2 * var(--gutter)); position: relative; z-index: 5; justify-self: center; }
+    /* Mobil (Miso, 03.12.2026): Autor nicht im Label (steht weiter unten), Buttons kleiner und nebeneinander,
+       damit das Bild höher beginnt und man auf den ersten Blick Wien und Vinaborg sieht. */
+    [data-hero='c'] .hero__label-by { display: none; }
+    [data-hero='c'] .hero__actions { gap: 0.6rem; flex-wrap: nowrap; }
+    [data-hero='c'] .hero__actions .btn { flex: 1 1 auto; white-space: nowrap; font-size: 0.72rem; padding: 0.8rem 0.9rem; }
+    [data-hero='c'] .hero__shelf .hero__cover:nth-child(2) { transform: none; }
+    [data-hero='c'] .hero__book3 { grid-row: 4; }
+    [data-hero='c'] .hero__text { padding-bottom: 0.5rem; }
+  }
+
+  @media (max-width: 900px) {
+    .hero__shelf { max-width: 420px; }
+  }
+  /* Abstieg: Bühnenhöhe 340vw × 0,684 = 232,6vw, am Ende 8 % des Fensters über den unteren Rand hinaus */
+  @keyframes descent-box { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-232.6vw + 92svh), 0); } }
+  @keyframes descent-wien { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -38.5svh, 0); } }
+  @keyframes descent-vin { from { transform: scale(1); } to { transform: scale(1.55); } }
+  @keyframes descent-shade { 0% { opacity: 1; } 40%, 100% { opacity: 0; } }
+  @keyframes descent-fade { from { opacity: 0; } to { opacity: 0.85; } }
+  @keyframes descent-caption { from { opacity: 0; transform: translateY(0.8rem); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__cover:hover, [data-hero='c'] .hero__shelf .hero__cover:nth-child(2):hover { transform: none; }
+  }
+</style>

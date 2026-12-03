@@ -4,8 +4,13 @@ node_modules/
 .env
 .env.local
 
-# Lokal: nur für Bild-Generierung, nicht live
-images/clearance/large/
+# Astro: Build-Ausgabe und generierte Typen
+dist/
+.astro/
 
-# Lokal: noch nicht launched
-images/young-explorers/
+# Lokal: Originalbilder, nur die Web-Versionen in public/images/ sind live
+images-src/
+
+# Lehrerseite: erzeugte Druckvorlagen
+tools/teachers/pdf/
+__pycache__/

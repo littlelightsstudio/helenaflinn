@@ -1,0 +1,213 @@
+---
+// Abschluss: kurzes Autorenporträt, daneben eine Karte mit zwei Reitern:
+// "Newsletter" (Standard, über /api/subscribe, subscribe-form.js) und "Write to Michael" (Web3Forms).
+// /#newsletter öffnet den Newsletter, /#contact und /#contact-visit den Kontakt-Reiter
+// (#contact-visit wählt zusätzlich "School / Library Visit" vor).
+import { links } from '../../data/site'
+---
+<section class="section author" id="author">
+  <span id="about" class="anchor" aria-hidden="true"></span>
+  <div class="container author__grid">
+    <div class="author__bio">
+      <img class="author__photo" src="/images/author/michael-sokolar-headshot-square.jpg" alt="Michael Sokolar" width="600" height="600" loading="lazy">
+      <div>
+        <p class="label">The Author</p>
+        <h2>Michael Sokolar</h2>
+        <p>I live just outside Vienna with my wife and two daughters. By day I run Little Lights Studio, a film and brand agency, and tell stories for other people. The Helena Flinn Chronicles is where I tell one for myself.</p>
+        <p>It began as a short story about goblin engineers manufacturing dreams in a lab. The goblins came first. Then the city beneath Vienna. Then Helena.</p>
+        <p class="author__more"><a class="card__link" href={links.authorSite} target="_blank" rel="noopener">More at michaelsokolar.com →</a></p>
+      </div>
+    </div>
+
+    <div class="card reach" id="reach">
+      <span id="newsletter" class="anchor" aria-hidden="true"></span>
+      <span id="contact" class="anchor" aria-hidden="true"></span>
+      <span id="contact-visit" class="anchor" aria-hidden="true"></span>
+
+      <div class="reach__tabs" role="tablist" aria-label="Stay in touch">
+        <button class="reach__tab" role="tab" type="button" id="tab-nl" aria-controls="panel-nl" aria-selected="true">Newsletter</button>
+        <button class="reach__tab" role="tab" type="button" id="tab-msg" aria-controls="panel-msg" aria-selected="false" tabindex="-1">Write to Michael</button>
+      </div>
+
+      <!-- Newsletter (Standard) -->
+      <div class="reach__panel" role="tabpanel" id="panel-nl" aria-labelledby="tab-nl">
+        <p class="label">The Author Newsletter</p>
+        <h3>A letter from my desk</h3>
+        <p>How the books get made, what I’m reading, and news on Helena Flinn, including the first look at Book 3.</p>
+        <div id="nl-home-form">
+          <form class="reach__inline" action="/api/subscribe" method="post" data-subscribe data-hide="#nl-home-form" data-success="#nl-home-ok" data-error-class="reach__error">
+            <input type="hidden" name="source" value="helenaflinn">
+            <label class="sr-only" for="nl-home-email">Email address</label>
+            <input class="reach__input" id="nl-home-email" type="email" name="fields[email]" placeholder="your@email.com" autocomplete="email" required>
+            <button class="btn btn--primary" type="submit">Subscribe</button>
+          </form>
+          <p class="reach__note secondary">No spam. Unsubscribe any time.</p>
+        </div>
+        <div id="nl-home-ok" class="reach__ok" hidden>
+          <p><strong>Almost there.</strong> Please check your inbox and confirm your email.</p>
+        </div>
+        <p class="reach__arc secondary">Do you review books? <a href="/arc">Apply for the ARC team</a> and read Book 3 before anyone else.</p>
+      </div>
+
+      <!-- Kontakt (Web3Forms, Schlüssel steht wie bisher im Formular) -->
+      <div class="reach__panel" role="tabpanel" id="panel-msg" aria-labelledby="tab-msg" hidden>
+        <p class="label">Questions, press, school visits</p>
+        <h3>Write to Michael</h3>
+        <form id="hf-contact-form" class="reach__form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="a9105a56-f173-4fa5-b3b5-08534f6fbc08">
+          <input type="hidden" name="subject" value="Message from helenaflinn.com">
+          <input type="hidden" name="from_name" value="Helena Flinn Website">
+          <input type="checkbox" name="botcheck" class="reach__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="reach__row">
+            <label>
+              <span class="label label--muted">Name</span>
+              <input class="reach__input" type="text" name="name" required autocomplete="name">
+            </label>
+            <label>
+              <span class="label label--muted">Email</span>
+              <input class="reach__input" type="email" name="email" required autocomplete="email">
+            </label>
+          </div>
+          <label>
+            <span class="label label--muted">What’s this about?</span>
+            <select class="reach__input" name="enquiry_type" id="hf-enquiry">
+              <option value="General">General</option>
+              <option value="Press & Media">Press &amp; Media</option>
+              <option value="School / Library Visit">School / Library Visit</option>
+              <option value="Book Feedback">Book Feedback</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>
+            <span class="label label--muted">Message</span>
+            <textarea class="reach__input" name="message" rows="4" required></textarea>
+          </label>
+          <div class="reach__send">
+            <button class="btn btn--primary" type="submit">Send message</button>
+            <p class="reach__status secondary" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="reach__ok" id="hf-contact-ok" hidden>
+          <p><strong>Thank you, message received.</strong> Michael will be in touch.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline src="/subscribe-form.js" defer></script>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.reach__tab')]
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    for (const t of tabs) {
+      const on = t === tab
+      t.setAttribute('aria-selected', String(on))
+      t.tabIndex = on ? 0 : -1
+      const panel = document.getElementById(t.getAttribute('aria-controls') || '')
+      if (panel) panel.hidden = !on
+    }
+    if (focus) tab.focus()
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t))
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+      e.preventDefault()
+      select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true)
+    })
+  })
+
+  // Anker steuern den Reiter: Newsletter ist Standard, #contact und #contact-visit öffnen den Kontakt.
+  const fromHash = () => {
+    const h = location.hash
+    if (h === '#contact' || h === '#contact-visit') {
+      select(tabs[1])
+      if (h === '#contact-visit') {
+        const sel = document.getElementById('hf-enquiry') as HTMLSelectElement | null
+        if (sel) sel.value = 'School / Library Visit'
+      }
+    } else if (h === '#newsletter') {
+      select(tabs[0])
+    }
+  }
+  fromHash()
+  window.addEventListener('hashchange', fromHash)
+
+  const form = document.getElementById('hf-contact-form') as HTMLFormElement | null
+  const ok = document.getElementById('hf-contact-ok')
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const btn = form.querySelector('button') as HTMLButtonElement
+    const status = form.querySelector('.reach__status') as HTMLElement
+    btn.disabled = true
+    btn.textContent = 'Sending…'
+    status.textContent = ''
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      const json = await res.json()
+      if (!json.success) throw new Error(json.message || 'failed')
+      form.hidden = true
+      if (ok) ok.hidden = false
+    } catch {
+      status.textContent = 'Something went wrong. Please email newsletter@michaelsokolar.com.'
+      btn.disabled = false
+      btn.textContent = 'Send message'
+    }
+  })
+</script>
+
+<style>
+  .author__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: start; }
+  .author__bio { display: grid; grid-template-columns: 140px 1fr; gap: 2rem; align-items: start; }
+  .author__photo { border-radius: 50%; border: 1px solid var(--teal-line); }
+  .author__bio p:not(.label) { max-width: var(--measure); }
+  .author__more { margin-top: 1.5rem; }
+
+  .reach { position: relative; background: var(--mid); border-color: var(--teal-line); padding-top: 0; }
+  .reach h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+
+  /* Reiter: liegen auf der Oberkante der Karte */
+  .reach__tabs { display: flex; gap: 0.25rem; margin: 0 0 1.75rem; border-bottom: 1px solid var(--teal-faint); }
+  .reach__tab {
+    background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer;
+    font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; letter-spacing: var(--label-track);
+    text-transform: uppercase; color: var(--text-2); padding: 1.1rem 0.9rem 0.9rem;
+    transition: color var(--transition), border-color var(--transition);
+  }
+  .reach__tab:first-child { padding-left: 0; }
+  .reach__tab:hover { color: var(--cream); }
+  .reach__tab[aria-selected='true'] { color: var(--teal-bright); border-bottom-color: var(--teal); }
+  .reach__tab:focus-visible { outline: 2px solid var(--teal-bright); outline-offset: 2px; }
+
+  .reach__input {
+    width: 100%; min-width: 0;
+    font-family: var(--font-body); font-size: 1rem; color: var(--cream);
+    background: var(--void); border: 1px solid var(--teal-line); border-radius: var(--radius-sm);
+    padding: 0.8rem 0.95rem;
+  }
+  .reach__input::placeholder { color: var(--text-2); }
+  .reach__input:focus { outline: 2px solid var(--teal-bright); outline-offset: 1px; }
+
+  .reach__inline { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+  .reach__inline .reach__input { flex: 1 1 14rem; width: auto; }
+  .reach__note { font-size: 0.9rem; margin-top: 0.75rem; }
+  .reach__ok { margin-top: 1.5rem; padding: 1rem 1.25rem; border-left: 2px solid var(--teal); background: var(--teal-faint); }
+  .reach__arc { font-size: 0.95rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--teal-faint); }
+  :global(.reach__error) { font-size: 0.9rem !important; }
+
+  .reach__form { display: grid; gap: 1rem; margin-top: 0.5rem; }
+  .reach__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .reach__form label { display: grid; gap: 0.35rem; }
+  .reach__form .label { margin: 0; }
+  .reach__form textarea { resize: vertical; min-height: 7rem; }
+  .reach__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .reach__send { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .reach__status { margin: 0; font-size: 0.95rem; }
+
+  @media (max-width: 960px) { .author__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .author__bio { grid-template-columns: 1fr; } .author__photo { width: 110px; }
+    .reach__row { grid-template-columns: 1fr; }
+  }
+</style>

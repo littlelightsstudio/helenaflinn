@@ -1,0 +1,89 @@
+---
+import { nav } from '../data/site'
+---
+<header class="site-header" id="site-header">
+  <div class="site-header__inner">
+    <a href="/" class="site-header__logo">Helena Flinn Chronicles</a>
+    <button class="site-header__toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    transition: background var(--transition), border-color var(--transition);
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.is-scrolled { border-bottom-color: var(--teal-faint); }
+  /* Hintergrund als eigene Ebene: backdrop-filter direkt am Header würde das mobile Menü
+     (position: fixed) auf die Höhe des Headers einsperren. */
+  .site-header::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0;
+    background: rgba(8, 6, 15, 0.92); backdrop-filter: blur(10px);
+    transition: opacity var(--transition);
+  }
+  .site-header.is-scrolled::before { opacity: 1; }
+  .site-header__inner {
+    max-width: var(--page-max); margin: 0 auto; padding: 1.1rem var(--gutter);
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  }
+  .site-header__logo {
+    font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--teal); text-decoration: none;
+  }
+  .site-nav ul { list-style: none; display: flex; gap: 2rem; }
+  .site-nav a {
+    font-family: var(--font-label); font-size: var(--label-size); font-weight: var(--label-weight);
+    letter-spacing: var(--label-track); text-transform: uppercase;
+    color: var(--text); text-decoration: none; padding: 0.4rem 0;
+    border-bottom: 1px solid transparent; transition: color var(--transition), border-color var(--transition);
+  }
+  .site-nav a:hover { color: var(--teal-bright); border-bottom-color: var(--teal); }
+
+  .site-header__toggle {
+    display: none; background: none; border: 0; cursor: pointer; padding: 0.5rem;
+    flex-direction: column; gap: 5px;
+  }
+  .site-header__toggle span { display: block; width: 22px; height: 2px; background: var(--teal); transition: transform var(--transition), opacity var(--transition); }
+  .site-header__toggle[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .site-header__toggle[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .site-header__toggle[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 860px) {
+    .site-header__toggle { display: flex; }
+    .site-nav {
+      position: fixed; inset: 0 0 0 auto; width: min(80vw, 320px);
+      background: var(--deep); border-left: 1px solid var(--teal-faint);
+      padding: 6rem 2rem 2rem; transform: translateX(100%); transition: transform var(--transition);
+    }
+    .site-nav.is-open { transform: translateX(0); }
+    .site-nav ul { flex-direction: column; gap: 1.5rem; }
+    .site-nav a { font-size: 0.95rem; }
+    .site-header__toggle { position: relative; z-index: 2; }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')
+  const toggle = document.getElementById('nav-toggle')
+  const navEl = document.getElementById('site-nav')
+
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 40)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open))
+    navEl?.classList.toggle('is-open', open)
+  }
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'))
+  navEl?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)))
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false) })
+</script>

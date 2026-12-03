@@ -1,0 +1,366 @@
+---
+// Bureau Clearance Assessment (Quiz). Logik, Fragen und Ergebnisse 1:1 aus der alten clearance.html,
+// nur Rahmen, Schriften und Farben ans neue Design angepasst. Newsletter über subscribe-form.js (source quiz).
+// Das Ausweis-Bild rendert html2canvas aus #export-card, die Druckversion steht in #print-dossier.
+import Base from '../layouts/Base.astro'
+import Particles from '../components/Particles.astro'
+import quizJs from '../scripts/clearance-quiz.js?raw'
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "IBMDN Bureau Clearance Assessment",
+  "description": "A personality quiz that classifies visitors to Vinaborg into one of eight Bureau divisions. Part of the Helena Flinn Chronicles storyworld.",
+  "url": "https://helenaflinn.com/clearance",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "The Helena Flinn Chronicles",
+    "url": "https://helenaflinn.com"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Michael Sokolar",
+    "url": "https://helenaflinn.com"
+  },
+  "about": {
+    "@type": "BookSeries",
+    "name": "The Helena Flinn Chronicles",
+    "author": {"@type": "Person", "name": "Michael Sokolar"}
+  }
+}
+---
+<Base
+  title="Bureau Clearance Assessment — IBMDN | The Helena Flinn Chronicles"
+  description="The Bureau needs to classify you. Eight questions. Your answers determine your clearance level, division assignment, and where in the nocturnal world you will be directed. A personality quiz from the Helena Flinn Chronicles."
+  ogTitle="The Bureau Needs to Classify You"
+  ogDescription="Eight questions. Your answers determine your division assignment and where in the nocturnal world you will be directed. There are no wrong answers. There are, however, answers the Bureau finds notable."
+  image="/images/clearance/web/ibmdn-office.jpg"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script slot="head" is:inline src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <div class="clr">
+    <Particles count={15} />
+<div class="form-wrap">
+  <div class="form-box" id="form-box">
+    <!-- INTRO STATE -->
+    <div id="state-intro">
+      <div class="intro-hero" style="width:100%;height:180px;position:relative;overflow:hidden">
+        <img src="/images/clearance/web/ibmdn-office.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,15,0.98) 0%,rgba(8,6,15,0.5) 40%,rgba(8,6,15,0.15) 100%)"></div>
+        <div style="position:absolute;bottom:1.5rem;left:2rem;right:2rem;display:flex;justify-content:space-between;align-items:flex-end">
+          <span class="form-org" style="opacity:1">IBMDN</span>
+          <span class="form-id">Form VC-08</span>
+        </div>
+      </div>
+      <div class="form-body">
+        <h1 class="form-title">Pre-Departure<br><span>Clearance Assessment</span></h1>
+        <div class="form-subtitle">Vinaborg Visitor Classification</div>
+        <div class="form-stamps">
+          <span class="stamp"><span class="stamp-dot"></span> Mandatory</span>
+          <span class="stamp"><span class="stamp-dot"></span> 8 fields</span>
+          <span class="stamp"><span class="stamp-dot"></span> Do not skip</span>
+        </div>
+        <p class="form-context">Your request to enter Vinaborg has been received. Before the Bureau can issue a visitor pass and field assignment, you must complete this classification assessment.</p>
+        <p class="form-context">Eight questions. Your answers will determine your clearance level, division assignment, and where in the nocturnal world you will be directed.</p>
+        <p class="form-note">There are no wrong answers. There are, however, answers the Bureau finds notable.</p>
+        <button class="btn-begin" onclick="startQuiz()">Begin Assessment &rarr;</button>
+      </div>
+    </div>
+
+    <!-- QUESTION STATE -->
+    <div id="state-question" style="display:none">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-track" id="progress-track"></div>
+        <div class="progress-label">
+          <span id="q-counter">Field 01 of 08</span>
+          <span class="progress-label-field" id="q-field-name"></span>
+        </div>
+      </div>
+      <div class="form-body">
+        <p class="form-question" id="q-text"></p>
+        <ul class="answer-list" id="q-answers"></ul>
+      </div>
+    </div>
+
+    <!-- PROCESSING STATE -->
+    <div id="state-processing" style="display:none">
+      <div class="form-header">
+        <span class="form-org">IBMDN</span>
+        <span class="form-id">Processing</span>
+      </div>
+      <div class="form-body">
+        <div class="processing">
+          <p class="processing-text">Your responses are being processed by the<br>Vinaborg Classification Bureau. Please stand by.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT STATE -->
+    <div id="state-result" style="display:none">
+      <div class="result-hero" id="r-hero">
+        <div class="result-hero-grad" id="r-hero-grad"></div>
+        <img class="result-hero-img" id="r-hero-img" src="" onerror="this.style.display='none'" alt="">
+        <div class="result-hero-overlay"></div>
+        <div class="result-hero-title">
+          <div class="result-classification" id="r-class"></div>
+          <h2 id="r-title"></h2>
+        </div>
+      </div>
+      <div class="form-header" style="padding-top:1rem">
+        <span class="form-org">IBMDN — Classification Complete</span>
+        <span class="form-id" id="r-ref"></span>
+      </div>
+      <div class="result-wrap">
+        <div class="result-location">
+          <div class="result-loc-name" id="r-loc-name"></div>
+          <div class="result-assignment" id="r-assignment"></div>
+        </div>
+        <div class="result-dossier" id="r-dossier"></div>
+        <div class="result-footnote" id="r-footnote"></div>
+
+        <div class="result-nl" id="nl-block">
+          <div class="result-nl-head">The Author Newsletter</div>
+          <div class="result-nl-body">Michael Sokolar's author newsletter. A letter from my desk: how the books get made, what I'm reading, news on Helena Flinn and what comes next.</div>
+          <form class="nl-row" action="/api/subscribe" method="post" data-subscribe data-success="#nl-ok">
+            <input type="hidden" name="source" value="quiz">
+            <input class="nl-input" type="email" name="fields[email]" placeholder="your@email.com" required>
+            <button class="nl-btn" type="submit">Subscribe</button>
+          </form>
+          <div class="nl-small">No spam. Unsubscribe any time.</div>
+          <div class="nl-success" id="nl-ok">Almost there. Please check your inbox and confirm your email.</div>
+        </div>
+
+        <div class="share-block">
+          <div class="share-nudge">The Bureau encourages all classified visitors to file their results publicly. It helps us identify others.</div>
+          <div class="share-instructions">Download your classification card, then copy your share text. Post both to your preferred channel.</div>
+          <div class="field-name-row">
+            <label class="field-name-label" for="field-name">Your field name <span style="color:var(--text-2)">(optional, appears on your card)</span></label>
+            <input class="field-name-input" id="field-name" type="text" placeholder="Agent designation..." maxlength="24" autocomplete="off">
+          </div>
+          <div class="result-actions">
+            <button class="action-btn action-btn-primary" id="btn-download" onclick="shareOrDownload()">
+              <svg viewBox="0 0 24 24" id="btn-download-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="btn-download-label">Download Image</span>
+            </button>
+            <button class="action-btn action-btn-primary" id="btn-copy" onclick="copyShareText()">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Share Text
+            </button>
+          </div>
+          <button class="action-btn" onclick="printDossier()" style="width:100%;margin-top:0.5rem">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print Full Dossier
+          </button>
+        </div>
+        <button class="restart-link" onclick="restart()">Retake Assessment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRINT DOSSIER (hidden on screen, visible on print) -->
+<div class="print-dossier" id="print-dossier">
+  <img class="print-hero" id="print-hero" src="" alt="">
+  <div class="print-header">
+    <div class="print-org">IBMDN — International Bureau for Matters of Day & Night</div>
+    <div class="print-title" id="print-title"></div>
+    <div class="print-class" id="print-class"></div>
+    <div class="print-ref" id="print-ref"></div>
+    <div class="print-field-name" id="print-field-name" style="font-family:'IBM Plex Mono',monospace;font-size:9pt;letter-spacing:0.1em;text-transform:uppercase;color:#0f766e;margin-top:0.75rem;display:none"></div>
+  </div>
+  <div class="print-section">
+    <div class="print-section-label">Assignment</div>
+    <p><strong id="print-loc"></strong></p>
+    <p id="print-assignment"></p>
+  </div>
+  <div class="print-section">
+    <div class="print-section-label">Personal Dossier</div>
+    <p id="print-dossier-text"></p>
+  </div>
+  <div class="print-footnote" id="print-footnote"></div>
+  <div class="print-seal-row" style="display:none">
+    <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" stroke="#0f766e" stroke-width="0.8"/><circle cx="30" cy="30" r="22" stroke="#0f766e" stroke-width="0.6"/><circle cx="30" cy="30" r="8" stroke="#0f766e" stroke-width="0.8"/><line x1="30" y1="2" x2="30" y2="14" stroke="#0f766e" stroke-width="0.5"/><line x1="30" y1="46" x2="30" y2="58" stroke="#0f766e" stroke-width="0.5"/><line x1="2" y1="30" x2="14" y2="30" stroke="#0f766e" stroke-width="0.5"/><line x1="46" y1="30" x2="58" y2="30" stroke="#0f766e" stroke-width="0.5"/></svg>
+  </div>
+  <div class="print-watermark">CLASSIFIED — IBMDN Vinaborg Division</div>
+  <div class="print-footer">helenaflinn.com/clearance</div>
+</div>
+
+<!-- EXPORT CARD (offscreen, rendered by html2canvas) -->
+<div class="export-card" id="export-card"></div>
+
+
+  </div>
+
+  <script is:inline set:html={quizJs} />
+  <script is:inline src="/subscribe-form.js" defer></script>
+</Base>
+
+<style is:global>
+.clr{position:relative}
+.clr > .particles{position:fixed}
+
+
+
+/* FORM CONTAINER */
+.form-wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:100svh;padding:7rem 2rem 4rem;background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(45,212,191,0.06),transparent 60%),radial-gradient(ellipse 50% 60% at 20% 70%,rgba(192,132,252,0.05),transparent 50%)}
+.form-box{width:100%;max-width:580px;border:1px solid var(--teal-line);border-radius:var(--radius);background:rgba(8,6,15,0.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:border-color var(--transition)}
+.form-box::before{content:'';position:absolute;inset:5px;border:1px solid rgba(45,212,191,0.08);border-radius:2px;pointer-events:none}
+
+/* FORM HEADER */
+.form-header{display:flex;justify-content:space-between;align-items:flex-start;padding:1.5rem 2rem 0}
+.form-org{font-family:var(--font-label);font-size:var(--label-size);font-weight:500;letter-spacing:var(--label-track);text-transform:uppercase;color:var(--teal);opacity:0.85}
+.form-id{font-family:var(--font-label);font-size:var(--label-size);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--teal);opacity:0.5}
+
+/* FORM BODY */
+.form-body{padding:1.5rem 2rem 2rem}
+.form-title{font-family:var(--font-display);font-size:clamp(1.3rem,3.5vw,1.8rem);font-weight:400;letter-spacing:0.05em;color:var(--cream);line-height:1.25;margin-bottom:0.3rem}
+.form-title span{background:linear-gradient(135deg,var(--teal-bright),var(--green),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.form-subtitle{font-family:var(--font-label);font-size:var(--label-size);font-weight:500;letter-spacing:var(--label-track);text-transform:uppercase;color:var(--text);margin-bottom:2rem}
+
+.form-stamps{display:flex;gap:1.5rem;margin-bottom:1.75rem}
+.stamp{font-family:var(--font-label);font-size:var(--label-size);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:0.4rem}
+.stamp-dot{width:6px;height:6px;border-radius:50%;border:1.5px solid var(--teal)}
+
+.form-context{font-size:1rem;font-style:italic;color:var(--text);line-height:1.7;margin-bottom:0.5rem}
+.form-note{font-size:1rem;font-style:italic;color:var(--text-2);line-height:1.6;margin-bottom:2rem}
+
+/* BUTTONS */
+.btn-begin{font-family:var(--font-label);font-size:var(--label-size);font-weight:500;letter-spacing:var(--label-track);text-transform:uppercase;color:var(--void);background:var(--teal);border:none;padding:1rem 2.5rem;cursor:pointer;transition:all var(--transition);border-radius:var(--radius-sm);width:100%}
+.btn-begin:hover{background:var(--teal-bright);box-shadow:0 8px 30px rgba(45,212,191,0.3)}
+
+/* PROGRESS BAR */
+.progress-bar-wrap{padding:0 2rem;margin-top:1rem}
+.progress-bar-track{display:flex;gap:4px;margin-bottom:0.25rem}
+.progress-pip{flex:1;height:3px;border-radius:2px;background:rgba(45,212,191,0.12);transition:background var(--transition)}
+.progress-pip.filled{background:var(--teal)}
+.progress-pip.current{background:var(--teal-bright);box-shadow:0 0 6px rgba(45,212,191,0.4)}
+.progress-label{font-family:var(--font-label);font-size:var(--label-size);letter-spacing:var(--label-track);color:var(--teal);margin-top:0.5rem;display:flex;justify-content:space-between;align-items:center}
+.progress-label-field{color:var(--cream);font-family:var(--font-label);font-size:var(--label-size);font-weight:500;letter-spacing:var(--label-track);text-transform:uppercase}
+
+/* QUESTION STATE */
+.form-question{font-size:1.1rem;font-style:italic;color:var(--cream);line-height:1.7;margin-bottom:1.75rem}
+.answer-list{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+.answer-btn{width:100%;text-align:left;padding:1rem 1.25rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:8px;font-family:var(--font-body);font-size:1rem;color:var(--cream);cursor:pointer;transition:all var(--transition);line-height:1.55}
+.answer-btn:hover{border-color:var(--teal);color:var(--cream);background:rgba(45,212,191,0.04);transform:translateX(4px)}
+@media(hover:none){.answer-btn:hover{border-color:rgba(255,255,255,0.08);color:var(--cream);background:rgba(255,255,255,0.02);transform:none}}
+
+/* PROCESSING STATE */
+.processing{text-align:center;padding:3rem 0}
+.processing-text{font-family:var(--font-label);font-size:0.85rem;color:var(--teal);letter-spacing:var(--label-track);animation:pulse-text 1.5s ease-in-out infinite}
+@keyframes pulse-text{0%,100%{opacity:0.4}50%{opacity:1}}
+
+/* RESULT STATE */
+.result-hero{width:100%;height:200px;position:relative;overflow:hidden}
+.result-hero-grad{position:absolute;inset:0}
+.result-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.result-hero-overlay{position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(to top,rgba(8,6,15,0.95),transparent)}
+.result-hero-title{position:absolute;bottom:1.25rem;left:2rem;right:2rem;z-index:1}
+.result-hero-title h2{font-family:var(--font-display);font-size:clamp(1.4rem,3.5vw,2rem);font-weight:400;letter-spacing:0.06em;color:var(--cream);margin-bottom:0.3rem}
+.result-hero-title .result-classification{font-family:var(--font-label);font-size:var(--label-size);font-weight:500;letter-spacing:var(--label-track);text-transform:uppercase;color:var(--teal)}
+
+.result-wrap{padding:1.75rem 2rem 2rem}
+
+.result-location{padding:1rem 1.25rem;background:rgba(45,212,191,0.03);border-left:2px solid #0f9b8e;border-radius:0 8px 8px 0;margin-bottom:1.75rem}
+.result-loc-name{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--cream);margin-bottom:0.4rem}
+.result-assignment{font-size:1rem;color:var(--text);line-height:1.75;font-weight:400}
+
+.result-dossier{font-size:1rem;font-style:italic;color:var(--text);line-height:1.75;margin-bottom:1.25rem}
+.result-footnote{font-size:1rem;font-style:italic;color:var(--text-2);line-height:1.6;padding-left:0.75rem;border-left:2px solid rgba(45,212,191,0.12);margin-bottom:2rem}
+
+/* NEWSLETTER */
+.result-nl{padding:1.5rem;background:rgba(45,212,191,0.03);border:1px solid rgba(45,212,191,0.12);border-radius:8px;margin-bottom:1.75rem}
+.result-nl-head{font-family:var(--font-display);font-size:1rem;letter-spacing:0.1em;color:var(--teal);margin-bottom:0.5rem}
+.result-nl-body{font-size:1rem;color:var(--text);font-style:italic;line-height:1.6;margin-bottom:1rem}
+.nl-row{display:flex;gap:0.5rem}
+.nl-input{flex:1;background:var(--surface);border:1px solid rgba(45,212,191,0.18);border-radius:6px;padding:0.6rem 0.8rem;font-family:var(--font-body);font-size:1rem;color:var(--cream);outline:none}
+.nl-input::placeholder{color:var(--text-2);font-style:italic}
+.nl-input:focus{border-color:var(--teal)}
+.nl-btn{font-family:var(--font-label);font-size:var(--label-size);letter-spacing:var(--label-track);text-transform:uppercase;padding:0.6rem 1.2rem;background:var(--teal);color:var(--void);border:none;border-radius:6px;cursor:pointer;transition:background var(--transition)}
+.nl-btn:hover{background:var(--teal-bright)}
+.nl-small{font-size:0.85rem;color:var(--text-2);font-style:italic;margin-top:0.5rem}
+.nl-success{color:var(--teal);font-style:italic;font-size:1rem;display:none}
+
+/* SHARE BLOCK */
+.share-block{padding:1.5rem;background:rgba(45,212,191,0.02);border:1px solid rgba(45,212,191,0.1);border-radius:8px;margin-bottom:1.75rem}
+.share-nudge{font-size:1rem;font-style:italic;color:var(--text);line-height:1.6;margin-bottom:0.6rem}
+.share-instructions{font-size:1rem;color:var(--text);line-height:1.6;margin-bottom:1.25rem}
+
+/* FIELD NAME */
+.field-name-row{margin-bottom:1.25rem}
+.field-name-label{display:block;font-family:var(--font-label);font-size:var(--label-size);font-weight:500;letter-spacing:var(--label-track);text-transform:uppercase;color:var(--teal);margin-bottom:0.5rem}
+.field-name-input{width:100%;background:var(--surface);border:1px solid rgba(45,212,191,0.18);border-radius:6px;padding:0.7rem 0.9rem;font-family:var(--font-display);font-size:0.95rem;letter-spacing:0.05em;color:var(--cream);outline:none;transition:border-color var(--transition)}
+.field-name-input::placeholder{color:var(--text-2);font-family:var(--font-body);font-style:italic;font-size:1rem}
+.field-name-input:focus{border-color:var(--teal)}
+
+/* ACTION BUTTONS */
+.result-actions{display:flex;gap:0.75rem;margin-bottom:0.5rem}
+.action-btn{display:flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.65rem 1.1rem;border-radius:6px;border:1px solid rgba(45,212,191,0.2);background:transparent;color:var(--teal);cursor:pointer;transition:all var(--transition);font-family:var(--font-label);font-size:var(--label-size);font-weight:500;letter-spacing:var(--label-track);text-transform:uppercase}
+.action-btn:hover{border-color:var(--teal);background:rgba(45,212,191,0.06)}
+.action-btn.copied{border-color:var(--green);color:var(--green)}
+.action-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.action-btn-primary{flex:1;padding:0.8rem 1rem;background:rgba(45,212,191,0.06);border-color:rgba(45,212,191,0.3)}
+.action-btn-primary:hover{background:rgba(45,212,191,0.12);border-color:var(--teal)}
+
+/* RESTART */
+.restart-link{display:block;text-align:center;font-family:var(--font-label);font-size:var(--label-size);font-weight:500;letter-spacing:var(--label-track);text-transform:uppercase;color:var(--text-2);cursor:pointer;transition:color var(--transition);border:1px solid rgba(255,255,255,0.08);background:none;padding:0.75rem 2rem;border-radius:6px;width:100%}
+.restart-link:hover{color:var(--teal);border-color:rgba(45,212,191,0.2)}
+
+/* EXPORT CARD (hidden, rendered offscreen for html2canvas) */
+.export-card{position:fixed;left:-9999px;top:0;z-index:-1;font-family:var(--font-body);color:#f5f0e8;overflow:hidden}
+
+/* PRINT DOSSIER */
+@media print{
+  body{font-family:'Atkinson Hyperlegible Next',Arial,sans-serif;font-size:12pt;line-height:1.6;background:white !important;color:#1a1020 !important}
+  .site-header,.site-footer,.skip-link,.form-wrap,.export-card,#hf-consent{display:none !important}
+  .print-dossier{display:block !important;max-width:650px;margin:0 auto;padding:0.5cm 1.5cm 2cm}
+  .print-hero{width:100%;height:180px;object-fit:cover;border-radius:4px;margin-bottom:1.5rem;display:block !important}
+  .print-header{text-align:center;padding-bottom:1rem;margin-bottom:1.5rem;border-bottom:2px solid #0f766e}
+  .print-org{font-family:'IBM Plex Mono',monospace;font-size:7pt;letter-spacing:0.4em;text-transform:uppercase;color:#0f766e !important}
+  .print-title{font-family:'Cinzel',serif;font-size:22pt;margin:0.5rem 0 0.25rem;color:#1a1020 !important}
+  .print-class{font-family:'IBM Plex Mono',monospace;font-size:7pt;letter-spacing:0.3em;text-transform:uppercase;color:#0f766e !important}
+  .print-ref{font-family:var(--font-label);font-size:7pt;letter-spacing:var(--label-track);color:#948daa !important;margin-top:0.5rem}
+  .print-section{margin-bottom:1.5rem}
+  .print-section-label{font-family:'IBM Plex Mono',monospace;font-size:7pt;letter-spacing:0.3em;text-transform:uppercase;color:#0f766e !important;margin-bottom:0.5rem;border-bottom:1px solid #d4e8e4;padding-bottom:0.3rem}
+  .print-section p{font-size:11pt;line-height:1.75;color:#2e2840 !important}
+  .print-section strong{color:#1a1020 !important;font-family:'Cinzel',serif;font-size:10pt}
+  .print-footnote{font-size:9pt;font-style:italic;color:#0f766e !important;border-left:3px solid #0f766e;padding-left:0.75rem;margin-top:1.5rem}
+  .print-seal-row{display:flex !important;align-items:center;justify-content:center;gap:0.75rem;margin-top:2rem;padding-top:1rem;border-top:1px solid #d4e8e4}
+  .print-seal-row svg{width:28px;height:28px}
+  .print-seal-row svg circle,.print-seal-row svg line{stroke:#0f766e !important}
+  .print-watermark{text-align:center;margin-top:1.5rem;font-family:'IBM Plex Mono',monospace;font-size:6pt;letter-spacing:0.5em;text-transform:uppercase;color:#d4e8e4 !important}
+  .print-footer{text-align:center;margin-top:0.75rem;font-family:'IBM Plex Mono',monospace;font-size:7pt;letter-spacing:0.2em;color:#948daa !important}
+}
+.print-dossier{display:none}
+.print-hero{display:none}
+
+/* DESKTOP READABILITY */
+@media(min-width:1024px){
+  .form-box{max-width:650px}
+  .form-context{font-size:1.05rem}
+  .form-question{font-size:1.2rem}
+  .answer-btn{font-size:1.05rem}
+  .result-assignment{font-size:1.02rem}
+  .result-dossier{font-size:1.02rem}
+  .result-footnote{font-size:1rem}
+  .share-nudge{font-size:1rem}
+  .share-instructions{font-size:1rem}
+  .result-nl-body{font-size:1rem}
+}
+
+@media(max-width:800px){
+  .form-wrap{padding:5.5rem 1rem 2rem;align-items:flex-start}
+  .form-body{padding:1.25rem 1.5rem 1.5rem}
+  .form-header{padding:1rem 1.5rem 0}
+  .form-title{margin-bottom:0.2rem}
+  .form-context{font-size:1rem;margin-bottom:0.4rem}
+  .form-note{margin-bottom:1.5rem}
+  .form-stamps{gap:0.75rem;flex-wrap:wrap;margin-bottom:1.25rem}
+  .result-wrap{padding:1.25rem 1.5rem 1.75rem}
+  .result-actions{flex-direction:column}
+  .action-btn-primary{width:100%}
+  .nl-row{flex-direction:column}
+  .nl-btn{width:100%;padding:0.75rem;text-align:center}
+  .progress-bar-wrap{padding:0 1.5rem}
+}
+
+</style>

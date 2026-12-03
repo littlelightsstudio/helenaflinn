@@ -1,0 +1,68 @@
+---
+// Grundlayout für alle Seiten: Head, Schriften (selbst gehostet), Tracking, Header, Footer.
+import '@fontsource/atkinson-hyperlegible-next/latin-400.css'
+import '@fontsource/atkinson-hyperlegible-next/latin-400-italic.css'
+import '@fontsource/atkinson-hyperlegible-next/latin-600.css'
+import '@fontsource/cinzel/latin-400.css'
+import '@fontsource/cinzel/latin-600.css'
+import '@fontsource/ibm-plex-mono/latin-500.css'
+import '../styles/global.css'
+
+import SiteHeader from '../components/SiteHeader.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import { site } from '../data/site'
+
+interface Props {
+  title: string
+  description: string
+  image?: string
+  noindex?: boolean
+  ogType?: string
+  ogTitle?: string
+  ogDescription?: string
+}
+
+const { title, description, image = site.defaultImage, noindex = false, ogType = 'website', ogTitle = title, ogDescription = description } = Astro.props
+// build.format 'file' liefert /arc.html. Kanonisch ist /arc (und / für die Startseite).
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), site.url).href
+const ogImage = new URL(image, site.url).href
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="author" content={site.author}>
+  <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'}>
+  <link rel="canonical" href={canonical}>
+
+  <meta property="og:type" content={ogType}>
+  <meta property="og:site_name" content={site.name}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:title" content={ogTitle}>
+  <meta property="og:description" content={ogDescription}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={ogTitle}>
+  <meta name="twitter:description" content={ogDescription}>
+  <meta name="twitter:image" content={ogImage}>
+
+  <slot name="head" />
+
+  <!-- Einwilligung + Meta Pixel (lädt erst nach Zustimmung), UTM -->
+  <script is:inline src="/tracking.js" defer></script>
+  <!-- Umami Analytics (cookieless, self-hosted) -->
+  <script is:inline async defer src="https://analytics.littlelights.studio/script.js" data-website-id={site.umamiId}></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader />
+  <main id="main">
+    <slot />
+  </main>
+  <SiteFooter />
+</body>
+</html>

@@ -1,0 +1,81 @@
+---
+// 404 "IBMDN Archive Terminal". server.js liefert dist/404.html für alle unbekannten Pfade aus.
+import Base from '../layouts/Base.astro'
+import Particles from '../components/Particles.astro'
+
+const lines = [
+  '<span class="dim">&gt;</span> IBMDN ARCHIVE SYSTEM <span class="muted">v4.7.2</span>',
+  '<span class="dim">&gt;</span> Requesting file<span class="dim">...</span>',
+  '<span class="dim">&gt;</span> <span class="err">ERROR 404 — File not found.</span>',
+  '<span class="dim">&gt;</span> The Bureau has no record of this file.',
+  '<span class="dim">&gt;</span> It may have been reclassified, relocated, or never existed.',
+  '<span class="dim">&gt;</span> <span class="muted">The Bureau considers all three possibilities equally likely.</span>',
+  '<span class="dim">&gt;</span>',
+  '<span class="dim">&gt;</span> Searching alternate records<span class="dim">...</span>',
+  '<span class="dim">&gt;</span> <span class="warn">0 results.</span>',
+  '<span class="dim">&gt;</span>',
+  '<span class="dim">&gt;</span> <span class="purple">Recommendation: return to the main archive.</span>',
+  '<span class="dim">&gt;</span> <span class="bright">The Bureau regrets the inconvenience. Mildly.</span><span class="cursor"></span>',
+]
+---
+<Base title="File Not Found — IBMDN Archive" description="The Bureau has no record of this file." noindex>
+  <section class="nf">
+    <Particles count={15} />
+    <div class="container nf__wrap">
+      <div class="nf__term">
+        <div class="nf__bar" aria-hidden="true">
+          <span class="nf__dot nf__dot--r"></span><span class="nf__dot nf__dot--y"></span><span class="nf__dot nf__dot--g"></span>
+          <span class="nf__title">IBMDN — Bureau Archive Terminal</span>
+        </div>
+        <div class="nf__body" role="status">
+          {lines.map((l) => <div class="tl" set:html={l} />)}
+        </div>
+      </div>
+      <div class="nf__actions" id="nf-actions">
+        <a class="btn btn--primary" href="/">Return to Archive</a>
+        <a class="btn btn--ghost" href="/faq">Ask the Bureau</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const lines = [...document.querySelectorAll<HTMLElement>('.nf .tl')]
+  const actions = document.getElementById('nf-actions')
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lines.forEach((l) => l.classList.add('typed'))
+    actions?.classList.add('visible')
+  } else {
+    const delays = [300, 800, 1400, 2200, 3000, 3800, 4400, 4800, 5600, 6000, 6400, 7200]
+    lines.forEach((l, i) => setTimeout(() => l.classList.add('typed'), delays[i] ?? 7200))
+    setTimeout(() => actions?.classList.add('visible'), 7800)
+  }
+</script>
+
+<style>
+  .nf {
+    position: relative; overflow: hidden; min-height: 100svh; display: flex; align-items: center;
+    padding: 7rem 0 4rem;
+    background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(45, 212, 191, 0.06), transparent 60%), var(--void);
+  }
+  .nf__wrap { position: relative; z-index: 1; max-width: calc(40rem + 2 * var(--gutter)); width: 100%; }
+  .nf__term { background: rgba(8, 6, 15, 0.85); border: 1px solid var(--teal-line); border-radius: var(--radius); overflow: hidden; }
+  .nf__bar { display: flex; align-items: center; gap: 6px; padding: 0.65rem 1rem; background: var(--teal-faint); border-bottom: 1px solid rgba(45, 212, 191, 0.12); }
+  .nf__dot { width: 8px; height: 8px; border-radius: 50%; }
+  .nf__dot--r { background: rgba(220, 60, 60, 0.6); } .nf__dot--y { background: rgba(220, 180, 60, 0.6); } .nf__dot--g { background: rgba(60, 200, 120, 0.6); }
+  .nf__title { font-family: var(--font-label); font-size: 0.7rem; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-2); margin-left: 0.75rem; }
+  .nf__body { padding: 1.5rem 1.75rem; font-family: var(--font-label); font-size: 0.9rem; line-height: 2; color: var(--teal); }
+  .tl { opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.3s; min-height: 2em; }
+  .tl.typed { opacity: 1; transform: none; }
+  .tl :global(.dim) { color: #0f9b8e; }
+  .tl :global(.bright) { color: var(--teal-bright); }
+  .tl :global(.warn) { color: var(--gold); }
+  .tl :global(.err) { color: #ef8a8a; }
+  .tl :global(.muted) { color: var(--text-2); }
+  .tl :global(.purple) { color: var(--purple-light); }
+  .tl :global(.cursor) { display: inline-block; width: 7px; height: 14px; background: var(--teal-bright); margin-left: 3px; vertical-align: text-bottom; animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .nf__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; opacity: 0; transition: opacity 0.5s ease; }
+  .nf__actions.visible { opacity: 1; }
+  @media (max-width: 480px) { .nf__body { padding: 1.25rem; font-size: 0.8rem; } }
+</style>

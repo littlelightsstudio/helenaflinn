@@ -1,0 +1,55 @@
+---
+import { links, site } from '../data/site'
+const year = new Date().getFullYear()
+---
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">Helena Flinn Chronicles</div>
+    <ul class="site-footer__social">
+      <li><a href={links.instagram} target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+      </a></li>
+      <li><a href={links.facebook} target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a></li>
+      <li><a href={links.goodreads} target="_blank" rel="noopener" aria-label="Goodreads">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </a></li>
+    </ul>
+    <div class="site-footer__meta">
+      <p class="site-footer__copy"><span>© {year} {site.publisher}</span><span class="site-footer__sep" aria-hidden="true"> · </span><span>All rights reserved</span></p>
+      <p class="site-footer__links">
+        <a href={links.authorSite} target="_blank" rel="noopener">michaelsokolar.com</a><span class="site-footer__sep" aria-hidden="true"> · </span>
+        <a href={links.series} target="_blank" rel="noopener">Get the books</a><span class="site-footer__sep" aria-hidden="true"> · </span>
+        <a href="/faq">FAQ</a><span class="site-footer__sep" aria-hidden="true"> · </span>
+        <a href="/imprint">Imprint</a><span class="site-footer__sep" aria-hidden="true"> · </span>
+        <a href="/privacy">Privacy</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--teal-faint); padding: 3rem var(--gutter); }
+  .site-footer__inner {
+    max-width: var(--page-max); margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  }
+  .site-footer__brand { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); }
+  .site-footer__social { list-style: none; display: flex; gap: 1.1rem; }
+  .site-footer__social a { color: var(--text-2); display: flex; padding: 0.3rem; transition: color var(--transition); }
+  .site-footer__social a:hover { color: var(--teal); }
+  .site-footer__meta { font-family: var(--font-label); font-size: var(--label-size); color: var(--text-2); text-align: right; line-height: 1.9; }
+  .site-footer__meta p + p { margin-top: 0; }
+  .site-footer__meta a { color: var(--text-2); text-decoration: none; }
+  .site-footer__meta a:hover { color: var(--teal); }
+  .site-footer__meta a, .site-footer__copy span { white-space: nowrap; }
+  @media (max-width: 700px) {
+    .site-footer__inner { flex-direction: column; text-align: center; gap: 1.5rem; }
+    .site-footer__meta { text-align: center; }
+    /* Mobil: Copyright in zwei Zeilen, Links zentriert ohne Trennpunkte (sonst bleiben Punkte am Zeilenende hängen) */
+    .site-footer__sep { display: none; }
+    .site-footer__copy span:not(.site-footer__sep) { display: block; }
+    .site-footer__meta .site-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.1rem; margin-top: 0.9rem; }
+  }
+</style>

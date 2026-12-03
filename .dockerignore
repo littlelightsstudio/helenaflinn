@@ -7,6 +7,11 @@ npm-debug.log
 .env.local
 *.log
 
-# Lokale Dev-Bilder (nicht im Git, aber zur Sicherheit auch hier)
-images/clearance/large
-images/young-explorers
+# Wird im Container neu gebaut
+dist
+.astro
+
+# Lokale Originalbilder, Referenz und Build-Werkzeuge
+images-src
+legacy
+tools

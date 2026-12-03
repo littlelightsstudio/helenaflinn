@@ -1,0 +1,32 @@
+---
+// Die Welt: Story-Hook in Autorenstimme. Bild: Wiener Dächer bei Nacht, ohne Figuren (03.12.2026).
+---
+<section class="section world" id="world">
+  <span id="world-intro" class="anchor" aria-hidden="true"></span>
+  <div class="container world__grid">
+    <div class="world__text">
+      <p class="label">The Storyworld</p>
+      <h2>A hidden layer of our own world.</h2>
+      <p>Every night, beneath the rooftops of Vienna, goblin engineers build dreams from glowing plants and fungi and deliver them to every sleeper in the city. Nobody above ground knows.</p>
+      <p>Helena Flinn is twelve, chronically sleep-deprived, and one of only a handful of humans who can sense the energy that powers it all. Which makes her, depending on who you ask, either the most remarkable person in two worlds or the biggest problem in both.</p>
+      <dl class="world__facts">
+        <div><dt class="label label--muted">Setting</dt><dd>Contemporary Vienna, and the goblin city of Vinaborg beneath it</dd></div>
+        <div><dt class="label label--muted">Genre</dt><dd>Middle-grade fantasy with a steampunk heart</dd></div>
+      </dl>
+    </div>
+    <figure class="world__image">
+      <img src="/images/world/rooftops-1200.webp" srcset="/images/world/rooftops-800.webp 800w, /images/world/rooftops-1200.webp 1200w, /images/world/rooftops-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="The rooftops of Vienna at night, glowing windows and chimneys, St. Stephen's Cathedral in the distance" width="1200" height="900" loading="lazy">
+      <figcaption class="label label--muted">Vienna, first district · After midnight</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .world__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3.5rem; align-items: center; }
+  .world__text > p { max-width: var(--measure); }
+  .world__facts { margin-top: 2rem; display: grid; gap: 1rem; border-left: 2px solid var(--teal-line); padding-left: 1.25rem; }
+  .world__facts .label { margin-bottom: 0.15rem; }
+  .world__image img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .world__image figcaption { margin: 0.75rem 0 0; }
+  @media (max-width: 900px) { .world__grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+</style>

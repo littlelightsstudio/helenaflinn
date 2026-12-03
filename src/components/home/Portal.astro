@@ -1,0 +1,217 @@
+---
+// Portal "Enter the world": Eingang in die Welt, je ein lebendiger Vorgeschmack.
+// Bureau-Stimme in Labels und Kartentexten. Teachers gehören nicht hierher (eigener Streifen darunter).
+//
+// Raster, das wachsen kann: Jede Karte ist ein .portal-card mit Bild oben und Text darunter.
+// .portal-card--wide belegt zwei Spalten (Bild links, Text rechts). Neue Karte = neuen Block
+// einfügen, das Raster (auto-fill, dense) ordnet sie ohne weitere Anpassung ein.
+// Bei drei Spalten ist der Codex zwei Reihen hoch: links Quiz über Downloads, rechts der Codex.
+// So bleibt mit drei Karten keine Lücke. Weitere Karten laufen in die Reihen darunter.
+import codexData from '../../../public/codex-data.json'
+import { wallpapers, wallUrl, thumbUrl } from '../../data/downloads'
+
+// Codex: nur freigegebene Einträge, ohne Klassifiziertes. Drei werden im Browser zufällig gezogen,
+// die ersten drei stehen im HTML (ohne JS und für Suchmaschinen).
+const catLabel: Record<string, string> = {
+  creature: 'Fauna', flora: 'Flora', location: 'Locations', technology: 'Technology',
+  lore: 'Lore', shop: 'Vinaborg', essence: 'Essences',
+}
+type Entry = { cat: string; name: string; desc: string; classified: boolean }
+const pool = (codexData as Entry[])
+  .filter((e) => !e.classified && catLabel[e.cat])
+  .map((e) => ({ cat: e.cat, label: catLabel[e.cat], name: e.name, desc: e.desc }))
+const featured = wallpapers.filter((w) => w.featured && w.device === 'Phone').slice(0, 3)
+
+const first = [pool.find((e) => e.cat === 'creature'), pool.find((e) => e.cat === 'essence'), pool.find((e) => e.cat === 'location')]
+  .filter(Boolean) as typeof pool
+---
+<section class="section portal" id="portal">
+  <span id="storyworld" class="anchor" aria-hidden="true"></span>
+  <div class="container">
+    <p class="label">Enter the World</p>
+    <h2>The Bureau has opened a few of its doors.</h2>
+    <p class="portal__intro">The International Bureau for Matters of Day &amp; Night keeps the nocturnal world hidden. Some of its files are now cleared for public access.</p>
+
+    <div class="portal__wrap"><div class="portal__grid">
+      <!-- Quiz -->
+      <a class="portal-card portal-card--quiz" href="/clearance">
+        <img class="portal-card__img" src="/images/clearance/web/ibmdn-office.jpg" alt="" width="1200" height="509" loading="lazy">
+        <div class="portal-card__body">
+          <span class="label">Visitor Classification · 8 questions</span>
+          <h3>The Bureau needs to classify you</h3>
+          <p class="portal-card__q">“You arrive somewhere you’ve never been. What do you do first?”</p>
+          <p class="secondary">Your answers decide your clearance level, your division and where in the nocturnal world you are sent.</p>
+          <span class="card__link">Begin assessment →</span>
+        </div>
+      </a>
+
+      <!-- Codex -->
+      <div class="portal-card portal-card--wide portal-card--codex">
+        <span id="codex" class="anchor" aria-hidden="true"></span>
+        <div class="portal-card__media">
+          <img class="portal-card__img" src="/images/portal/codex-archive-800.webp" srcset="/images/portal/codex-archive-800.webp 800w, /images/portal/codex-archive-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 480px" alt="" width="800" height="600" loading="lazy">
+        </div>
+        <div class="portal-card__body">
+          <span class="label">Nocturne Codex · Field Archive</span>
+          <h3>Three files from the archive</h3>
+          <ul class="codex-list" id="codex-preview">
+            {first.map((e) => (
+              <li data-cat={e.label.toLowerCase()}>
+                <span class="codex-list__cat">{e.label}</span>
+                <strong>{e.name}</strong>
+                <span class="codex-list__desc">{e.desc}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="portal-card__actions">
+            <!-- Link auf /codex folgt, wenn die Codex-Seite überarbeitet ist -->
+            <button class="portal-card__shuffle" type="button" id="codex-shuffle" hidden>Draw again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wallpapers: Vorschau, alles Weitere auf /downloads -->
+      <div class="portal-card portal-card--wall">
+        <span id="downloads" class="anchor" aria-hidden="true"></span>
+        <ul class="wall-strip portal-card__media">
+          {featured.map((w) => (
+            <li>
+              <a href={wallUrl(w)} download title={`Download: ${w.title}, ${w.device}`}>
+                <img src={thumbUrl(w)} alt={w.alt} width="400" height="711" loading="lazy">
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="portal-card__body">
+          <span class="label">Field Assets · {wallpapers.length} files</span>
+          <h3>Wallpapers</h3>
+          <p class="secondary">Artwork from the books for phone and desktop. Cleared for personal, non-commercial use by the Bureau’s public communications office.</p>
+          <a class="card__link" href="/downloads">All downloads →</a>
+        </div>
+      </div>
+
+    </div></div>
+  </div>
+</section>
+
+<script type="application/json" id="codex-pool" set:html={JSON.stringify(pool)} />
+
+<script>
+  type E = { cat: string; label: string; name: string; desc: string }
+  const pool: E[] = JSON.parse(document.getElementById('codex-pool')?.textContent || '[]')
+  const list = document.getElementById('codex-preview')
+  const btn = document.getElementById('codex-shuffle') as HTMLButtonElement | null
+
+  const draw = () => {
+    if (!list || pool.length < 3) return
+    // drei verschiedene Kategorien, damit die Vorschau abwechslungsreich ist
+    const shuffled = [...pool].sort(() => Math.random() - 0.5)
+    const picked: E[] = []
+    for (const e of shuffled) {
+      if (!picked.some((p) => p.cat === e.cat)) picked.push(e)
+      if (picked.length === 3) break
+    }
+    list.replaceChildren(...picked.map((e) => {
+      const li = document.createElement('li')
+      li.dataset.cat = e.label.toLowerCase()
+      const cat = Object.assign(document.createElement('span'), { className: 'codex-list__cat', textContent: e.label })
+      const name = Object.assign(document.createElement('strong'), { textContent: e.name })
+      const desc = Object.assign(document.createElement('span'), { className: 'codex-list__desc', textContent: e.desc })
+      li.append(cat, name, desc)
+      return li
+    }))
+  }
+  draw()
+  if (btn) { btn.hidden = false; btn.addEventListener('click', draw) }
+</script>
+
+<style>
+  .portal { background: linear-gradient(180deg, var(--void), var(--deep) 30%, var(--deep) 70%, var(--void)); }
+  .portal__intro { max-width: var(--measure); margin-bottom: 2.5rem; }
+  .portal__wrap { container-type: inline-size; }
+  .portal__grid {
+    display: grid; gap: 1.5rem; grid-auto-flow: dense;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .portal-card {
+    position: relative; display: flex; flex-direction: column; overflow: hidden; min-width: 0;
+    background: var(--mid); border: 1px solid rgba(45, 212, 191, 0.12); border-radius: var(--radius);
+    color: var(--text); text-decoration: none;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  a.portal-card:hover { border-color: var(--teal-line); transform: translateY(-3px); }
+  a.portal-card:hover .card__link { text-decoration: underline; text-underline-offset: 4px; }
+  .portal-card__body { padding: 1.5rem 1.6rem 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+  .portal-card__body .label { margin: 0; }
+  .portal-card__body h3 { margin: 0; }
+  .portal-card__body .card__link { margin-top: auto; padding-top: 0.6rem; }
+  .portal-card p:not(.label) { font-size: calc(var(--body-size) * 0.94); }
+  .portal-card p + p { margin-top: 0; }
+  .portal-card__img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .portal-card .portal-card__q { font-family: var(--font-display); font-size: 1.15rem; color: var(--cream); line-height: 1.4; margin: 0.3rem 0; }
+
+  /* Breite Karte: zwei Spalten, Bild links, Text rechts (sobald das Raster zwei Spalten hat) */
+  @container (min-width: 40rem) {
+    .portal-card--wide { grid-column: span 2; flex-direction: row; }
+    .portal-card--wide > .portal-card__media { flex: 0 0 44%; }
+    .portal-card--wide .portal-card__img { height: 100%; aspect-ratio: auto; min-height: 16rem; }
+  }
+
+  /* Drei Spalten: Codex zwei Reihen hoch, Bild oben füllt die Höhe, Liste darunter */
+  @container (min-width: 60rem) {
+    .portal-card--codex { grid-row: span 2; flex-direction: column; }
+    .portal-card--codex > .portal-card__media { flex: 1 1 auto; display: block; min-height: 14rem; position: relative; }
+    .portal-card--codex .portal-card__img { position: absolute; inset: 0; height: 100%; min-height: 0; aspect-ratio: auto; }
+    .portal-card--codex .portal-card__body { flex: 0 0 auto; }
+  }
+
+  /* Codex. Feste Höhe pro Eintrag (Name eine Zeile, Beschreibung genau drei Zeilen),
+     damit "Draw again" die Karte nicht größer oder kleiner macht. */
+  .codex-list { list-style: none; display: grid; gap: 0.9rem; margin: 0.4rem 0 0.2rem; }
+  .codex-list :global(li) { border-left: 2px solid var(--cat, var(--teal)); padding-left: 0.9rem; display: grid; gap: 0.1rem; }
+  .codex-list :global(.codex-list__cat) { font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; letter-spacing: var(--label-track); text-transform: uppercase; color: var(--cat, var(--teal)); }
+  .codex-list :global(strong) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .codex-list :global(.codex-list__desc) {
+    font-size: calc(var(--body-size) * 0.9); color: var(--text-2); line-height: 1.55;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+    height: calc(3 * 1.55em);
+  }
+  .portal-card__actions { margin-top: auto; padding-top: 0.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .portal-card__actions .card__link { margin: 0; padding: 0; }
+  .portal-card__shuffle {
+    background: none; border: 1px solid var(--teal-line); border-radius: var(--radius-sm); cursor: pointer;
+    font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; letter-spacing: var(--label-track);
+    text-transform: uppercase; color: var(--text-2); padding: 0.45rem 0.8rem;
+  }
+  .portal-card__shuffle:hover { color: var(--teal-bright); border-color: var(--teal); }
+  .codex-list :global([data-cat='fauna']) { --cat: var(--cat-fauna); }
+  .codex-list :global([data-cat='flora']) { --cat: var(--cat-flora); }
+  .codex-list :global([data-cat='locations']) { --cat: var(--cat-locations); }
+  .codex-list :global([data-cat='technology']) { --cat: var(--cat-technology); }
+  .codex-list :global([data-cat='lore']) { --cat: var(--cat-lore); }
+  .codex-list :global([data-cat='vinaborg']) { --cat: var(--cat-vinaborg); }
+  .codex-list :global([data-cat='essences']) { --cat: var(--cat-essences); }
+
+  /* Wallpapers: Fächer aus drei Handy-Motiven statt Bild */
+  .wall-strip {
+    list-style: none; display: flex; align-items: center; justify-content: center;
+    padding: 2rem 1rem; margin: 0; min-height: 17rem;
+    background: radial-gradient(ellipse at 50% 60%, rgba(45, 212, 191, 0.14), transparent 70%), var(--void);
+  }
+  .wall-strip li { flex: 0 0 auto; margin: 0 -1.4rem; transition: transform var(--transition); }
+  .wall-strip li:nth-child(1) { transform: rotate(-8deg) translateY(0.6rem); }
+  .wall-strip li:nth-child(2) { position: relative; z-index: 1; }
+  .wall-strip li:nth-child(3) { transform: rotate(8deg) translateY(0.6rem); }
+  .wall-strip li:hover { z-index: 2; }
+  .wall-strip a { display: block; }
+  .wall-strip img { height: 13rem; width: auto; border-radius: 6px; border: 1px solid rgba(232, 227, 218, 0.18); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6); transition: border-color var(--transition), transform var(--transition); }
+  .wall-strip a:hover img { border-color: var(--teal); transform: translateY(-6px); }
+  @media (max-width: 420px) { .wall-strip img { height: 11rem; } .wall-strip li { margin: 0 -1.2rem; } }
+
+  /* Quiz: Bild füllt die Höhe, die der Codex daneben vorgibt */
+  .portal-card--quiz .portal-card__img { flex: 1 1 auto; min-height: 11rem; aspect-ratio: auto; }
+  .portal-card--quiz .portal-card__body { flex: 0 0 auto; }
+
+  @media (prefers-reduced-motion: reduce) { a.portal-card:hover, .wall-strip a:hover img { transform: none; } }
+</style>

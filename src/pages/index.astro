@@ -1,0 +1,52 @@
+---
+// Startseite. Dramaturgie nach docs/redesign-brief.md, Abschnitt 4.
+import Base from '../layouts/Base.astro'
+import Hero from '../components/home/Hero.astro'
+import ProofBar from '../components/home/ProofBar.astro'
+import World from '../components/home/World.astro'
+import Books from '../components/home/Books.astro'
+import Portal from '../components/home/Portal.astro'
+import Educators from '../components/home/Educators.astro'
+import AuthorNewsletter from '../components/home/AuthorNewsletter.astro'
+
+import { links, site } from '../data/site'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BookSeries',
+  name: site.name,
+  author: {
+    '@type': 'Person',
+    name: site.author,
+    url: links.authorSite,
+    sameAs: [
+      'https://www.goodreads.com/author/show/52282665.Michael_Sokolar',
+      'https://www.amazon.com/author/michaelsokolar',
+      links.instagram,
+    ],
+  },
+  url: site.url,
+  sameAs: [links.goodreads],
+  genre: ['Middle Grade Fantasy', 'Steampunk', "Children's Literature"],
+  numberOfItems: 3,
+  hasPart: [
+    { '@type': 'Book', name: 'Helena Flinn and the Secrets of the Night', position: 1, isbn: '978-3-9505606-0-2', url: links.book1, image: `${site.url}/images/books/hf1/hf1-ebook-cover.jpg`, inLanguage: 'en', audience: { '@type': 'Audience', audienceType: 'Children', suggestedMinAge: 8, suggestedMaxAge: 12 } },
+    { '@type': 'Book', name: 'Helena Flinn and the Flickering Realms', position: 2, isbn: '978-3-9505606-1-9', url: links.book2, image: `${site.url}/images/books/hf2/hf2-ebook-cover.jpg`, inLanguage: 'en', audience: { '@type': 'Audience', audienceType: 'Children', suggestedMinAge: 8, suggestedMaxAge: 12 } },
+    { '@type': 'Book', name: 'Helena Flinn and the Song of the Ancients', position: 3, inLanguage: 'en', audience: { '@type': 'Audience', audienceType: 'Children', suggestedMinAge: 8, suggestedMaxAge: 12 } },
+  ],
+}
+---
+<Base
+  title="The Helena Flinn Chronicles | Middle-Grade Fantasy Trilogy for Ages 8–12"
+  description="A middle-grade fantasy trilogy for ages 8–12 by Michael Sokolar. Beneath Vienna, goblins engineer the world's dreams, and one girl discovers their secret city."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <Hero />
+  <ProofBar />
+  <World />
+  <Books />
+  <Portal />
+  <Educators />
+  <AuthorNewsletter />
+</Base>

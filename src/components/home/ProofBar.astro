@@ -1,0 +1,37 @@
+---
+// Schmale Beweisleiste unter dem Hero (Brief, Abschnitt 4, Punkt 2).
+// Bewertung und Zitat stehen schon heute öffentlich auf der Buchseite von Band 1.
+import { links } from '../../data/site'
+---
+<section class="proof" aria-label="At a glance">
+  <ul class="container proof__list">
+    <li><span class="label label--muted">Ages</span><strong>8–12</strong></li>
+    <li><span class="label label--muted">Set in</span><strong>Vienna, and beneath it</strong></li>
+    <li>
+      <span class="label label--muted">Goodreads</span>
+      <a href={links.goodreadsBook1} target="_blank" rel="noopener"><strong>4.45 ★</strong> <span class="secondary">Book 1, 71 ratings</span></a>
+    </li>
+    <li><span class="label label--muted">Book 3</span><strong>Early 2027</strong></li>
+  </ul>
+  <figure class="container proof__quote">
+    <blockquote>“A wholly original work of middle grade fantasy fiction.”</blockquote>
+    <figcaption class="label label--muted">The Independent Review of Books</figcaption>
+  </figure>
+</section>
+
+<style>
+  .proof { background: var(--deep); border-bottom: 1px solid var(--teal-faint); padding: 2rem 0 2.25rem; }
+  .proof__list {
+    list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .proof__list li { display: flex; flex-direction: column; gap: 0.2rem; }
+  .proof__list .label { margin: 0; }
+  .proof__list strong { font-weight: 600; }
+  .proof__list a { text-decoration: none; color: inherit; }
+  .proof__list a:hover strong { color: var(--teal-bright); }
+  .proof__list .secondary { font-size: 0.9em; }
+  .proof__quote { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--teal-faint); text-align: center; }
+  .proof__quote blockquote { font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--cream); }
+  .proof__quote figcaption { margin: 0.6rem 0 0; }
+  @media (max-width: 760px) { .proof__list { grid-template-columns: 1fr 1fr; } }
+</style>

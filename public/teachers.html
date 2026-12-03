@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Young Explorers Programme: Resources for Teachers and Librarians | The Helena Flinn Chronicles</title>
+<meta name="description" content="Free classroom resources for The Helena Flinn Chronicles, ages 8 to 12: discussion guides for all 16 reading sequences, vocabulary, STEM connections, activities, printable worksheets and author visits.">
+<meta name="keywords" content="Helena Flinn teachers, Helena Flinn discussion guide, middle grade novel study, classroom resources fantasy, STEM reading guide, Michael Sokolar school visit">
+<meta name="author" content="Michael Sokolar">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://helenaflinn.com/teachers">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Helena Flinn Chronicles">
+<meta property="og:url" content="https://helenaflinn.com/teachers">
+<meta property="og:title" content="Young Explorers Programme: Resources for Teachers and Librarians">
+<meta property="og:description" content="Discussion guides, vocabulary, STEM connections, activities and printable worksheets for The Helena Flinn Chronicles. Free for classroom use.">
+<meta property="og:image" content="https://helenaflinn.com/images/young-explorers/web/explorers-forest.webp">
+<meta property="og:locale" content="en_GB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/images/young-explorers/web/explorers-forest.webp" media="(min-width:801px)">
+<style>
+:root {
+  --void: #08060f; --deep: #110d1f; --mid: #1c1430; --surface: #251b3d; --lift: #2f2450;
+  --teal: #2dd4bf; --teal-bright: #5eead4; --teal-dim: #0f766e;
+  --green: #86efac; --purple-light: #c084fc; --gold: #d4a847; --orange: #fb923c;
+  --cream: #f5f0e8; --warm: #e8e0d0; --stone: #d4cfc4; --muted-text: #9b94ad;
+  --font-display: 'Cinzel', serif; --font-body: 'Literata', serif; --font-label: 'Josefin Sans', sans-serif;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;scroll-padding-top:5rem}
+body{font-family:var(--font-body);background:var(--void);color:var(--cream);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--deep)}
+::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:3px}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 5vw;display:flex;align-items:center;justify-content:space-between;background:rgba(8,6,15,0.97);border-bottom:1px solid rgba(45,212,191,0.08)}
+.nav-logo{font-family:var(--font-display);font-size:0.8rem;letter-spacing:0.25em;color:var(--teal);text-decoration:none;text-transform:uppercase}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{white-space:nowrap}
+@media(min-width:961px) and (max-width:1200px){.nav-links{gap:1.25rem}.nav-logo{font-size:0.72rem;letter-spacing:0.18em}}
+.nav-links a{font-family:var(--font-label);font-size:0.66rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:var(--stone);text-decoration:none;transition:color var(--transition)}
+.nav-links a:hover{color:var(--teal-bright)}
+.hamburger{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:4px;z-index:101}
+.hamburger span{display:block;width:20px;height:1.5px;background:var(--teal);transition:all var(--transition)}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+
+/* ATMOSPHERE */
+.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 20%,rgba(45,212,191,0.04) 0%,transparent 60%),
+  radial-gradient(ellipse 50% 70% at 15% 80%,rgba(192,132,252,0.05) 0%,transparent 50%),
+  radial-gradient(ellipse 40% 50% at 85% 60%,rgba(134,239,172,0.03) 0%,transparent 50%)}
+.particle{position:absolute;border-radius:50%;pointer-events:none;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:0.5}100%{transform:translateY(-10vh) rotate(720deg);opacity:0}}
+
+/* HEADER: FIELD MANUAL COVER */
+.manual-header{position:relative;overflow:hidden;padding:0 0 4rem;isolation:isolate}
+.manual-bg{position:relative;z-index:-2;width:100%;aspect-ratio:1376/768;max-height:88vh;min-height:280px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.manual-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.manual-bg::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,6,15,0.85) 0%,rgba(8,6,15,0.2) 14%,rgba(8,6,15,0) 35%,rgba(8,6,15,0) 100%),
+  radial-gradient(ellipse 85% 80% at 50% 45%,transparent 45%,rgba(8,6,15,0.6) 100%)}
+#hero-particles{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.manual-cover{position:relative;z-index:1;max-width:600px;margin:-11rem auto 0;border:1px solid rgba(45,212,191,0.3);border-radius:4px;padding:2.75rem 3rem 2.25rem;background:rgba(17,13,31,0.55);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);box-shadow:0 20px 60px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.06)}
+.manual-cover::before{content:'';position:absolute;inset:6px;border:1px solid rgba(45,212,191,0.1);border-radius:2px;pointer-events:none}
+.manual-seal{width:60px;height:60px;margin:0 auto 1.5rem;position:relative;opacity:0.65}
+.manual-seal svg{width:100%;height:100%}
+.manual-division{font-family:var(--font-label);font-size:0.66rem;font-weight:400;letter-spacing:0.4em;text-transform:uppercase;color:var(--teal);text-align:center;margin-bottom:0.75rem;opacity:0.85}
+.manual-title{font-family:var(--font-display);font-size:clamp(1.3rem,3.5vw,1.9rem);font-weight:400;letter-spacing:0.06em;text-align:center;color:var(--cream);line-height:1.3;margin-bottom:0.4rem}
+.manual-title span{background:linear-gradient(135deg,var(--teal-bright),var(--green),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.manual-subtitle{font-family:var(--font-label);font-size:0.66rem;font-weight:400;letter-spacing:0.3em;text-transform:uppercase;color:var(--stone);text-align:center;margin-bottom:2rem}
+.manual-divider{width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--teal-dim),transparent);margin:0 auto 1.5rem}
+.manual-desc{font-size:1rem;font-style:italic;color:var(--stone);text-align:center;line-height:1.7;max-width:440px;margin:0 auto}
+.manual-classification{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1.25rem;border-top:1px solid rgba(45,212,191,0.1)}
+.manual-class-item{font-family:var(--font-label);font-size:0.66rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);opacity:0.8}
+
+/* CONTENT */
+.content{max-width:860px;margin:0 auto;padding:2rem 5vw 4rem;position:relative;z-index:1}
+
+/* INTRO */
+.intro{font-size:1.05rem;font-style:italic;color:var(--stone);line-height:1.75;margin-bottom:1.5rem}
+.intro-plain{font-size:1rem;color:var(--stone);line-height:1.75;margin-bottom:2rem}
+.intro-plain strong{color:var(--cream);font-weight:600}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-bottom:2rem}
+.quick-link{font-family:var(--font-label);font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);text-decoration:none}
+.quick-link:hover{color:var(--teal-bright)}
+.jump{display:flex;flex-wrap:wrap;gap:0.5rem;padding-bottom:2.5rem;margin-bottom:3.5rem;border-bottom:1px solid rgba(45,212,191,0.08)}
+.jump a{font-family:var(--font-label);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--stone);text-decoration:none;padding:0.55rem 1rem;border:1px solid rgba(45,212,191,0.18);border-radius:20px;transition:all var(--transition)}
+.jump a:hover{border-color:var(--teal);color:var(--teal-bright)}
+
+/* SECTION */
+.section-block{margin-bottom:5rem}
+.section-label{font-family:var(--font-label);font-size:0.68rem;font-weight:400;letter-spacing:0.35em;text-transform:uppercase;color:var(--teal);margin-bottom:0.75rem;display:block}
+.section-heading{font-family:var(--font-display);font-size:clamp(1.2rem,2.8vw,1.6rem);font-weight:400;line-height:1.3;color:var(--cream);margin-bottom:1.25rem}
+.section-body{font-size:1rem;line-height:1.8;color:var(--stone);font-weight:400}
+.section-body p+p{margin-top:1rem}
+.section-body strong{color:var(--cream);font-weight:600}
+
+/* DOWNLOADS */
+.pdf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.pdf-card{display:flex;flex-direction:column;background:rgba(255,255,255,0.02);border:1px solid rgba(45,212,191,0.12);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color var(--transition),transform var(--transition)}
+.pdf-card:hover{border-color:rgba(45,212,191,0.4);transform:translateY(-2px)}
+.pdf-thumb{aspect-ratio:16/10;background:var(--surface);overflow:hidden;border-bottom:1px solid rgba(45,212,191,0.08);display:flex;justify-content:center;padding-top:1.25rem}
+.pdf-thumb img{width:62%;height:auto;align-self:flex-start;box-shadow:0 10px 30px rgba(0,0,0,0.5);border-radius:2px;transition:transform var(--transition)}
+.pdf-card:hover .pdf-thumb img{transform:translateY(-4px)}
+.pdf-meta{padding:1.1rem 1.25rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.pdf-for{font-family:var(--font-label);font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-bottom:0.4rem}
+.pdf-name{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--cream);margin-bottom:0.4rem}
+.pdf-desc{font-size:1rem;color:var(--stone);line-height:1.55;margin-bottom:1rem;flex:1}
+.pdf-dl{font-family:var(--font-label);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal-bright);display:flex;align-items:center;gap:0.5rem}
+.pdf-dl svg{flex-shrink:0}
+
+/* BOOK TABS */
+.book-toggle{display:flex;gap:0.5rem;margin:2rem 0 1.5rem;flex-wrap:wrap}
+.book-toggle-btn{font-family:var(--font-label);font-size:0.7rem;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;padding:0.7rem 1.2rem;border-radius:6px;border:1px solid rgba(45,212,191,0.18);background:transparent;color:var(--stone);cursor:pointer;transition:all var(--transition)}
+.book-toggle-btn:hover{border-color:rgba(45,212,191,0.4);color:var(--cream)}
+.book-toggle-btn[aria-selected="true"]{border-color:var(--teal);background:rgba(45,212,191,0.1);color:var(--teal-bright)}
+.book-panel[hidden]{display:none}
+
+/* BOOK OVERVIEW */
+.book-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:2rem}
+.book-overview{padding:1.75rem;border:1px solid rgba(45,212,191,0.15);border-radius:10px;background:linear-gradient(160deg,rgba(45,212,191,0.05),rgba(192,132,252,0.03))}
+.book-overview-label{font-family:var(--font-label);font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:0.4rem}
+.book-guide-link{display:inline-block;margin-top:1rem;font-family:var(--font-label);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);text-decoration:none}
+.book-guide-link:hover{color:var(--teal-bright)}
+.book-overview-title{font-family:var(--font-display);font-size:1.15rem;font-weight:400;color:var(--cream);margin-bottom:0.75rem;line-height:1.35}
+.book-logline{font-size:1.05rem;font-style:italic;color:var(--warm);line-height:1.7;margin-bottom:1.5rem}
+.book-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem 1.5rem;margin-bottom:1.5rem}
+.book-facts dt{font-family:var(--font-label);font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-bottom:0.2rem}
+.book-facts dd{font-size:1rem;color:var(--stone);line-height:1.45}
+.theme-chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem}
+.theme-chips li{list-style:none;font-family:var(--font-label);font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.8rem;border-radius:20px;border:1px solid rgba(192,132,252,0.25);color:var(--stone)}
+
+/* DISCLOSURES */
+details.more{border-top:1px solid rgba(255,255,255,0.06)}
+details.more>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0.4rem 0.75rem;padding:0.9rem 0;font-family:var(--font-label);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:'';width:7px;height:7px;border-right:1.5px solid var(--teal);border-bottom:1.5px solid var(--teal);transform:rotate(-45deg);transition:transform var(--transition);flex-shrink:0}
+details.more[open]>summary::before{transform:rotate(45deg)}
+details.more>summary:hover{color:var(--teal-bright)}
+.spoiler-tag{font-size:0.66rem;letter-spacing:0.12em;color:var(--orange);border:1px solid rgba(251,146,60,0.35);border-radius:3px;padding:0.15rem 0.45rem;white-space:nowrap;justify-self:end}
+.more-body{padding:0 0 1.25rem 1.2rem;font-size:1rem;color:var(--stone);line-height:1.7}
+.more-body p+p,.more-body p+ul,.more-body ul+p{margin-top:0.75rem}
+.more-body ul{padding-left:1.1rem}
+.more-body li{margin:0.3rem 0}
+.more-body strong{color:var(--cream);font-weight:600}
+.more-body .sub{font-family:var(--font-label);font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);display:block;margin:1rem 0 0.3rem}
+.arc dt{font-family:var(--font-label);font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-top:0.9rem}
+.arc dd{margin-top:0.2rem}
+
+/* SEQUENCES */
+details.seq{border:1px solid rgba(255,255,255,0.07);border-radius:10px;background:rgba(255,255,255,0.015);margin-bottom:0.6rem;transition:border-color var(--transition)}
+details.seq[open]{border-color:rgba(45,212,191,0.25);margin:1rem 0}
+.seq-head{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0.2rem 1rem;padding:1rem 1.25rem}
+.seq-head::-webkit-details-marker{display:none}
+.seq-head::after{content:'';grid-column:2;grid-row:1/span 2;width:8px;height:8px;border-right:1.5px solid var(--teal);border-bottom:1.5px solid var(--teal);transform:rotate(45deg);transition:transform var(--transition);margin-right:0.25rem}
+details.seq[open]>.seq-head::after{transform:rotate(225deg)}
+.seq-head:hover .seq-title{color:var(--teal-bright)}
+.seq-body{padding:0 1.25rem 0.5rem}
+.guide-pdf{margin-top:1.25rem;font-family:var(--font-label);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase}
+.guide-pdf a{text-decoration:none}
+.seq-number{font-family:var(--font-label);font-size:0.68rem;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;color:var(--teal);display:block}
+.seq-number span{color:var(--muted-text)}
+.seq-title{font-family:var(--font-display);font-size:1.05rem;font-weight:400;color:var(--cream);line-height:1.4;transition:color var(--transition)}
+.seq-questions{list-style:none;padding:0;margin-bottom:1rem}
+.seq-questions li{font-size:1rem;color:var(--stone);line-height:1.65;padding:0.55rem 0;border-bottom:1px dashed rgba(255,255,255,0.05)}
+.seq-questions li:last-child{border-bottom:none}
+.q-type{display:block;font-family:var(--font-label);font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--purple-light);margin-bottom:0.15rem}
+.teacher-note{font-size:1rem;line-height:1.6;color:var(--stone);padding:0.8rem 1rem;border-left:2px solid var(--gold);background:rgba(212,168,71,0.06);border-radius:0 6px 6px 0;margin-bottom:1rem}
+.teacher-note b{font-family:var(--font-label);font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:400;display:block;margin-bottom:0.2rem}
+.vocab{display:grid;grid-template-columns:auto 1fr;gap:0.45rem 1.25rem}
+.vocab dt{font-weight:600;color:var(--cream)}
+.vocab dd{color:var(--stone)}
+
+/* STEM */
+.stem-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.5rem}
+.stem-card{padding:1.4rem;background:rgba(45,212,191,0.03);border:1px solid rgba(45,212,191,0.12);border-radius:8px}
+.stem-subject{font-family:var(--font-label);font-size:0.66rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);margin-bottom:0.4rem}
+.stem-topic{font-family:var(--font-display);font-size:1rem;font-weight:400;color:var(--cream);margin-bottom:0.6rem;line-height:1.35}
+.stem-desc{font-size:1rem;color:var(--stone);line-height:1.6}
+.stem-connects{font-size:1rem;color:var(--stone);line-height:1.55;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid rgba(45,212,191,0.08)}
+.stem-connects b{font-family:var(--font-label);font-size:0.66rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);font-weight:400;margin-right:0.35rem}
+
+/* ACTIVITIES */
+.activity{padding:1.5rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:10px;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.activity::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal);opacity:0.4}
+.activity-name{font-family:var(--font-display);font-size:1.05rem;font-weight:400;color:var(--cream);margin-bottom:0.5rem}
+.activity-desc{font-size:1rem;color:var(--stone);line-height:1.65}
+.activity-desc a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(45,212,191,0.3)}
+.activity-dl{display:inline-flex;align-items:center;gap:0.5rem;margin-top:1rem;font-family:var(--font-label);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal-bright);text-decoration:none;padding:0.6rem 1rem;border:1px solid rgba(45,212,191,0.3);border-radius:6px;transition:all var(--transition)}
+.activity-dl:hover{border-color:var(--teal);background:rgba(45,212,191,0.08)}
+.activity-tags{display:flex;gap:0.4rem;margin-top:0.9rem;flex-wrap:wrap}
+.activity-tag{font-family:var(--font-label);font-size:0.66rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 0.8rem;border-radius:20px;border:1px solid rgba(45,212,191,0.18);color:var(--stone)}
+.ff-table{width:100%;border-collapse:collapse;margin-top:0.5rem;font-size:1rem;line-height:1.5}
+.ff-table th{font-family:var(--font-label);font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:400;text-align:left;padding:0.5rem 0.75rem 0.5rem 0;border-bottom:1px solid rgba(45,212,191,0.2)}
+.ff-table th:first-child{color:var(--green)}
+.ff-table th:last-child{color:var(--purple-light)}
+.ff-table td{vertical-align:top;color:var(--stone);padding:0.6rem 0.75rem 0.6rem 0;border-bottom:1px solid rgba(255,255,255,0.05);width:50%}
+
+/* BUREAU ASIDE */
+.bureau-aside{font-size:1rem;font-style:italic;color:var(--muted-text);line-height:1.6;margin-top:1.75rem;padding-left:0.9rem;border-left:2px solid rgba(45,212,191,0.15)}
+
+/* VISIT */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:1.5rem;border:1px solid rgba(45,212,191,0.15);border-radius:10px;overflow:hidden;background:rgba(45,212,191,0.03)}
+.visit-img{position:relative;min-height:260px}
+.visit-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.visit-body{padding:1.75rem}
+.visit-body p{font-size:1rem;color:var(--stone);line-height:1.7}
+.visit-body p+p{margin-top:0.75rem}
+.visit-body strong{color:var(--cream);font-weight:600}
+.visit-body ul{margin:0.75rem 0 0 1.1rem;color:var(--stone);line-height:1.6}
+
+/* CTA */
+.page-cta{text-align:center;padding:3rem 0;margin-top:2rem;border-top:1px solid rgba(45,212,191,0.08)}
+.page-cta p{font-size:1rem;font-style:italic;color:var(--stone);margin-bottom:1.75rem;line-height:1.7}
+.btn-primary{display:inline-block;font-family:var(--font-label);font-size:0.72rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:var(--void);background:var(--teal);border:none;padding:1rem 2.5rem;cursor:pointer;text-decoration:none;transition:all var(--transition);clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.btn-primary:hover{background:var(--teal-bright);transform:translateY(-2px)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.particle{display:none}html{scroll-behavior:auto}}
+
+/* BACK TO TOP */
+.back-top{position:fixed;bottom:2rem;right:2rem;width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(45,212,191,0.25);background:rgba(8,6,15,0.85);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--teal);font-size:1rem;text-decoration:none;
+  opacity:0;pointer-events:none;transition:all var(--transition);z-index:90;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.back-top.visible{opacity:1;pointer-events:auto}
+.back-top:hover{background:rgba(45,212,191,0.1);border-color:var(--teal);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--void);border-top:1px solid rgba(255,255,255,0.05);padding:3rem 5vw;position:relative;z-index:1}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.footer-brand{font-family:var(--font-display);font-size:0.72rem;letter-spacing:0.2em;color:var(--teal-dim)}
+.footer-social{display:flex;gap:1rem;align-items:center}
+.footer-social a{color:var(--muted-text);display:flex;align-items:center;text-decoration:none;transition:color var(--transition)}
+.footer-social a:hover{color:var(--teal)}
+.footer-meta{font-family:var(--font-label);font-size:0.66rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted-text);text-align:right;line-height:1.8}
+.footer-meta a{color:var(--muted-text);text-decoration:none;transition:color var(--transition)}
+.footer-meta a:hover{color:var(--teal)}
+
+@media(min-width:1024px){
+  .section-body,.seq-questions li,.stem-desc,.activity-desc,.more-body{font-size:1.05rem}
+}
+@media(max-width:960px){
+  .hamburger{display:flex}
+  .nav-links{position:fixed;top:0;right:0;width:260px;height:100vh;background:rgba(8,6,15,0.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    flex-direction:column;padding:5rem 2rem 2rem;gap:2rem;border-left:1px solid rgba(45,212,191,0.1);
+    transform:translateX(100%);transition:transform var(--transition)}
+  .nav-links.open{transform:translateX(0)}
+  .nav-links a{font-size:0.75rem}
+}
+@media(max-width:800px){
+  .hamburger{display:flex}
+  .nav-links{position:fixed;top:0;right:0;width:260px;height:100vh;background:rgba(8,6,15,0.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    flex-direction:column;padding:5rem 2rem 2rem;gap:2rem;border-left:1px solid rgba(45,212,191,0.1);
+    transform:translateX(100%);transition:transform var(--transition)}
+  .nav-links.open{transform:translateX(0)}
+  .nav-links a{font-size:0.75rem}
+  .pdf-grid,.stem-grid,.visit,.book-grid{grid-template-columns:1fr}
+  .manual-cover{padding:2rem 1.5rem 1.75rem}
+  .manual-classification{flex-direction:column;align-items:center;gap:0.4rem}
+  .footer-inner{flex-direction:column;gap:1.5rem;text-align:center}
+  .footer-meta{text-align:center}
+}
+@media(max-width:640px){
+  .manual-bg{aspect-ratio:auto;height:68vw}
+  .manual-cover{margin:-3.5rem 16px 0}
+  .content{padding:2rem 16px 4rem}
+  .seq-head{padding:0.9rem 1rem}
+  .seq-body{padding:0 1rem 0.25rem}
+  .book-overview{padding:1.25rem}
+  .book-facts{grid-template-columns:1fr 1fr}
+  .vocab{grid-template-columns:1fr;gap:0.1rem}
+  .vocab dd{margin-bottom:0.5rem}
+  .more-body{padding-left:0}
+  details.more>summary{grid-template-columns:auto 1fr}
+  .spoiler-tag{grid-column:2;justify-self:start}
+  .ff-table{font-size:1rem}
+}
+@media print{
+  nav,.bg-glow,#hero-particles,.back-top,.jump,.quick,.manual-bg{display:none}
+  body{background:#fff;color:#111}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<!-- Einwilligung + Meta Pixel (lädt erst nach Zustimmung), UTM -->
+<script src="/tracking.js" defer></script>
+</head>
+<body>
+<div id="top"></div>
+<div class="bg-glow"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Helena Flinn Chronicles</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="/#books">The Books</a></li>
+    <li><a href="/#codex">The Codex</a></li>
+    <li><a href="/#world-intro">The World</a></li>
+    <li><a href="/#about">The Author</a></li>
+    <li><a href="/teachers" style="color:var(--teal-bright)" aria-current="page">Teachers</a></li>
+    <li><a href="/faq">FAQ</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HEADER: FIELD MANUAL COVER -->
+<header class="manual-header">
+  <div class="manual-bg">
+    <picture>
+      <source media="(max-width:800px)" srcset="/images/young-explorers/web/explorers-forest-800.webp">
+      <img src="/images/young-explorers/web/explorers-forest.webp" width="1376" height="768" alt="A teacher in field gear leads a group of children through a glowing night forest, where they sketch and collect luminous plants in jars" fetchpriority="high">
+    </picture>
+  </div>
+  <div id="hero-particles"></div>
+  <div class="manual-cover">
+    <div class="manual-seal" aria-hidden="true">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" stroke="rgba(45,212,191,0.4)" stroke-width="0.5"/>
+        <circle cx="30" cy="30" r="22" stroke="rgba(45,212,191,0.3)" stroke-width="0.5"/>
+        <circle cx="30" cy="30" r="8" stroke="rgba(45,212,191,0.5)" stroke-width="0.5"/>
+        <line x1="30" y1="2" x2="30" y2="14" stroke="rgba(45,212,191,0.3)" stroke-width="0.5"/>
+        <line x1="30" y1="46" x2="30" y2="58" stroke="rgba(45,212,191,0.3)" stroke-width="0.5"/>
+        <line x1="2" y1="30" x2="14" y2="30" stroke="rgba(45,212,191,0.3)" stroke-width="0.5"/>
+        <line x1="46" y1="30" x2="58" y2="30" stroke="rgba(45,212,191,0.3)" stroke-width="0.5"/>
+      </svg>
+    </div>
+    <div class="manual-division">IBMDN Field Training Division</div>
+    <h1 class="manual-title">Young <span>Explorers</span> Programme</h1>
+    <div class="manual-subtitle">Educational Deployment Package<br>For Teachers &amp; Librarians</div>
+    <div class="manual-divider"></div>
+    <p class="manual-desc">Prepared for human educational institutions introducing foundational nocturnal world concepts. Approved for supervised classroom use.</p>
+    <div class="manual-classification">
+      <span class="manual-class-item">Clearance: Public</span>
+      <span class="manual-class-item">Series: Helena Flinn Chronicles</span>
+      <span class="manual-class-item">Ages: 8-12</span>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+
+  <p class="intro">The Bureau's Field Training Division has prepared the following materials for deployment in human educational settings. They introduce foundational concepts in a structured environment, where questions can be supervised and misinformation corrected promptly.</p>
+  <p class="intro-plain">In plain words: everything on this page is <strong>free to use in your classroom or library</strong>. Short on time? The one-page Mission Briefing has the whole series at a glance.</p>
+
+  <div class="quick">
+    <a class="btn-primary" href="/downloads/teachers/mission-briefing.pdf" download>Mission Briefing &middot; PDF</a>
+    <a class="quick-link" href="#downloads">All materials &darr;</a>
+  </div>
+
+  <div class="jump" aria-label="On this page">
+    <a href="#books">The Books</a>
+    <a href="#stem">STEM Connections</a>
+    <a href="#activities">Activities</a>
+    <a href="#guide">Discussion Guide</a>
+    <a href="#downloads">Downloads</a>
+    <a href="#visits">Author Visits</a>
+  </div>
+
+  <!-- BOOKS -->
+  <section class="section-block reveal" id="books">
+    <span class="section-label">Mission Overview</span>
+    <h2 class="section-heading">The Books at a Glance</h2>
+    <div class="section-body">
+      <p>Two published books, read in order. Here is what you need to decide whether they suit your class: age range, reading level, themes and content notes.</p>
+    </div>
+    <div class="book-grid">
+<!-- GEN:BOOKS -->
+      <article class="book-overview">
+        <span class="book-overview-label">Book 1</span>
+        <h3 class="book-overview-title"><em>Helena Flinn and the Secrets of the Night</em></h3>
+        <p class="book-logline">Eleven-year-old Helena Flinn has not slept well in years, until a goblin dream engineer appears at her bedside in Vienna, asks for her help and leads her to a hidden city beneath the streets where dreams are made.</p>
+        <dl class="book-facts"><div><dt>Chapters</dt><dd>Prologue and 39 chapters</dd></div><div><dt>Length</dt><dd>about 70,600 words</dd></div><div><dt>Reading level</dt><dd>Flesch-Kincaid grade about 6 (estimate)</dd></div><div><dt>Best for</dt><dd>confident readers 9 to 12, read-aloud from 8</dd></div><div><dt>English learners</dt><dd>upper intermediate, about CEFR B1 to B2 (estimate)</dd></div></dl>
+        <ul class="theme-chips" aria-label="Themes"><li>Belonging and friendship</li><li>Sleep, bad nights and ways to cope</li><li>Courage and deciding to act</li><li>Creativity working with science and logic</li><li>Family, secrets and trust</li><li>Asking for help and teamwork</li><li>Different ways of learning</li><li>Family history</li></ul>
+        <details class="more"><summary>Content notes for parents and teachers <span class="spoiler-tag">Contains spoilers</span></summary>
+          <div class="more-body"><ul><li>Sleep problems are central: night terrors, sleepwalking and years of disturbed sleep, handled with warmth and practical coping (a therapy group, breathing, meditation).</li><li>Teasing: a classmate calls Helena "Lepsy", from narcolepsy. Later Helena helps that same classmate.</li><li>Scary dream imagery: Helena's dreams are seen through the eyes of a hunting shadow creature. Camp children describe folklore monsters.</li><li>Peril: a goblin friend is captured while Helena has to run away alone at night; later the children are surrounded in a dark tower and Helena panics. Both are resolved with help from an adult and her friends.</li><li>Helena goes on night-time adventures without her parents knowing and keeps the nocturnal world a secret from her family. The secrecy is not fully resolved in Book 1.</li><li>Sadness and guilt after the capture. A therapist briefly mentions her parents' divorce.</li><li>No romance, no swearing, no graphic violence.</li></ul></div></details>
+        <details class="more"><summary>How Helena changes <span class="spoiler-tag">Contains spoilers</span></summary>
+          <div class="more-body"><dl class="arc"><dt>Beginning</dt><dd>Exhausted, no friends at school, teased, and convinced her sleep problems cost her family trips and nights. In her dreams she has no control at all.</dd><dt>Middle</dt><dd>She finds friends who believe her, discovers that she is good at designing dreams, and learns that her bad dreams are something else entirely: dreamscrying.</dd><dt>Turning point</dt><dd>Chapters 21 and 22. At game night she decides to stop waiting for help, and at the sleepover, coached by her little sister, she controls a scrying dream for the first time. A second turning point comes in chapter 35, when she finds calm in the middle of panic, with help.</dd><dt>End</dt><dd>Part of a team that saved a friend, sleeping again, accepted in both worlds, and still the same girl inside. She solves her grandfather's riddle by calming her mind.</dd></dl></div></details>
+        <a class="book-guide-link" href="#book-1" data-book="book-1">Discussion guide for Book 1 &rarr;</a>
+      </article>
+      <article class="book-overview">
+        <span class="book-overview-label">Book 2</span>
+        <h3 class="book-overview-title"><em>Helena Flinn and the Flickering Realms</em></h3>
+        <p class="book-logline">Now an official dream counselor working with the goblin dream engineers beneath Vienna, twelve-year-old Helena Flinn notices that dreams everywhere are starting to go strangely wrong and follows the trail into the wild underground realms where dream ingredients grow.</p>
+        <dl class="book-facts"><div><dt>Chapters</dt><dd>Prologue and 43 chapters</dd></div><div><dt>Length</dt><dd>about 75,500 words</dd></div><div><dt>Reading level</dt><dd>Flesch-Kincaid grade about 6 (estimate)</dd></div><div><dt>Best for</dt><dd>confident readers 9 to 12, best after Book 1</dd></div><div><dt>English learners</dt><dd>upper intermediate, about CEFR B1 to B2 (estimate)</dd></div></dl>
+        <ul class="theme-chips" aria-label="Themes"><li>Responsibility and helping others</li><li>Honesty and secrets in a family</li><li>Collaboration between very different groups</li><li>Nature, ecosystems and environmental responsibility</li><li>Science and gut feeling</li><li>Failure and standing up for yourself</li><li>Grief, anger and what you do with them</li><li>Seeing people as individuals</li><li>Consent and privacy</li></ul>
+        <details class="more"><summary>Content notes for parents and teachers <span class="spoiler-tag">Contains spoilers</span></summary>
+          <div class="more-body"><ul><li>A beloved pet appears to die: Noxy is hit by an energy beam meant for Helena. Helena grieves and becomes angry. He is brought back to life in the next chapter.</li><li>Battle and peril: a rescue mission against goblin saboteurs with energy beams, shields and machines; a forest-like realm collapsing.</li><li>Extreme views: two goblin leaders want to end human dreaming because humans harm the world. The book answers this through a speech against thinking in absolutes. Good discussion material, but it touches real worries about climate and extinction.</li><li>Bad dreams with mockery: friends laughing at someone, parents shouting, bullies, a folklore creature scratching a girl's cheek.</li><li>Helena collapses from exhaustion after using too much energy, and fails her physics exam.</li><li>From the middle of the book, Helena's parents know about her night missions and allow them, though they worry.</li><li>At the end, a trusted adult offers Helena regular sessions to deal with what she went through. The book ends on a cliffhanger.</li><li>No romance beyond a crush mentioned in a dream, no swearing, no graphic violence.</li></ul></div></details>
+        <details class="more"><summary>How Helena changes <span class="spoiler-tag">Contains spoilers</span></summary>
+          <div class="more-body"><dl class="arc"><dt>Beginning</dt><dd>At home in the nocturnal world and confident with Drizzle, but still a loner at school, struggling in physics and keeping the biggest secret of her life from her parents.</dd><dt>Middle</dt><dd>She takes responsibility for younger children with strange dreams, tells her family the truth even though it breaks an oath, learns her limits, and stands up for herself in her physics exam, even though she still fails it.</dd><dt>Turning point</dt><dd>Chapter 40. When Noxy is hit, Helena's grief turns into anger and then into an idea from the subject she struggles with most: sound and light waves bounce off some materials and pass through others. What if Nocturnal Energy behaves the same way? Supporting turning points: chapter 18 (honesty with her family) and 37 (she leads the camp-wide "siesta").</dd><dt>End</dt><dd>She claims her place among adults, works openly with the Bureau and her family, and is ready for what comes next.</dd></dl></div></details>
+        <a class="book-guide-link" href="#book-2" data-book="book-2">Discussion guide for Book 2 &rarr;</a>
+      </article>
+<!-- /GEN:BOOKS -->
+    </div>
+  </section>
+
+  <!-- STEM -->
+  <section class="section-block reveal" id="stem">
+    <span class="section-label">STEM Connections</span>
+    <h2 class="section-heading">Where the Storyworld Meets the Curriculum</h2>
+    <div class="section-body">
+      <p>The Helena Flinn Chronicles is built on one idea: <strong>creativity and emotion work alongside science and logic</strong>, not against them. The storyworld gives natural starting points for science, history and geography. Where the books invent something, we say so.</p>
+    </div>
+    <div class="stem-grid">
+<!-- GEN:STEM -->
+      <div class="stem-card">
+        <div class="stem-subject">Physics</div>
+        <h3 class="stem-topic">Nocturnal Energy and Real Energy</h3>
+        <p class="stem-desc">Nocturnal Energy is invented: dreamers give it off, and goblins measure it with gauges and readings. Helena feels it long before she understands it. In Book 2 the decisive idea comes from her physics lessons: what if it behaves like sound and light waves, which bounce off some materials and pass through others?</p>
+        <p class="stem-connects"><b>Connects to</b>forms of energy, kinetic and potential energy, wave properties (reflection, transmission), measurement</p>
+      </div>
+      <div class="stem-card">
+        <div class="stem-subject">Biology</div>
+        <h3 class="stem-topic">Dream Essences and the Living World</h3>
+        <p class="stem-desc">Dream essences are made from plants and fungi that goblins harvest with strict quotas in underground biomes, then dry, soak or steam. The nocturnal world is full of glowing plants and bioluminescent creatures, each with a Latin name.</p>
+        <p class="stem-connects"><b>Connects to</b>biomes, bioluminescence, sustainable harvesting, processing plant material, scientific classification</p>
+      </div>
+      <div class="stem-card">
+        <div class="stem-subject">History &amp; Geography</div>
+        <h3 class="stem-topic">Vienna: Real City, Hidden World</h3>
+        <p class="stem-desc">Book 2 includes a school trip to the Egyptian collection of the Kunsthistorisches Museum (Museum of Fine Arts). Both books draw on real Viennese places and history: Schönbrunn Zoo, St. Stephen's Cathedral, the Danube and Sigmund Freud.</p>
+        <p class="stem-connects"><b>Connects to</b>ancient Egypt and hieroglyphs, European geography, museum studies, urban history</p>
+      </div>
+      <div class="stem-card">
+        <div class="stem-subject">Sleep Science</div>
+        <h3 class="stem-topic">The Science of Sleep and Dreams</h3>
+        <p class="stem-desc">The books explore why we dream, why bad dreams happen and how to face them: rehearsing a new ending, breathing, meditation and a good bedtime routine. Real ideas such as hypnagogia, lucid dreaming and the first-night effect appear in the story.</p>
+        <p class="stem-connects"><b>Connects to</b>the brain and memory, sleep routines, emotional regulation, wellbeing. Classroom extension: sleep stages and REM sleep</p>
+      </div>
+      <div class="stem-card">
+        <div class="stem-subject">Engineering &amp; Design</div>
+        <h3 class="stem-topic">The Dream Deck as a System</h3>
+        <p class="stem-desc">Dream engineers use a steampunk valve board to mix essences with precision. Essences go in through valves, knobs set amounts and intensities, and the board produces the finished dream dust. Every dream is tested, reported and tested again.</p>
+        <p class="stem-connects"><b>Connects to</b>systems thinking, inputs and outputs, the scientific method, iterative design</p>
+      </div>
+      <div class="stem-card">
+        <div class="stem-subject">Computational Thinking</div>
+        <h3 class="stem-topic">Dream Templates as Programming</h3>
+        <p class="stem-desc">Goblins do not write dreams like stories. They build templates with variables (emotions, situations) that each dreamer fills with their own life. Some dreams contain triggers (if the creature acts, then the friends' plan starts) or branching choices that follow the dreamer's intention.</p>
+        <p class="stem-connects"><b>Connects to</b>logic, variables, templates, if-then rules, introductory programming concepts</p>
+      </div>
+<!-- /GEN:STEM -->
+    </div>
+    <p class="bureau-aside">The Bureau has observed that students who encounter dream engineering in a classroom setting demonstrate a forty-seven percent increase in questions asked relative to projections. Lesson plans should be adjusted accordingly.</p>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="section-block reveal" id="activities">
+    <span class="section-label">Training Exercises</span>
+    <h2 class="section-heading">Classroom Activities</h2>
+
+    <div class="activity">
+      <h3 class="activity-name">Design Your Own Dream Essence</h3>
+      <p class="activity-desc">Students invent a new Dream Essence: its name, the plant or fungus it comes from, where that grows, how it is harvested and processed, the feeling it creates and its Bureau classification. Combines creative writing, scientific classification and emotional vocabulary in one exercise.</p>
+      <div class="activity-tags">
+        <span class="activity-tag">Creative Writing</span><span class="activity-tag">Science</span><span class="activity-tag">Emotional Vocabulary</span><span class="activity-tag">Ages 8-12</span>
+      </div>
+      <a class="activity-dl" href="/downloads/teachers/dream-essence-design-worksheet.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Student worksheet &middot; PDF</a>
+    </div>
+
+    <div class="activity">
+      <h3 class="activity-name">Bureau Field Report</h3>
+      <p class="activity-desc">Students write an archive entry about a creature they invent. It must include a Latin name, a physical description, habitat, behaviour and a Bureau classification note. The challenge: write in the formal, slightly dry Bureau voice. A creative constraint that teaches tone and register.</p>
+      <div class="activity-tags">
+        <span class="activity-tag">Creative Writing</span><span class="activity-tag">Tone &amp; Register</span><span class="activity-tag">Classification</span><span class="activity-tag">Ages 8-12</span>
+      </div>
+      <a class="activity-dl" href="/downloads/teachers/bureau-field-report-template.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Student worksheet &middot; PDF</a>
+    </div>
+
+    <div class="activity">
+      <h3 class="activity-name">Map Your Hidden City</h3>
+      <p class="activity-desc">The goblin city of Vinaborg lies beneath Vienna. What could be beneath your school, your town, your city? Students design a hidden underground city with named districts, a purpose for each area and at least one secret. Connects geography, urban planning and creative worldbuilding.</p>
+      <div class="activity-tags">
+        <span class="activity-tag">Geography</span><span class="activity-tag">Worldbuilding</span><span class="activity-tag">Art &amp; Design</span><span class="activity-tag">Ages 8-12</span>
+      </div>
+    </div>
+
+    <div class="activity">
+      <h3 class="activity-name">The Science of Dreams: Fact vs. Fiction</h3>
+      <p class="activity-desc">Students research real sleep science (sleep stages, REM sleep, why we dream) and compare it with dream engineering in the books. What did the author borrow from real science, and what is invented? Start with the examples below, then let students find their own.</p>
+      <table class="ff-table">
+        <thead><tr><th scope="col">Real science in the books</th><th scope="col">Invented for the story</th></tr></thead>
+        <tbody>
+<!-- GEN:FACTS -->
+          <tr><td>Forms of energy: gravitational, potential, kinetic, thermal, chemical, mechanical</td><td>Nocturnal Energy, given off by dreamers and strongest between ages eleven and fourteen</td></tr>
+          <tr><td>Neurons communicate through chemical messengers called neurotransmitters</td><td>Goblins design dreams on a Dream Deck from templates and essences</td></tr>
+          <tr><td>Sleep helps the brain store memories and sort the day</td><td>The sandman legend comes from goblins</td></tr>
+          <tr><td>Hypnagogia: the drowsy state between waking and sleeping</td><td>A pocket watch powered by Nocturnal Energy, the True Night Navigator</td></tr>
+          <tr><td>Lucid dreaming: knowing that you are dreaming</td><td>Branching dreams that follow the dreamer's intention</td></tr>
+          <tr><td>Rehearsing a new ending for a bad dream (real technique: imagery rehearsal)</td><td>Dream dispersal teams of three goblins delivering dreams over the city</td></tr>
+          <tr><td>The first night in a new place is often the worst</td><td>Dream essences such as Lumenroot Serum and Gloomcap Dust</td></tr>
+          <tr><td>Bioluminescence: living things that make their own light</td><td>Goblins evolved from a species like a mix of primates and reptiles</td></tr>
+<!-- /GEN:FACTS -->
+        </tbody>
+      </table>
+      <div class="activity-tags">
+        <span class="activity-tag">Research Skills</span><span class="activity-tag">Sleep Science</span><span class="activity-tag">Compare &amp; Contrast</span><span class="activity-tag">Ages 10-12</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCUSSION GUIDE -->
+  <section class="section-block" id="guide">
+    <span class="section-label">Field Debrief Protocols</span>
+    <h2 class="section-heading">Discussion Guide by Reading Sequence</h2>
+    <div class="section-body">
+      <p>Each book is divided into <strong>eight reading sequences</strong> of three to seven chapters. Open a sequence to see its four discussion questions (comprehension, inference, personal response and a cross-curricular link) and vocabulary for English learners. Chapter numbers work with every edition.</p>
+      <p>The summaries inside are written for teachers and contain spoilers. Open them when you plan a lesson, not in front of the class.</p>
+    </div>
+<!-- GEN:GUIDE -->
+    <div class="book-toggle" role="tablist" aria-label="Choose a book">
+      <button class="book-toggle-btn" role="tab" id="tab-book-1" data-book="book-1" aria-controls="panel-book-1" aria-selected="true">Book 1: The Secrets of the Night</button>
+      <button class="book-toggle-btn" role="tab" id="tab-book-2" data-book="book-2" aria-controls="panel-book-2" aria-selected="false" tabindex="-1">Book 2: The Flickering Realms</button>
+    </div>
+    <div class="book-panel" role="tabpanel" id="panel-book-1" aria-labelledby="tab-book-1">
+      <details class="seq" id="b1-seq-1">
+        <summary class="seq-head"><span class="seq-number">Sequence 1 <span>&middot; Prologue to Chapter 4</span></span><span class="seq-title">Field Report No. 1: The Pocket Watch That Would Not Tick</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>What happens to Helena at night, and how does her family try to help her? (Ch. 2, 3)</li><li><span class="q-type">Inference</span>Why do you think Helena feels useful for the first time when she suggests a new ending for Elliot's dream? (Ch. 3)</li><li><span class="q-type">Personal</span>Helena keeps the pocket watch because it connects her to a grandfather she never met. Is there an object that connects you to a person or a story in your family?</li><li><span class="q-type">Physics</span>Professor Stein's lesson names gravitational, potential and kinetic energy (Ch. 1). Find one example of each in your classroom or on the playground.</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>subconscious</dt><dd>the part of your mind that works without you noticing</dd><dt>recurring</dt><dd>happening again and again</dd><dt>mastery dream</dt><dd>a planned new ending you practise so that a repeated bad dream changes</dd><dt>narcolepsy</dt><dd>a real sleep disorder that makes people fall asleep suddenly during the day</dd><dt>kinetic</dt><dd>to do with movement (kinetic energy is the energy of something moving)</dd><dt>engraving</dt><dd>a pattern or picture cut into metal, wood or stone</dd><dt>shimmer</dt><dd>to shine with a soft, wavering light</dd><dt>therapy</dt><dd>treatment that helps with a health or emotional problem, often by talking</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>Prologue, 1 Energy, 2 A Faint Shimmer, 3 The Nightmare Squad, 4 A Nightly Visit</p>
+            <span class="sub">Summary</span><p>An unseen presence drifts through night-time Vienna. Eleven-year-old Helena Flinn is worn out by years of bad nights, is teased at her international school and dreads physics with Professor Stein. Her only treasure is a broken bronze pocket watch, the one trace of a grandfather she never met; in her dreams she is a hungry hunter chasing a winged creature. Her father brings her to a new sleep group led by Dr. Lilian Bronwen, where she meets Luke, Elliot and the twins Isha and Sana, and for once feels useful when she invents a better ending for Elliot's recurring dream. That night a goblin, Drizzle Scrollpot, appears at her bedside, calls her watch a "True Night Navigator" and asks for her help.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>The Prologue's hungry presence moves past the Danube and St. Stephen's Cathedral (Prologue)</li><li>Tram ride to school, the nickname "Lepsy", a physics lesson on forms of energy (1)</li><li>Pizza night, the shimmering pocket watch, the hunting dream (2)</li><li>The sleep group at the Institute for Juvenile Sleeping Disorders; recurring dreams and mastery dreams (3)</li><li>Drizzle's first visit; Helena sleeps through the night (4)</li></ul>
+            <span class="sub">Themes</span><p>Sleep and its effect on daily life; loneliness and finding a group; family care; curiosity about the past.</p>
+            <span class="sub">Content notes</span><p>Night terrors and waking in a strange place; teasing; a predator's view in a dream; a friendly stranger appears in the bedroom at night.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b1-seq-2">
+        <summary class="seq-head"><span class="seq-number">Sequence 2 <span>&middot; Chapters 5 to 8</span></span><span class="seq-title">Field Report No. 2: The Room Behind the Wallpaper</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>What does Helena find behind the hidden door in the attic? (Ch. 7)</li><li><span class="q-type">Inference</span>Helena's mastery dream does not work the way Elliot's did. What does she begin to suspect about her own dreams? (Ch. 6, 7) And how does the secret room change what she thought she knew about her grandfather?</li><li><span class="q-type">Personal</span>In the dark bat passage, Helena calms herself with a breathing exercise (Ch. 8). What helps you calm down when you feel scared?</li><li><span class="q-type">Science</span>Drizzle explains the True Night as the darkest part of the night (Ch. 8). Use a globe and a lamp to show where it is the middle of the night when it is noon in Vienna. What makes day and night: the Earth turning, or the Earth travelling around the sun?</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 7 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>attic</dt><dd>the room or space directly under the roof of a house</dd><dt>riddle</dt><dd>a question or poem with a hidden answer you have to work out</dd><dt>twilight</dt><dd>the soft half-light between day and night; in the riddle, the sleepy state between awake and asleep</dd><dt>chronometer</dt><dd>a very exact clock</dd><dt>cogwheels</dt><dd>small wheels with teeth that turn each other inside a machine or watch</dd><dt>passage</dt><dd>a narrow way or corridor from one place to another</dd><dt>uncover</dt><dd>to find something that was hidden</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>5 A Faint Breeze, 6 Mastery Dream, 7 A Riddle, 8 The Bat Cave</p>
+            <span class="sub">Summary</span><p>Helena learns that her grandfather Kornelius had a "dull desk job" and that her bedroom used to be his study; a draft in the attic leads her to a hidden door. After Elliot's mastery dream works, she plans her own, but it fails: she hunts a rabbit-like creature, her vision splits, and she wakes in the attic. Behind the hidden door she finds a tiny reading room and her grandfather's journal, empty except for a riddle. On a family trip to Schönbrunn Zoo she calms a panic in the dark bat passage with breathing, and the pocket watch starts to move. That night Drizzle explains the True Night, tells her that Kornelius was his friend, and Helena decides to trust him.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>Breakfast talk about grandfather Kornelius; the attic and the hidden door (5)</li><li>Elliot's mastery dream works; Helena designs her own (6)</li><li>The failed mastery dream, the secret reading room, the journal and its riddle (7)</li><li>Schönbrunn Zoo: a whisper in the bat passage, breathing, the watch comes alive (8)</li><li>Drizzle explains the True Night; Helena says yes (8)</li></ul>
+            <span class="sub">Themes</span><p>Curiosity and family history; trust; calming fear with the body (breathing); not every plan works the first time.</p>
+            <span class="sub">Content notes</span><p>A panic moment in the dark; waking up somewhere else after a dream.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b1-seq-3">
+        <summary class="seq-head"><span class="seq-number">Sequence 3 <span>&middot; Chapters 9 to 12</span></span><span class="seq-title">Orientation Memo: Beneath the Streets of Vienna</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>According to Drizzle, what do goblins do with dreams, and what can they not do without humans? (Ch. 10)</li><li><span class="q-type">Inference</span>Drizzle reports strange readings, but his board wants more proof (Ch. 10). Why might leaders ignore a warning? What could happen if they do?</li><li><span class="q-type">Personal</span>Drizzle says goblins are excellent logical thinkers but not creative (Ch. 10). Are you more of a planner or an inventor? When do you need both? What would you do if you discovered a hidden world beneath your city?</li><li><span class="q-type">Computer science</span>Dreams are built as templates with variables that each dreamer fills with their own life (Ch. 12). Write a short dream template with three blanks (a place, a person, a feeling) and swap it with a partner. History link: who was Sigmund Freud, and why might the book put a goblin station under his museum? (Ch. 9)</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>species</dt><dd>a group of living things of the same kind</dd><dt>evolved</dt><dd>developed slowly over a very long time</dd><dt>primates</dt><dd>the animal group that includes monkeys, apes and humans</dd><dt>sandman</dt><dd>a figure from European folk tales who sprinkles sand to bring sleep and dreams</dd><dt>settlements</dt><dd>places where people (or goblins) live together, like villages or towns</dd><dt>template</dt><dd>a basic pattern that you fill in to make something new</dd><dt>variable</dt><dd>something that can change; in a template, the blank you fill in</dd><dt>parameters</dt><dd>settings or limits that you choose before you start</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>9 Vinaborg Dreamcraft Manufactory, 10 Kruzz Hexxwit, 11 Friends, 12 Dream Design</p>
+            <span class="sub">Summary</span><p>A manhole elevator in front of Helena's house takes her into the goblin tubes; beneath the Freud Museum lies the way to Vinaborg, a goblin city under Vienna, where Drizzle works in the dream laboratory. Drizzle explains that goblins research and design dreams but are not creative, which is why they once worked with human dream consultants like her grandfather. His warnings about rising bad dreams are not taken seriously by the board. At school and at the institute, Helena starts to make friends. In the lab, Drizzle shows her the Dream Deck, where dreams are built as templates with variables that every dreamer fills with their own life.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>The goblin tubes and Freud Station; goblins are the origin of the sandman legend (9)</li><li>Goblins research dreams but need human creativity; Kruzz Hexxwit's visit (10)</li><li>Heinrich falls asleep in physics; Helena, Luke and Elliot plan to meet (11)</li><li>The Dream Deck: templates, variables, target groups, essences (12)</li></ul>
+            <span class="sub">Themes</span><p>Creativity and logic working together; a new world with its own rules; first friendships; adults who do not listen.</p>
+            <span class="sub">Content notes</span><p>A child travels underground at night without her parents knowing; an argument between adults.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b1-seq-4">
+        <summary class="seq-head"><span class="seq-number">Sequence 4 <span>&middot; Chapters 13 to 17</span></span><span class="seq-title">Registration Form: A Squad Is Formed</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>How does Noxy get his name, and what does he eat? (Ch. 13)</li><li><span class="q-type">Inference</span>Elliot believes Helena at once, but Luke only believes her when he sees Noxy (Ch. 14). What does this tell us about each of them?</li><li><span class="q-type">Personal</span>The five friends form a group with a shared goal and a name (Ch. 15). What makes a group feel like "your people"? If you could design a dream for someone, what feeling would you start with, and why?</li><li><span class="q-type">Sleep science</span>Drizzle says Nocturnal Energy is also created during hypnagogia, the change from waking to sleeping (Ch. 17). Hypnagogia is real; Nocturnal Energy is invented. How is Nocturnal Energy like or unlike real forms of energy such as light, sound or electricity? Then find out what scientists know about the moment of falling asleep.</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>colloquial</dt><dd>everyday, informal (a colloquial name is the name people normally use)</dd><dt>antlers</dt><dd>branched horns on the head of a deer or elk</dd><dt>companion</dt><dd>a friend who stays with you</dd><dt>nocturnal</dt><dd>active at night</dd><dt>capacity</dt><dd>how much something can hold or produce</dd><dt>extraordinary</dt><dd>very unusual, far beyond the normal</dd><dt>transition</dt><dd>the change from one state to another</dd><dt>reagents</dt><dd>substances added to cause a reaction; in the dream lab, ingredients that change a dream</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>13 Noxy, 14 A Shared Secret, 15 The Squad, 16 Summer, 17 Nocturnal Energy</p>
+            <span class="sub">Summary</span><p>Helena rescues a tiny shadow creature, a dusk fawn, who chooses the name Noxy and eats shadows. She shows Luke and Elliot that the nocturnal world is real, then the twins join, and in an old Viennese café the five decide to investigate why more and more children sleep badly. Over the summer Helena learns dream design, the squad collects bad-dream reports, and her family life improves. Drizzle explains Nocturnal Energy, which dreamers give off, and tells Helena that hers is extraordinary, like her grandfather's; together they design her first real dream around the feeling of finally belonging.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>Noxy is found under a tree, chooses his name and eats shadows (13)</li><li>Luke and Elliot learn the secret; a summer sleep camp is announced (14)</li><li>The café meeting; the twins join; the investigation plan and the squad's name (15)</li><li>Summer: dream design lessons, the bad-dream database, a closer family (16)</li><li>Nocturnal Energy explained; the "belonging" dream; a nervous apprentice finds a human in the lab (17)</li></ul>
+            <span class="sub">Themes</span><p>Friendship and sharing a secret; belonging; emotions as the starting point of creative work; a calm before trouble.</p>
+            <span class="sub">Content notes</span><p>Minimal. Helena keeps the secret from her parents.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b1-seq-5">
+        <summary class="seq-head"><span class="seq-number">Sequence 5 <span>&middot; Chapters 18 to 23</span></span><span class="seq-title">Classified Annex: Secrets in the Basement</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>What does Drizzle discover about Helena's bad dreams? (Ch. 20)</li><li><span class="q-type">Inference</span>Why does Helena decide to learn to control her energy herself instead of waiting for Drizzle (Ch. 21)? What changed in her thinking? What does this teach us about facing things we are afraid of?</li><li><span class="q-type">Personal</span>Maddie coaches her big sister to relax during their first sleepover (Ch. 22). Who helps you when something feels hard, and how do you help others?</li><li><span class="q-type">Health and PE</span>Dr. Bronwen and Maddie use breathing and meditation (Ch. 20, 22). Try a two-minute breathing exercise in class. How did your body feel before and after?</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>basement</dt><dd>the floor of a building below ground level</dd><dt>whimsical</dt><dd>playful and a little strange in a charming way</dd><dt>diurnal</dt><dd>active during the day (the opposite of nocturnal)</dd><dt>predator</dt><dd>an animal that hunts other animals</dd><dt>meditation</dt><dd>sitting quietly and focusing your mind, often on your breathing</dd><dt>siblings</dt><dd>brothers and sisters</dd><dt>undergrowth</dt><dd>bushes and small plants growing under trees</dd><dt>vanquisher</dt><dd>someone who defeats an enemy</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>18 Institute of Secrets, 19 The Scrollpot Lodge, 20 Dreamscrying, 21 Game Night, 22 The Sleepover, 23 Hasta la Vista</p>
+            <span class="sub">Summary</span><p>Helena helps her sleeping classmate Anita on the tram, and the squad finds an ancient, light-swallowing archway in the institute basement, where they overhear the director and a mysterious woman. Drizzle takes Helena to his family lodge in a glowing underground forest and explains the International Bureau for Matters of Day and Night. When their dream is finished, Drizzle realises that Helena's bad dreams are not dreams at all: she is a dreamscryer who sees through the eyes of nightmare leeches, shadow creatures thought to be extinct. Helena decides to learn control herself and, during her first sleepover with her sister Maddie, drives a leech away from its prey. At the end of the school year she tells the squad everything.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>Helena wakes Anita on the tram; the archway in the basement (18)</li><li>The Scrollpot Lodge, the wandering willow, the Bureau (19)</li><li>The first finished dream; Helena is a dreamscryer; nightmare leeches explained (20, midpoint)</li><li>Helena decides to act (21)</li><li>Sleepover and meditation with Maddie; Helena controls a scrying dream for the first time (22, turning point)</li><li>Exams; the squad learns everything; Helena's own dream works (23)</li></ul>
+            <span class="sub">Themes</span><p>Choosing to act; sisterhood; facing fear; the truth behind a problem; belonging.</p>
+            <span class="sub">Content notes</span><p>Hiding from adults in a dark basement; a creature hunting another creature, seen in a dream; exam stress.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b1-seq-6">
+        <summary class="seq-head"><span class="seq-number">Sequence 6 <span>&middot; Chapters 24 to 30</span></span><span class="seq-title">Incident Report: Summer Sleep Camp</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>What happens at the observatory in the Sternwartepark? (Ch. 28)</li><li><span class="q-type">Inference</span>The twins notice that the creatures got weaker, even though a camp full of children should have made them stronger (Ch. 29). What do they conclude, and why does it matter for a rescue?</li><li><span class="q-type">Personal</span>Sana's advice is to split a problem that seems too big into manageable portions (Ch. 29). Think of a big task in your life. How could you split it up?</li><li><span class="q-type">Geography and culture</span>Elliot discovers that every dreamer meets a creature from their own country's folklore (Ch. 30). Choose one (for example Krampus, Tatzelwurm, Banshee, Draugr, Strigoi) and find its home country on a map.</li></ol>
+        <p class="teacher-note"><b>Teacher note</b>Grýla comes from Icelandic folklore, and the Klabautermann from North German and Dutch sailors' tales. Use these origins if students map the creatures from the camp chapter.</p>
+        <details class="more"><summary>Vocabulary &middot; 7 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>anthropology</dt><dd>the study of people, their societies and cultures</dd><dt>registration</dt><dd>signing in or putting your name on a list when you arrive</dd><dt>unfamiliar</dt><dd>new to you, not known</dd><dt>observatory</dt><dd>a building with telescopes for studying the sky</dd><dt>weakened</dt><dd>made less strong</dd><dt>manageable</dt><dd>small or easy enough to deal with</dd><dt>folklore</dt><dd>old stories and beliefs passed down by the people of a place</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>24 Nightmare Leeches, 25 Sleep Camp, 26 True Night, 27 Night Watch, 28 The Observatory, 29 The Day After, 30 Nightmare Database</p>
+            <span class="sub">Summary</span><p>Helena passes her physics exam, and Drizzle tells her what little is known about the shadow creatures: long ago they plagued early towns until a goblin task force banished them. At the summer sleep camp, with groups from all over Europe, Helena drives the creatures out of the courtyard in a scrying dream, and Drizzle traces their trail to the Sternwartepark. On a scouting trip to the old observatory grounds, Drizzle is surrounded and captured, and Helena, keeping her promise, escapes alone. The squad comforts her, breaks the problem into smaller parts and works out that she has already weakened the creatures. Elliot's database shows that every child dreams of a creature from their own country's folklore, and Helena has an idea.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>The physics exam; the history of the leeches (24)</li><li>Family day at the Old Danube; arrival at camp (25)</li><li>New roommates from Iceland and Spain; the leeches leave the courtyard (26)</li><li>Night watch plan; Drizzle's map points to the Sternwartepark (27)</li><li>The observatory; Drizzle is captured; Helena runs (28)</li><li>The twins help Helena break the problem down (29)</li><li>The folklore pattern in the bad-dream database (30)</li></ul>
+            <span class="sub">Themes</span><p>Loss and guilt; friendship in a crisis; problem solving; shared fears across cultures; first night away from home.</p>
+            <span class="sub">Content notes</span><p>A friend is captured and Helena runs away alone at night; crying, guilt and sadness; descriptions of folklore monsters; first night away from home.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b1-seq-7">
+        <summary class="seq-head"><span class="seq-number">Sequence 7 <span>&middot; Chapters 31 to 35</span></span><span class="seq-title">Operation File: Covert Operation</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>Who joins the squad when they are caught in the basement, and how do they reach Vinaborg? (Ch. 31)</li><li><span class="q-type">Inference</span>Why does Helena design a dream in which the dreamer's friends make a plan together, instead of a dream where one hero wins alone? (Ch. 32) How do the characters show courage differently from each other?</li><li><span class="q-type">Personal</span>In the tower, Helena panics until Dr. Bronwen guides her (Ch. 34, 35). Has someone ever helped you find calm in a difficult moment? How did they do it?</li><li><span class="q-type">Computer science</span>In the collective dream, the friends' plan starts only when the creature acts (Ch. 32). Write this as an IF ... THEN ... rule and invent two more rules for a dream of your own.</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>flashlight</dt><dd>a small electric lamp you hold in your hand (British English: torch)</dd><dt>collective</dt><dd>shared by everyone in a group</dd><dt>triggered</dt><dd>made to start by a certain action</dd><dt>instinctively</dt><dd>without thinking first, naturally</dd><dt>ventilation</dt><dd>the system that moves fresh air through a building</dd><dt>determination</dt><dd>the strong wish to do something even when it is hard</dd><dt>tranquil</dt><dd>calm and peaceful</dd><dt>dispersed</dt><dd>spread out in many directions until it disappeared</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>31 Covert Operation, 32 A Jilx Situation, 33 Sweet Dreams, 34 The Dark Before the Dawn, 35 Brightness</p>
+            <span class="sub">Summary</span><p>Dr. Bronwen catches the squad sneaking into the basement and, after Luke's breathless explanation, joins them; Helena opens the goblin tube door with her Navigator and leads everyone into Vinaborg. With the anxious apprentice Jilx, Helena designs a collective dream: each dreamer meets the creature of their own folklore, and then their friends appear and make a plan together. The squad spreads the dream through the institute, the creature is weakened and flees, and Helena sees where Drizzle is held. At the old tower the creature surrounds the children and Helena panics; Dr. Bronwen guides her through a meditation, Helena releases her energy in a burst of brightness, and the squad brings Drizzle out.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>Dr. Bronwen joins the squad; the Navigator opens the tube door (31)</li><li>Jilx helps; the collective dream with a plan triggered by the creature's action (32)</li><li>The dream spreads through the institute; the creature flees to the tower (33)</li><li>The tower; ordinary light does not help; Helena cannot calm down (34)</li><li>The guided meditation; the burst of energy; Drizzle rescued (35)</li></ul>
+            <span class="sub">Themes</span><p>Teamwork with different strengths; asking for and accepting help; courage; calm under pressure; creative problem solving.</p>
+            <span class="sub">Content notes</span><p>Children sneak out at night; a dark abandoned building; being surrounded by a shadow creature; panic. An adult protects the children, and the danger is resolved within the sequence.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b1-seq-8">
+        <summary class="seq-head"><span class="seq-number">Sequence 8 <span>&middot; Chapters 36 to 39</span></span><span class="seq-title">Commendation Notice: Where Dreams Are Made</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>How is the squad thanked in Vinaborg, and what gifts do they receive? (Ch. 38)</li><li><span class="q-type">Inference</span>Why does Dr. Bronwen ask to be called Lilian now (Ch. 36)? What has changed between her and the children?</li><li><span class="q-type">Personal</span>How has Helena changed between the beginning and the end of the story, and what moment was the turning point? At the end she feels she is still the same girl inside (Ch. 39). How can a person change and stay the same at the same time?</li><li><span class="q-type">Engineering and art</span>The Manufactory has an endless factory floor with assembly lines (Ch. 38). Draw a flowchart of how a dream might be made, from ingredient to sleeping dreamer, using what you learned in chapters 12, 20 and 38.</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>exhaustion</dt><dd>being extremely tired</dd><dt>farewell</dt><dd>goodbye</dd><dt>newfound</dt><dd>recently found or discovered</dd><dt>atrium</dt><dd>a large open hall in the middle of a building</dd><dt>luminous</dt><dd>giving off light, glowing</dd><dt>portholes</dt><dd>small round windows, like on a ship</dd><dt>assembly line</dt><dd>a line of machines and workers where a product is put together step by step</dd><dt>ceremony</dt><dd>a formal event to celebrate or honour something</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>36 Sleep, 37 Break and Enter, 38 Where Dreams Are Made, 39 Bedtime Story</p>
+            <span class="sub">Summary</span><p>The exhausted squad rests, normal dreams return to the camp, and Dr. Bronwen becomes "Lilian" and a real member of the squad; at home, Maddie meets Noxy. Drizzle collects Helena, Lilian and the squad from their homes through portals for a surprise. Over the endless factory floor of the Dreamcraft Manufactory, the squad is honoured in a ceremony, and Drizzle gives each of them a small energy gauge and Helena a device to contact him. At home Helena reflects on how her life has changed, calms her breathing, and her grandfather's riddle finally reveals its answer.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>Rest; Lilian joins the squad; Maddie meets Noxy (36)</li><li>Portal pick-ups across Vienna (37)</li><li>The factory floor, the ceremony, the gifts (38)</li><li>The riddle is solved (39)</li></ul>
+            <span class="sub">Themes</span><p>Rest and recovery; recognition; how a person changes and stays the same; family and secrets.</p>
+            <span class="sub">Content notes</span><p>None of note. Helena still has not told her parents the truth.</p>
+          </div></details>
+        </div>
+      </details>
+    </div>
+    <div class="book-panel" role="tabpanel" id="panel-book-2" aria-labelledby="tab-book-2" hidden>
+      <details class="seq" id="b2-seq-1">
+        <summary class="seq-head"><span class="seq-number">Sequence 1 <span>&middot; Prologue to Chapter 7</span></span><span class="seq-title">Notice of Appointment: Official Dream Counselors</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>What is new about the squad's role at the start of Book 2? (Ch. 1) How has Helena's life changed since Book 1?</li><li><span class="q-type">Inference</span>What is intention, and how is it different from how Helena used her abilities in Book 1? Why do you think the journal only shows the Navigator page when she first tries it? (Ch. 3)</li><li><span class="q-type">Personal</span>Rudolf is worried about a test, and Helena helps him with a new bedtime story for his dream (Ch. 4). What would you tell a younger child who is worried about something? What does it mean to belong in two places at once?</li><li><span class="q-type">History and writing</span>Helena's class learns that hieroglyphs can stand for ideas, words or sounds (Ch. 2). Invent five symbols for your own name or a short message and swap with a partner. Alternative for PE: the Dreamchase teams have three roles, Wingflare, Globewright and Fogseer (Ch. 6, 7). Plan a relay game with three roles.</li></ol>
+        <p class="teacher-note"><b>Teacher note</b>For the sound lesson in Chapter 2: frequency is the number of waves per second and decides the pitch; wavelength is the distance between two wave crests; amplitude is the height of a wave and decides how loud a sound is.</p>
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>counseling</dt><dd>giving advice and support to help someone with a problem</dd><dt>branching</dt><dd>splitting into different paths; a branching dream lets the dreamer choose</dd><dt>unpredictability</dt><dd>the quality of being impossible to guess in advance</dd><dt>hieroglyphs</dt><dd>the picture writing of ancient Egypt</dd><dt>cobblestone</dt><dd>a rounded stone used to pave old streets</dd><dt>spectacle</dt><dd>an impressive show or event</dd><dt>obstacles</dt><dd>things in your way that you must get past</dd><dt>gauntlet</dt><dd>a dangerous route full of challenges; here the hardest part of the race</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>Prologue, 1 Dream Counseling, 2 Waves, 3 Intention, 4 A Dragon Named Charly, 5 The Shadowlight Promenade, 6 Vinaborg Dreamchase Circuit, 7 Grakthronk</p>
+            <span class="sub">Summary</span><p>In a realm of purple grass and crystals, someone in heavy boots drives strange cylinders into the ground until a crystal cracks. A year after Book 1, twelve-year-old Helena and her friends become the first official dream counseling group in almost half a century, designing dreams together with the goblins Drizzle and Jilx. Helena learns "intention", the skill of steering her energy toward a goal, and discovers that a dream she helped design has gone strangely wrong for a first grader named Rudolf. Drizzle finally shows the squad the goblin city of Vinaborg and they watch the final of the Dreamchase Circuit, a rooftop race that grew out of the teams who deliver dreams at night. During the race Helena sees two goblin leaders slip away with a group of goblins.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>A figure with a clicking device and cylinders; a crystal cracks (Prologue)</li><li>The squad becomes the first official dream counseling group; a dream with a choice (1)</li><li>Hieroglyphs in history, sound waves in physics; the Nightlink (2)</li><li>Intention; the journal shows only one page (3)</li><li>Rudolf's dream about his stuffed dragon turns bizarre (4)</li><li>Vinaborg: the Shadowlight Promenade, shops, the goblin greeting (5)</li><li>The Dreamchase final and the gauntlet; two leaders slip away (6, 7)</li></ul>
+            <span class="sub">Themes</span><p>A new normal between two worlds; responsibility for others; teamwork; first signs that something is wrong.</p>
+            <span class="sub">Content notes</span><p>A dream turns bizarre for a young child; Helena travels alone at night and her parents do not know. Mild.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b2-seq-2">
+        <summary class="seq-head"><span class="seq-number">Sequence 2 <span>&middot; Chapters 8 to 14</span></span><span class="seq-title">Confidentiality Agreement: Sworn to Secrecy</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>What is the pilot project that Estrid proposes, and where does it take place? (Ch. 9, 11)</li><li><span class="q-type">Inference</span>All the test dreams go wrong at the moment they should end well (Ch. 12). What signs show that something is wrong with the dream system? Who or what could be the cause?</li><li><span class="q-type">Personal</span>Drummok notices tiny changes in the Triome because it is his home (Ch. 14). What small changes would you notice in your home, garden or street that a stranger would miss?</li><li><span class="q-type">Biology</span>Drizzle asks Helena if she knows what a biome is (Ch. 13). Name three real biomes on Earth and compare them with the three biomes of the Triome: plants, climate, animals.</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>diplomacy</dt><dd>handling relations between groups or countries in a peaceful, careful way</dd><dt>collaboration</dt><dd>working together on a shared task</dd><dt>interspecies</dt><dd>between different species (here, between humans and goblins)</dd><dt>embroidery</dt><dd>decorative patterns sewn onto cloth with thread</dd><dt>confidentiality</dt><dd>keeping information secret</dd><dt>procedure</dt><dd>an official way of doing something, step by step</dd><dt>biome</dt><dd>a large natural area with its own climate, plants and animals</dd><dt>guardian</dt><dd>someone who protects a place or a person; also the adult legally responsible for a child</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>8 The Invitation, 9 International Bureau for Matters of Day and Night, 10 The Board Meeting, 11 The Top Floor, 12 A Strange Turn of Events, 13 The Triome, 14 Guardian</p>
+            <span class="sub">Summary</span><p>Estrid Nathansohn, director of the Bureau, invites the squad to her office in an Art Nouveau villa, where Helena finds a brass plaque with her grandfather's name, and proposes a pilot project: the squad will test goblin dreams before they reach human sleepers. Before the stern board of the Dreamcraft Manufactory the children are sworn to secrecy, and on the institute's new top floor they run their first test. Every test dream turns sour at the moment it should end well: friends mock or fail each other instead of helping. Drizzle and Jilx then take Helena to the Triome, a vast cave where three biomes meet, and its guardian, the troll Drummok, tells them he has noticed tiny changes in its plants.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>Estrid's invitation; a strange tree appears in the journal (8)</li><li>The Bureau's villa; Kornelius's name plaque; the dream testing pilot (9)</li><li>The board meeting and the oath of secrecy (10)</li><li>The testing rooms on the top floor (11)</li><li>All test dreams go wrong at the turning point (12)</li><li>The Triome: Violet Expanse, Gloomshade Canopy, Prism Barrens (13)</li><li>Drummok, the Triome's guardian; gut feeling and measurement (14)</li></ul>
+            <span class="sub">Themes</span><p>Secrecy and trust; rules and institutions; noticing small changes; science and gut feeling.</p>
+            <span class="sub">Content notes</span><p>Being laughed at or let down by friends and parents inside a dream; a roar and the feeling of being watched in a dark cave.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b2-seq-3">
+        <summary class="seq-head"><span class="seq-number">Sequence 3 <span>&middot; Chapters 15 to 18</span></span><span class="seq-title">Museum Field Trip Report: A Mystery in the Egyptian Collection</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>What does Helena see in the Egyptian collection that connects to her grandfather's journal? (Ch. 15)</li><li><span class="q-type">Inference</span>Helena suggests that the problem may lie in the harvested essences, not in the dream designs (Ch. 17). Which clues from earlier chapters (14, 16) could have led her there?</li><li><span class="q-type">Personal</span>Helena breaks a promise of secrecy to tell her parents the truth (Ch. 18). Was it the right choice? When is it right to share a secret?</li><li><span class="q-type">History and art</span>Look at the Egyptian collection of the Kunsthistorisches Museum in Vienna, in person or online. What do sarcophagi and wall scenes tell us about how ancient Egyptians thought about sleep, death and the afterlife? (Ch. 15)</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 7 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>sarcophagi</dt><dd>large stone coffins (singular: sarcophagus)</dd><dt>depiction</dt><dd>a picture or description of something</dd><dt>reckless</dt><dd>doing dangerous things without thinking about what could happen</dd><dt>harvesting</dt><dd>gathering plants or crops</dd><dt>specialized</dt><dd>trained or built for one particular job</dd><dt>shortage</dt><dd>not having enough of something</dd><dt>regretted</dt><dd>felt sorry about something you did or said</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>15 Hieroglyphs, 16 Scrying, 17 The Drowsy Fawn, 18 The Flinn's</p>
+            <span class="sub">Summary</span><p>On a school trip to the Kunsthistorisches Museum (Museum of Fine Arts) in Vienna, Noxy hides in a wall of hieroglyphs and Helena sees the strange tree from her grandfather's journal in an ancient Egyptian scene, surrounded by humans and goblin-eared figures. In the next test, Helena's dream jumps into Elliot's: she can now scry into other people's dreams, and again every dream goes wrong. At a goblin café Drizzle admits the board is blocking wider tests, and Helena suggests that the problem may lie in the harvested ingredients, not in the dream designs. She then introduces Drizzle to her parents, who learn that her grandfather Kornelius secretly worked for the Bureau.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>The Egyptian collection; Noxy in the hieroglyph wall; the tree in the scene (15)</li><li>Helena scrys into Elliot's dream; the tests fail again (16)</li><li>The Drowsy Fawn café; essence harvesting; Helena's ingredient theory (17)</li><li>Dinner with Drizzle and the Flinns; Kornelius's real job revealed (18)</li></ul>
+            <span class="sub">Themes</span><p>History and hidden connections; honesty with family; questioning assumptions; responsibility.</p>
+            <span class="sub">Content notes</span><p>Bullying scenes inside dreams; a family's shock at a big secret.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b2-seq-4">
+        <summary class="seq-head"><span class="seq-number">Sequence 4 <span>&middot; Chapters 19 to 23</span></span><span class="seq-title">Expedition Log: The Lost Willow</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>What is the Trispire Prismbloom, and why is it important for the Triome? (Ch. 23)</li><li><span class="q-type">Inference</span>How do the stakes feel different from Book 1? What has changed about the danger? Why does Drizzle decide to involve Saskky instead of reporting to the whole board? (Ch. 20, 23)</li><li><span class="q-type">Personal</span>Helena collapses after trying to change her friend's dream (Ch. 20), and Drizzle asks her to pace herself (Ch. 21). How do you know when you have reached your limit? What do you do then?</li><li><span class="q-type">Physics</span>Helena's class talks about sound in Chapter 19. Why do bass sounds from a neighbour's music pass through walls more easily than high sounds? (Answer: low sounds have a lower frequency and a longer wavelength.) Alternative for biology: emberlings form a swarm with a hive mind (Ch. 22). Research real swarm behaviour in bees, starlings or fish. What does the nocturnal wilderness look like, and how is it different from Vinaborg?</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>frequency</dt><dd>how many waves pass a point each second; it decides how high or low a sound is</dd><dt>amplitude</dt><dd>the height of a wave; for sound, how loud it is</dd><dt>wavelength</dt><dd>the distance from one wave crest to the next</dd><dt>deviation</dt><dd>a difference from what is normal or expected</dd><dt>documented</dt><dd>written down and recorded</dd><dt>weightlessness</dt><dd>the feeling of having no weight, like floating</dd><dt>hive mind</dt><dd>a group that thinks and acts together like one mind</dd><dt>disturbance</dt><dd>something that disrupts the normal state</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>19 Appetite, 20 Dream Hopping, 21 Snacks, 22 A Lost Willow, 23 The Trispire Prismbloom</p>
+            <span class="sub">Summary</span><p>Helena shows her family a wordwing at the zoo, struggles in a physics quiz, and the group of younger children with odd dreams grows to five. Drizzle and Jilx confide that reports about faulty dream ingredients are being buried; in the next test Helena hops between her friends' dreams, watches each one go wrong, and collapses when she tries to change one. Her parents allow an overnight expedition, and in the Triome a swarm of emberlings leads the group to a young walking willow lost in the wrong biome. At the heart of the Triome stands the crystal tree from the journal, the Trispire Prismbloom, which keeps all three biomes alive; it is flickering, and a giant figure made of emberlings warns that the realms are flickering into one another.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>The family meets a wordwing at Schönbrunn Zoo; a physics quiz on sound (19)</li><li>Buried reports; dream hopping; Helena exhausts herself (20)</li><li>Parents sign permission; adults' dreams get stranger (21)</li><li>The steam buggy; the emberling swarm; the lost Gloomshade Willow (22)</li><li>The Trispire Prismbloom and the emberwing's warning (23, midpoint)</li></ul>
+            <span class="sub">Themes</span><p>Limits and exhaustion; families supporting adventures; ecosystems in danger; whom to trust.</p>
+            <span class="sub">Content notes</span><p>Collapse from exhaustion; adults sleeping badly and a mention of traffic accidents caused by drivers falling asleep; an ecosystem in danger.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b2-seq-5">
+        <summary class="seq-head"><span class="seq-number">Sequence 5 <span>&middot; Chapters 24 to 29</span></span><span class="seq-title">Status Report: Disturbed Nights</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>How do the twins change the energy gauges, and why is that useful? (Ch. 26)</li><li><span class="q-type">Inference</span>Why is the squad's report so important to Estrid (Ch. 27)? What could she not do before? How do the characters rely on each other differently than in Book 1?</li><li><span class="q-type">Personal</span>Helena fails her physics exam even though she studied and asked for another question (Ch. 28). How do you deal with disappointment when you tried your best? What helps Helena?</li><li><span class="q-type">Physics</span>Helena could not answer why sunsets are red and orange (Ch. 28). Find out the real answer (sunlight is scattered in the air, blue light most of all) and draw a diagram. The frosted glass question in the same chapter (red light passes, violet light hardly does) is also real science and can be demonstrated.</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>corrupted</dt><dd>damaged or changed so that it no longer works properly</dd><dt>labyrinth</dt><dd>a maze, a confusing network of paths</dd><dt>humorous</dt><dd>funny</dd><dt>affirmations</dt><dd>short positive sentences you say to encourage yourself</dd><dt>threshold</dt><dd>the level at which something starts to happen</dd><dt>deviations</dt><dd>differences from what is normal or expected</dd><dt>gratitude</dt><dd>the feeling of being thankful</dd><dt>airships</dt><dd>flying ships lifted by gas or, here, by goblin technology</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>24 The Adventures of Cloudya, 25 Secret Sessions, 26 Moonpod Serum, 27 IBMDN Debrief, 28 Sunsets of Red and Orange, 29 The Arrival of the Nightpetals</p>
+            <span class="sub">Summary</span><p>Helena's parents allow her night missions but worry, and her grandfather's journal shows a sketch Helena made herself: she can continue his work. In her sister's dream she senses "wrong" energy for the first time and removes it. Her counseling group for younger children grows to fifteen, while the school announces that students and teachers alike are sleeping badly. The twins modify the energy gauges so they can wake their wearers, Drizzle and Jilx trace the faulty dreams to corrupted plants from the Triome, and the squad gives Estrid the proof she needs. Helena fails her final physics exam despite standing up for herself, and then the summer camp opens with goblin airships appearing in the sunset sky.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>The journal accepts Helena's own sketches; Maddie's dream (24)</li><li>The counseling group grows; a school assembly with sleep advice (25)</li><li>The twins' improved gauge; corrupted plants (26)</li><li>The debrief with Estrid (27)</li><li>The physics exam on light and sunset colours; Helena must retake it (28)</li><li>Camp opening; the goblin airships (29)</li></ul>
+            <span class="sub">Themes</span><p>Carrying on a family legacy; failure and comfort; evidence and trust; schools and sleep.</p>
+            <span class="sub">Content notes</span><p>Failing an exam, disappointment and tears; sleep problems spreading at school. Mild.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b2-seq-6">
+        <summary class="seq-head"><span class="seq-number">Sequence 6 <span>&middot; Chapters 30 to 35</span></span><span class="seq-title">Night Shift Log: A Sea of Dreams</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>What does the Dreamcatcher Cube do, and how is it changed? (Ch. 30, 33)</li><li><span class="q-type">Inference</span>Why does Helena's energy stop working against the disturbance in Maya's dream (Ch. 31)? Use the twins' findings in Chapter 33.</li><li><span class="q-type">Personal</span>Before entering her roommates' dreams, Helena asks for their consent (Ch. 31). Why is asking permission important, even when you want to help someone?</li><li><span class="q-type">Scientific method</span>In Chapter 33 the twins and the goblins form a theory, test it with the cube and adjust it. Identify the hypothesis, the test and the result, as in a lab report. History link: the book says the dream factory last stopped in 1899, the year Freud's book <em>The Interpretation of Dreams</em> appeared (published in November 1899, dated 1900).</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>consent</dt><dd>permission; saying yes to something that affects you</dd><dt>folktales</dt><dd>traditional stories told by ordinary people over generations</dd><dt>spectrometer</dt><dd>a scientific instrument that splits light or energy into its parts to measure them</dd><dt>expended</dt><dd>used up, given off</dd><dt>interference</dt><dd>something that disturbs or blocks a signal or process</dd><dt>proximity</dt><dd>nearness</dd><dt>shambles</dt><dd>a complete mess</dd><dt>devastation</dt><dd>great destruction</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>30 Meet and Greet, 31 Duendes, 32 The Workshop, 33 A Tinker Project, 34 A Sea of Dreams, 35 Sabotage</p>
+            <span class="sub">Summary</span><p>At camp, Drizzle reports a second energy very similar to Nocturnal Energy, and the goblin engineer Noggle builds a "Dreamcatcher Cube" that filters dream particles from the air. With her roommates' consent, Helena repairs one disturbed dream after another, until a dream of Spanish duendes is too strong and she blacks out. The twins discover that Helena draws free energy from her surroundings, including disturbed energy, so Noggle modifies the cube to filter only the corrupted ingredients. The next night Helena moves through a "sea of dreams" and stops over twenty disturbances, and Luke reveals he has become a lucid dreamer. Then the lab and the Manufactory are found wrecked, the dream deck is stolen, and several goblin leaders have vanished.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>A second energy source; the Dreamcatcher Cube (30)</li><li>Consent before entering dreams; the duendes dream; Helena blacks out (31)</li><li>The squad's camp-wide workshop about goblins (32)</li><li>The twins' theory; the cube gets an energy spectrometer (33)</li><li>The sea of dreams; Luke the lucid dreamer (34)</li><li>Sabotage: the lab wrecked, the Manufactory stopped, leaders missing (35)</li></ul>
+            <span class="sub">Themes</span><p>Consent and privacy; the scientific method; friends discovering their own strengths; sudden loss of safety.</p>
+            <span class="sub">Content notes</span><p>A folklore creature attacks children in a dream and scratches a girl's cheek; a blackout from exhaustion; destruction of a workplace and missing goblins.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b2-seq-7">
+        <summary class="seq-head"><span class="seq-number">Sequence 7 <span>&middot; Chapters 36 to 40</span></span><span class="seq-title">Mission Briefing: Classified Rescue Operation</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>What are the three coil machines doing to the Prismbloom, and how does the team plan to stop them? (Ch. 36, 38)</li><li><span class="q-type">Inference</span>Kruzz says he wants to stop humans from harming the world (Ch. 40). Why do Drizzle and the others still oppose him? Compare with Drizzle's answer in Chapter 42.</li><li><span class="q-type">Personal</span>Helena struggles with physics at school, yet a physics idea is what saves the day (Ch. 28, 40). What does this tell us about different ways of learning? During the siesta, every camper helps just by dreaming (Ch. 37): describe a time when many small contributions made a big difference.</li><li><span class="q-type">Physics</span>Helena remembers that sound and light waves bounce off some materials and pass through others (Ch. 40). With a torch, test which classroom materials let light through, which reflect it and which block it.</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>collapse</dt><dd>a sudden fall or breakdown</dd><dt>conduit</dt><dd>a channel through which something flows</dd><dt>amplifier</dt><dd>something that makes a signal or energy stronger</dd><dt>boundaries</dt><dd>the edges or limits of an area</dd><dt>objective</dt><dd>a goal you are trying to reach</dd><dt>untainted</dt><dd>clean, not spoiled or polluted</dd><dt>betrayal</dt><dd>breaking someone's trust, for example by turning against your own side</dd><dt>penetrate</dt><dd>to pass through something</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>36 Stealthy Recon, 37 Siesta, 38 Five Squads, 39 Plateau Assault, 40 My Dear Friend</p>
+            <span class="sub">Summary</span><p>On a scouting mission, the team finds the Triome collapsing as its biomes bleed into each other, and the Prismbloom trapped under an energy dome powered by three coil machines. Back at camp, Helena calls for a camp-wide "siesta", and in her energy vision she sees the children's healthy energy stream down to the suffering tree. Saskky forms five squads for the rescue, and on the plateau Helena feeds her energy into the barrier breakers until the saboteurs' leaders step forward. Kruzz and Wronk want to end human dreaming to stop humans from destroying the world; a beam meant for Helena hits Noxy, and in grief and anger Helena remembers her physics lesson, sends her energy through the dome and, with the emberlings' help, destroys all three coils.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>Recon in the Triome; the dome and the three coils (36)</li><li>The camp-wide siesta (37)</li><li>Five squads with roles (38)</li><li>The assault and the barrier breakers (39)</li><li>The leaders' motive; Noxy is hit; the physics idea; the coils destroyed (40, climax and turning point)</li></ul>
+            <span class="sub">Themes</span><p>Collective action; every role matters; betrayal; grief turned into action; how to respond to real problems without violence; using what you learned in school.</p>
+            <span class="sub">Content notes</span><p>Battle and danger; a pet appears to die (reversed in the next chapter); grief and anger; environmental destruction; goblin leaders with extreme views.</p>
+          </div></details>
+        </div>
+      </details>
+      <details class="seq" id="b2-seq-8">
+        <summary class="seq-head"><span class="seq-number">Sequence 8 <span>&middot; Chapters 41 to 43</span></span><span class="seq-title">Debrief and Commendation</span></summary>
+        <div class="seq-body">
+        <ol class="seq-questions"><li><span class="q-type">Comprehension</span>How is Noxy saved? (Ch. 41)</li><li><span class="q-type">Inference</span>Drizzle says humanity "is not a single story" (Ch. 42). What does he mean, and why does he say it to Helena after the battle?</li><li><span class="q-type">Personal</span>How has Helena changed between the beginning and the end of Book 2? Drizzle says it is time for adults to stop underestimating teenagers (Ch. 42). Do you agree? When have you felt underestimated, or underestimated someone else?</li><li><span class="q-type">Ethics and environment</span>Kruzz and Drizzle disagree about what humans do to nature (Ch. 40, 42). Make two lists: real ways humans harm ecosystems and real ways humans protect them. Then discuss Drizzle's warning against speaking in absolutes.</li></ol>
+        
+        <details class="more"><summary>Vocabulary &middot; 8 words</summary>
+          <div class="more-body"><dl class="vocab"><dt>mourning</dt><dd>feeling and showing deep sadness after a loss</dd><dt>transparent</dt><dd>see-through</dd><dt>modification</dt><dd>a change made to improve something</dd><dt>scoundrel</dt><dd>a rascal; here used playfully for a cheeky animal</dd><dt>absolutes</dt><dd>statements with no exceptions, like "all humans are bad"</dd><dt>underestimate</dt><dd>to think someone is less able than they really are</dd><dt>consultation</dt><dd>a meeting to get advice</dd><dt>relentless</dt><dd>never stopping or giving up</dd></dl></div></details>
+        <details class="more"><summary>Summary and key events <span class="spoiler-tag">For teachers, contains spoilers</span></summary>
+          <div class="more-body">
+            <span class="sub">Chapters</span><p>41 The Hive Mind, 42 Humanity, 43 The Return of K</p>
+            <span class="sub">Summary</span><p>The saboteurs flee, and the Triome's giant emberling figure and the squad's shared energy bring Noxy back to life; every camper receives a modified energy gauge. Saskky, now elected director of the Manufactory, gives the squad gifts, and at the Drowsy Fawn café Drizzle reflects that humanity "is not a single story" and that it is dangerous to speak in absolutes. Rudolf's dreams are good again, Estrid names the squad an important branch of the Bureau, and Helena's family hears a parent-safe version of events.</p>
+            <span class="sub">Key events (chapter)</span><ul><li>The saboteurs flee; Noxy is revived; gauges for every camper (41)</li><li>Saskky is elected director; gifts for the squad (42)</li><li>Drizzle's reflection on humanity and absolutes (42)</li><li>Estrid's debrief; the squad becomes a branch of the Bureau (43)</li></ul>
+            <span class="sub">Themes</span><p>Healing; recognition; nuance (no group is all good or all bad); young people being taken seriously; family.</p>
+            <span class="sub">Content notes</span><p>Grief resolved; the offer of support sessions; the book ends on a cliffhanger. None of the questions below needs the final scene.</p>
+          </div></details>
+        </div>
+      </details>
+    </div>
+<!-- /GEN:GUIDE -->
+    <p class="guide-pdf"><a href="/downloads/teachers/field-debrief-training-exercises.pdf" download>All 16 sequences as a printable PDF</a></p>
+    <p class="bureau-aside">Starting with Sequence 8 is not recommended and has historically produced confusion and, in at least one documented case, mild distress. The Bureau advises sequential progression.</p>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section class="section-block reveal" id="downloads">
+    <span class="section-label">Field Training Documents</span>
+    <h2 class="section-heading">All Materials to Download</h2>
+    <div class="section-body">
+      <p>Everything from this page as print-ready PDFs in A4, free to copy for classroom use. The two worksheets work on their own, with or without the books.</p>
+    </div>
+    <div class="pdf-grid">
+<!-- GEN:DOWNLOADS -->
+      <a class="pdf-card" href="/downloads/teachers/mission-briefing.pdf" download>
+        <div class="pdf-thumb"><img src="/images/young-explorers/web/pdf-mission-briefing.webp" width="420" height="594" alt="" loading="lazy"></div>
+        <div class="pdf-meta">
+          <div class="pdf-for">For teachers</div>
+          <h3 class="pdf-name">Mission Briefing</h3>
+          <p class="pdf-desc">The series on one page: both books, age range, themes, content notes and curriculum links. Everything you need to decide in a minute.</p>
+          <span class="pdf-dl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Download PDF &middot; 1 page &middot; 249 KB</span>
+        </div>
+      </a>
+      <a class="pdf-card" href="/downloads/teachers/field-debrief-training-exercises.pdf" download>
+        <div class="pdf-thumb"><img src="/images/young-explorers/web/pdf-field-debrief.webp" width="420" height="594" alt="" loading="lazy"></div>
+        <div class="pdf-meta">
+          <div class="pdf-for">For teachers</div>
+          <h3 class="pdf-name">Field Debrief &amp; Training Exercises</h3>
+          <p class="pdf-desc">All 16 reading sequences with discussion questions and vocabulary, plus writing prompts and classroom activities.</p>
+          <span class="pdf-dl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Download PDF &middot; 9 pages &middot; 697 KB</span>
+        </div>
+      </a>
+      <a class="pdf-card" href="/downloads/teachers/dream-essence-design-worksheet.pdf" download>
+        <div class="pdf-thumb"><img src="/images/young-explorers/web/pdf-dream-essence.webp" width="420" height="594" alt="" loading="lazy"></div>
+        <div class="pdf-meta">
+          <div class="pdf-for">Student worksheet</div>
+          <h3 class="pdf-name">Dream Essence Design</h3>
+          <p class="pdf-desc">Students invent a new Dream Essence: source plant, where it grows, how it is processed, the feeling it creates and its Bureau classification.</p>
+          <span class="pdf-dl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Download PDF &middot; 1 page &middot; 129 KB</span>
+        </div>
+      </a>
+      <a class="pdf-card" href="/downloads/teachers/bureau-field-report-template.pdf" download>
+        <div class="pdf-thumb"><img src="/images/young-explorers/web/pdf-field-report.webp" width="420" height="594" alt="" loading="lazy"></div>
+        <div class="pdf-meta">
+          <div class="pdf-for">Student worksheet</div>
+          <h3 class="pdf-name">Bureau Field Report</h3>
+          <p class="pdf-desc">Students document a creature they invent, in the official Bureau voice: Latin name, habitat, behaviour, field notes and a sketch.</p>
+          <span class="pdf-dl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Download PDF &middot; 1 page &middot; 163 KB</span>
+        </div>
+      </a>
+<!-- /GEN:DOWNLOADS -->
+    </div>
+    <p class="bureau-aside">The Bureau notes that these materials have been reviewed for accuracy. Certain details have been simplified for civilian comprehension. The Bureau does not consider this a compromise. It considers it practical.</p>
+  </section>
+
+  <!-- AUTHOR VISITS -->
+  <section class="section-block reveal" id="visits">
+    <span class="section-label">Bureau Representative Deployment</span>
+    <h2 class="section-heading">Author Visits</h2>
+    <div class="visit">
+      <div class="visit-img">
+        <img src="/images/young-explorers/web/explorers-library-01-800.webp" srcset="/images/young-explorers/web/explorers-library-01-800.webp 800w, /images/young-explorers/web/explorers-library-01.webp 1376w" sizes="(max-width:800px) 100vw, 430px" width="1376" height="768" alt="A teacher shows a glowing book to a group of children in a library" loading="lazy">
+      </div>
+      <div class="visit-body">
+        <p><strong>Michael Sokolar</strong> visits schools and libraries to talk about the storyworld, the writing process and where science and imagination meet.</p>
+        <p>Sessions can be tailored to different age groups and class sizes. Possible topics:</p>
+        <ul>
+          <li>How to build a fictional world</li>
+          <li>Where stories come from</li>
+          <li>The real science behind the fiction</li>
+          <li>What it takes to write a book</li>
+        </ul>
+        <p>To arrange a visit, please use the <a href="/#contact">contact form</a>.</p>
+      </div>
+    </div>
+    <p class="bureau-aside">Bureau representatives have been trained to handle the volume of questions that typically follows exposure to dream engineering concepts. Nonetheless, a time limit is advisable.</p>
+  </section>
+
+  <div class="page-cta reveal">
+    <p>The Bureau's Field Training Division trusts these materials will be deployed responsibly.<br>Questions, feedback from your classroom or a request for a visit: the Bureau is prepared to assist.</p>
+    <a href="/#contact" class="btn-primary">Contact the Bureau</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Helena Flinn Chronicles</div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/michael_sokolar_author/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+      <a href="https://www.facebook.com/michaelsokolar.author/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a href="https://www.goodreads.com/series/430828-the-helena-flinn-chronicles" target="_blank" rel="noopener" aria-label="Goodreads"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></a>
+    </div>
+    <div class="footer-meta">
+      &copy; <span id="year">2026</span> Little Lights Studio GmbH &middot; All rights reserved<br>
+      <a href="https://michaelsokolar.com" target="_blank" rel="noopener">michaelsokolar.com</a> &middot;
+      <a href="https://mybook.to/helena-flinn-chronicle" target="_blank" rel="noopener">Get the Books</a> &middot;
+      <a href="/imprint">Imprint</a> &middot;
+      <a href="/privacy">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<a href="#top" class="back-top" id="back-top" aria-label="Back to top">&#8593;</a>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// HAMBURGER
+const hb=document.getElementById('hamburger'),nl=document.getElementById('nav-links');
+hb.addEventListener('click',()=>{const o=nl.classList.toggle('open');hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',o)});
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open');hb.classList.remove('open');hb.setAttribute('aria-expanded','false')}));
+
+// BOOK TABS
+const tabs=[...document.querySelectorAll('.book-toggle-btn')];
+function showBook(id,focus){
+  tabs.forEach(t=>{const on=t.dataset.book===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+  document.querySelectorAll('.book-panel').forEach(p=>p.hidden=p.id!=='panel-'+id);
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>{showBook(t.dataset.book);history.replaceState(null,'','#'+t.dataset.book)});
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];showBook(n.dataset.book,true)}});
+});
+document.querySelectorAll('.book-guide-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showBook(a.dataset.book);history.replaceState(null,'','#'+a.dataset.book);document.getElementById('guide').scrollIntoView()}));
+const h=location.hash.slice(1);
+if(h==='book-1'||h==='book-2'){showBook(h);document.getElementById('guide').scrollIntoView()}
+const sm=h.match(/^b([12])-seq-\d+$/);
+if(sm){showBook('book-'+sm[1]);const d=document.getElementById(h);if(d){d.open=true;d.scrollIntoView()}}
+
+// BACK TO TOP
+window.addEventListener('scroll',()=>document.getElementById('back-top').classList.toggle('visible',window.scrollY>400),{passive:true});
+
+// PARTICLES
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const pc=document.getElementById('hero-particles');
+  const colors=['rgba(45,212,191,0.5)','rgba(134,239,172,0.35)','rgba(192,132,252,0.25)','rgba(94,234,212,0.4)'];
+  for(let i=0;i<15;i++){
+    const p=document.createElement('div');p.className='particle';const s=Math.random()*2.5+0.8;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*14+10}s;animation-delay:${Math.random()*2}s;`;
+    pc.appendChild(p);
+  }
+}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:0.05});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

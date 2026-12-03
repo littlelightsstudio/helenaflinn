@@ -1,0 +1,218 @@
+---
+// Vorlage für die Buchseiten. Inhalte in src/data/books.ts.
+import Base from '../layouts/Base.astro'
+import Particles from './Particles.astro'
+import { site } from '../data/site'
+import { fansText, trilogy, type BookData } from '../data/books'
+
+interface Props { book: BookData }
+const { book } = Astro.props
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: book.title,
+  alternateName: book.alternateName,
+  author: {
+    '@type': 'Person', name: site.author, url: 'https://michaelsokolar.com',
+    sameAs: ['https://www.goodreads.com/author/show/52282665.Michael_Sokolar', 'https://www.amazon.com/author/michaelsokolar', 'https://www.instagram.com/michael_sokolar_author/'],
+  },
+  url: `${site.url}/${book.slug}`,
+  workExample: [
+    { '@type': 'Book', isbn: book.isbn.ebook, bookFormat: 'https://schema.org/EBook' },
+    { '@type': 'Book', isbn: book.isbn.paperback, bookFormat: 'https://schema.org/Paperback' },
+    { '@type': 'Book', isbn: book.isbn.hardcover, bookFormat: 'https://schema.org/Hardcover' },
+  ],
+  genre: ['Middle Grade Fantasy', 'Steampunk', "Children's Literature"],
+  inLanguage: 'en',
+  ...(book.pages ? { numberOfPages: book.pages } : {}),
+  datePublished: book.datePublished,
+  publisher: { '@type': 'Organization', name: site.publisher },
+  audience: { '@type': 'Audience', audienceType: 'Children', suggestedMinAge: 8, suggestedMaxAge: 12 },
+  isPartOf: { '@type': 'BookSeries', name: site.name, url: site.url, position: book.position },
+  image: `${site.url}${book.cover}`,
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: book.rating.value, bestRating: '5', ratingCount: String(book.rating.count), reviewCount: String(book.rating.reviews) },
+  review: [{ '@type': 'Review', author: { '@type': 'Organization', name: book.ldReview.org }, reviewBody: book.ldReview.body }],
+}
+
+// Sterne: ganze Sterne plus ein halber, wenn der Rest mindestens 0,25 ist
+const r = Number(book.rating.value)
+const full = Math.floor(r + 0.25 >= Math.ceil(r) ? Math.ceil(r) : Math.floor(r))
+const half = !Number.isInteger(r) && full < Math.ceil(r)
+const others = trilogy.filter((t) => t.href !== `/${book.slug}`)
+---
+<Base title={book.meta.title} description={book.meta.description} image={book.cover} ogType="book">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <!-- Kopf: Cover und Eckdaten -->
+  <section class="bk-hero">
+    <Particles count={18} />
+    <div class="container bk-hero__grid">
+      <div class="bk-hero__cover">
+        <img src={book.cover} alt={`${book.title}, book cover`} width="1600" height="2560" loading="eager">
+      </div>
+      <div class="bk-hero__meta">
+        <p class="label">{book.no} · {site.name}</p>
+        <h1>{book.title}</h1>
+        <p class="bk-rating">
+          <span class="bk-stars" aria-hidden="true">{'★'.repeat(full)}{half && <span class="bk-stars__half">★</span>}</span>
+          <span>{book.rating.value} / 5 · <a href={book.goodreads} target="_blank" rel="noopener">{book.rating.count} ratings on Goodreads</a></span>
+        </p>
+        <p class="bk-tagline">{book.tagline}</p>
+        <div class="bk-actions">
+          <a class="btn btn--primary" href={book.buy} target="_blank" rel="noopener">Get your copy</a>
+          <a class="btn btn--ghost" href="/#books">All books</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inhalt -->
+  <section class="section">
+    <div class="container bk-narrow">
+      <p class="label">About the Book</p>
+      <h2>{book.heading}</h2>
+      <div class="bk-synopsis">
+        {book.synopsis.map((p) => <p>{p}</p>)}
+      </div>
+      <dl class="bk-details">
+        {book.details.map((d) => (
+          <div><dt class="label label--muted">{d.label}</dt><dd>{d.value}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Stimmen -->
+  <section class="section bk-reviews">
+    <div class="container">
+      <p class="label">What Readers Say</p>
+      <h2>Reviews</h2>
+      <figure class="bk-featured">
+        <span class="bk-stars" aria-hidden="true">★★★★★</span>
+        <blockquote>“{book.featured.quote}”</blockquote>
+        <figcaption class="label label--muted">{book.featured.source}</figcaption>
+      </figure>
+
+      {book.endorsements && (
+        <ul class="bk-quotes bk-quotes--4" style={`--n:${book.endorsements.length}`}>
+          {book.endorsements.map((q) => (
+            <li class="card"><span class="bk-stars" aria-hidden="true">★★★★★</span><blockquote>“{q.quote}”</blockquote><span class="label label--muted">{q.source}</span></li>
+          ))}
+        </ul>
+      )}
+
+      <p class="label bk-sub">{book.readersLabel}</p>
+      <ul class="bk-quotes" style={`--n:${book.readers.length}`}>
+        {book.readers.map((q) => (
+          <li class="card"><span class="bk-stars" aria-hidden="true">★★★★★</span><blockquote>“{q.quote}”</blockquote><span class="label label--muted">{q.source}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Für Fans von -->
+  <section class="section">
+    <div class="container bk-narrow">
+      <p class="label">Perfect for Fans of</p>
+      <h2>If they loved these, they’ll love Helena Flinn.</h2>
+      <ul class="bk-tags">{book.fans.map((f) => <li>{f}</li>)}</ul>
+      <p class="secondary">{fansText}</p>
+    </div>
+  </section>
+
+  <!-- Kaufen -->
+  <section class="bk-cta">
+    <div class="container">
+      <p class="bk-cta__head">{book.cta}</p>
+      <p class="secondary">Available in eBook, paperback, and hardcover.</p>
+      <div class="bk-actions bk-actions--center">
+        <a class="btn btn--primary" href={book.buy} target="_blank" rel="noopener">Get your copy</a>
+        <a class="btn btn--ghost" href={book.goodreads} target="_blank" rel="noopener">View on Goodreads</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Die Trilogie -->
+  <section class="section">
+    <div class="container">
+      <p class="label">The Trilogy</p>
+      <ul class="bk-trilogy">
+        {others.map((t) => (
+          <li class={t.cover ? '' : 'is-soon'}>
+            {t.cover
+              ? <img src={t.cover} alt="" width="1600" height="2560" loading="lazy">
+              : <span class="bk-ghost" aria-hidden="true"><span class="label label--muted">Early 2027</span></span>}
+            <div>
+              <span class="label label--muted">{t.no}</span>
+              <h3>{t.title}</h3>
+              <p class="secondary">{t.tease}</p>
+              <a class="card__link" href={t.href}>{t.linkLabel}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bk-hero {
+    position: relative; overflow: hidden;
+    padding: calc(var(--section-y) + 3rem) 0 var(--section-y);
+    background: radial-gradient(ellipse 60% 70% at 25% 40%, rgba(45, 212, 191, 0.1), transparent 70%), linear-gradient(180deg, var(--void), var(--deep));
+  }
+  .bk-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 20rem) 1fr; gap: 4rem; align-items: center; }
+  .bk-hero__cover img { border-radius: 4px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 0 60px rgba(45, 212, 191, 0.12); }
+  .bk-hero h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); margin-bottom: 1.25rem; }
+  .bk-rating { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; color: var(--text-2); font-size: 1rem; }
+  .bk-stars { color: var(--gold); letter-spacing: 0.1em; }
+  .bk-stars__half { opacity: 0.45; }
+  .bk-tagline { font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.4rem); color: var(--cream); line-height: 1.4; margin: 1.5rem 0 2rem; max-width: 32ch; }
+  .bk-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .bk-actions--center { justify-content: center; margin-top: 1.75rem; }
+
+  .bk-narrow { max-width: calc(var(--measure) + 2 * var(--gutter) + 6rem); }
+  .bk-narrow h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
+  .bk-synopsis { max-width: var(--measure); }
+  .bk-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--teal-faint); }
+  .bk-details dt { margin-bottom: 0.35rem; }
+  .bk-details dd { color: var(--cream); }
+
+  .bk-reviews { background: var(--deep); border-top: 1px solid var(--teal-faint); border-bottom: 1px solid var(--teal-faint); }
+  .bk-featured { max-width: 52rem; padding: 2rem 2.25rem; border-left: 2px solid var(--teal); background: var(--mid); border-radius: 0 var(--radius) var(--radius) 0; }
+  .bk-featured blockquote { font-style: italic; font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.6; color: var(--cream); margin: 0.75rem 0 1rem; }
+  .bk-featured figcaption { margin: 0; }
+  .bk-quotes { list-style: none; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+  /* Unter 1000 px zwei Spalten (bei drei Zitaten eine), damit keine Karte allein in einer Reihe steht */
+  @media (max-width: 1000px) { .bk-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bk-quotes[style*='--n:3'] { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .bk-quotes { grid-template-columns: 1fr; } }
+  .bk-quotes--4 { margin-top: 1.5rem; }
+  .bk-quotes .card { gap: 0.75rem; padding: 1.35rem 1.4rem; }
+  .bk-quotes blockquote { font-size: 1rem; line-height: 1.6; flex: 1; }
+  .bk-quotes .label { margin: 0; }
+  .bk-sub { margin-top: 3rem; margin-bottom: 0; }
+
+  .bk-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .bk-tags li { padding: 0.4rem 0.9rem; border: 1px solid var(--teal-line); border-radius: 999px; font-size: 0.95rem; color: var(--cream); }
+  .bk-narrow > .secondary { max-width: var(--measure); }
+
+  .bk-cta { text-align: center; padding: clamp(3rem, 7vw, 5rem) 0; background: radial-gradient(ellipse 50% 80% at 50% 50%, rgba(45, 212, 191, 0.1), transparent 70%), var(--deep); border-top: 1px solid var(--teal-faint); border-bottom: 1px solid var(--teal-faint); }
+  .bk-cta__head { font-family: var(--font-display); font-size: clamp(1.7rem, 3.2vw, 2.4rem); color: var(--cream); margin-bottom: 0.5rem; }
+
+  .bk-trilogy { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
+  .bk-trilogy li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.5rem; align-items: start; padding: 1.5rem; background: var(--mid); border: 1px solid rgba(45, 212, 191, 0.12); border-radius: var(--radius); }
+  .bk-trilogy li.is-soon { background: var(--deep); border-style: dashed; }
+  .bk-trilogy img, .bk-ghost { width: 100%; aspect-ratio: 5 / 8; border-radius: 3px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); }
+  .bk-ghost { display: flex; align-items: center; justify-content: center; text-align: center; border: 1px dashed rgba(179, 172, 198, 0.45); background: radial-gradient(ellipse at 50% 40%, rgba(45, 212, 191, 0.14), transparent 70%); }
+  .bk-ghost .label { margin: 0; font-size: 0.66rem; }
+  .bk-trilogy .label { margin-bottom: 0.4rem; }
+  .bk-trilogy h3 { font-size: 1.15rem; }
+  .bk-trilogy p { font-size: 1rem; margin-bottom: 0.75rem; }
+
+  @media (max-width: 800px) {
+    .bk-hero__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .bk-hero__cover { max-width: 14rem; }
+    .bk-details { grid-template-columns: 1fr 1fr; }
+  }
+</style>
