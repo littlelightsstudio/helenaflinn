@@ -5,8 +5,8 @@ export const site = {
   url: 'https://helenaflinn.com',
   author: 'Michael Sokolar',
   publisher: 'Little Lights Studio GmbH',
-  // Vorschaubild beim Teilen (1200×630, JPG). Quelle: images-src/brand-share/
-  defaultImage: '/images/share/helenaflinn.jpg',
+  // Vorschaubild beim Teilen (1200×630, JPG). Quelle: images-src/brand-share/. Bei neuer Version Dateinamen hochzählen (Facebook/WhatsApp cachen nach Adresse).
+  defaultImage: '/images/share/helenaflinn-2.jpg',
   umamiId: '70f0e6f5-a651-4be1-962f-99bbe2065166',
 }
 
