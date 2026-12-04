@@ -27,6 +27,8 @@ const { title, description, image = site.defaultImage, noindex = false, ogType =
 // build.format 'file' liefert /arc.html. Kanonisch ist /arc (und / für die Startseite).
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), site.url).href
 const ogImage = new URL(image, site.url).href
+// Alles in /images/share/ ist genau 1200×630. Nur dann Maße mitschicken, damit Vorschauen sofort im Querformat erscheinen.
+const ogSized = image.startsWith('/images/share/')
 ---
 <!doctype html>
 <html lang="en">
@@ -45,6 +47,8 @@ const ogImage = new URL(image, site.url).href
   <meta property="og:title" content={ogTitle}>
   <meta property="og:description" content={ogDescription}>
   <meta property="og:image" content={ogImage}>
+  {ogSized && <meta property="og:image:width" content="1200">}
+  {ogSized && <meta property="og:image:height" content="630">}
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={ogTitle}>
